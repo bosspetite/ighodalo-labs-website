@@ -2,7 +2,8 @@
 
 import { FormEvent, useState } from 'react'
 
-const logo = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-warmwhite-tight-yovhTLUwshplf52zpF8JQn1oVRrbWx.png'
+const logoWarm = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-warmwhite-tight-yovhTLUwshplf52zpF8JQn1oVRrbWx.png'
+const logoForest = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-forest-tight-f9940AyygFRwMQEO5TsMc8tCRJumYE.png'
 
 const podSteps = [
   ['Founder', 'The idea, domain knowledge, and conviction.'],
@@ -84,9 +85,9 @@ export default function Page() {
 
   return (
     <main>
-      <nav className="nav shell" aria-label="Primary navigation"><a href="#top" className="brand"><img src={logo} alt="Ighodalo Labs" /></a><div className="nav-links"><a href="#pod">Venture Pod</a><a href="#ventures">Ventures</a><a href="#contact">Contact</a></div><a className="nav-cta" href="#contact">Build with us <span>↗</span></a></nav>
+      <nav className="nav shell" aria-label="Primary navigation"><a href="#top" className="brand"><img src={logoForest} alt="Ighodalo Labs" /></a><div className="nav-links"><a href="#pod">Venture Pod</a><a href="#ventures">Ventures</a><a href="#contact">Contact</a></div><a className="nav-cta" href="#contact">Build with us <span>↗</span></a></nav>
 
-      <section id="top" className="hero"><div className="hero-inner shell"><p className="hero-kicker">Ighodalo Labs <span>/</span> Venture building company</p><h1>WE BUILD<br /><i>COMPANIES.</i></h1><p className="hero-lede">We bring together founders, builders, capital, and structured execution to create companies.</p><a className="hero-cta" href="#pod">Explore the Venture Pod <span>↓</span></a><FormationArtifact /></div><div className="hero-rule" /></section>
+      <section id="top" className="hero"><div className="hero-inner shell"><p className="hero-kicker">Ighodalo Labs <span>/</span> Venture building company</p><div className="hero-copy"><h1>We build<br /><i>companies.</i></h1><p className="hero-lede">Ighodalo Labs brings founders, builders and capital together through a structured system for creating new companies.</p><div className="hero-actions"><a className="hero-cta" href="#contact">Build with us <span>→</span></a><a className="hero-secondary" href="#pod">See how it works <span>↓</span></a></div></div><FormationArtifact /></div><div className="hero-rule" /></section>
 
       <section className="worldview shell section-light"><p className="section-index">01 <span>/</span> Worldview</p><div><p className="world-line">Great ideas are everywhere.</p><p className="world-line">Talent is everywhere.</p><p className="world-line">Capital is available.</p><h2>Execution<br /><i>is rare.</i></h2></div></section>
 
@@ -102,7 +103,7 @@ export default function Page() {
 
       <section id="contact" className="entry section-light shell"><p className="section-index">07 <span>/</span> Enter the ecosystem</p>{audience ? <AudienceForm audience={audience} onBack={() => setAudience(null)} /> : <><h2>Where do you<br /><i>fit?</i></h2><div className="entry-paths"><button type="button" onClick={() => openAudience('Founder')}><span>I have an idea.</span><b>Founder ↗</b></button><button type="button" onClick={() => openAudience('Builder')}><span>I want to build.</span><b>Builder ↗</b></button><button type="button" onClick={() => openAudience('Investor')}><span>I want to back companies.</span><b>Investor ↗</b></button></div></>}</section>
 
-      <section className="final-cta"><div className="shell"><p className="section-index">Ighodalo Labs</p><h2>Let&apos;s build<br /><i>companies.</i></h2><a href="mailto:hello@ighodalo.com">hello@ighodalo.com <span>↗</span></a></div></section><footer className="footer shell"><img src={logo} alt="Ighodalo Labs" /><span>© 2026 Ighodalo Labs</span><span>Lagos / Everywhere</span></footer>
+      <section className="final-cta"><div className="shell"><p className="section-index">Ighodalo Labs</p><h2>Let&apos;s build<br /><i>companies.</i></h2><a href="mailto:hello@ighodalo.com">hello@ighodalo.com <span>↗</span></a></div></section><footer className="footer shell"><img src={logoForest} alt="Ighodalo Labs" /><span>© 2026 Ighodalo Labs</span><span>Lagos / Everywhere</span></footer>
     </main>
   )
 }
