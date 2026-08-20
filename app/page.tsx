@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { FormEvent, useState } from 'react'
 
 const logo = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-warmwhite-tight-yovhTLUwshplf52zpF8JQn1oVRrbWx.png'
 
@@ -10,6 +10,41 @@ const podSteps = [
   ['Investor', 'Appropriate capital for the work ahead.'],
   ['Ighodalo Labs', 'The structure that facilitates, governs, and builds.'],
 ]
+
+type Audience = 'Founder' | 'Builder' | 'Investor'
+
+const audienceCopy: Record<Audience, { prompt: string; label: string; placeholder: string }> = {
+  Founder: { prompt: 'Tell us about the idea, domain, and conviction behind it.', label: 'What are you building?', placeholder: 'A short description of your idea and why now.' },
+  Builder: { prompt: 'Tell us about the kind of work you want to do and the problems you care about.', label: 'What do you want to build?', placeholder: 'The problems, products, or domains you want to work on.' },
+  Investor: { prompt: 'Tell us about your investment interests and how you think about backing companies.', label: 'What are you interested in backing?', placeholder: 'Your focus, context, and how you like to engage.' },
+}
+
+function AudienceForm({ audience, onBack }: { audience: Audience; onBack: () => void }) {
+  const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setSubmitting(true)
+    window.setTimeout(() => {
+      setSubmitting(false)
+      setSubmitted(true)
+    }, 650)
+  }
+
+  if (submitted) {
+    return <div className="entry-form success-panel" role="status"><p className="section-index">Thank you <span>/</span> Received</p><h3>We have your<br /><i>signal.</i></h3><p>Your response has been captured for this prototype. We&apos;ll keep the next step intentional.</p><button type="button" onClick={onBack}>Return to the ecosystem <span>↗</span></button></div>
+  }
+
+  return <form className="entry-form" onSubmit={handleSubmit}>
+    <div className="form-heading"><div><span className="form-audience">{audience}</span><h3>{audienceCopy[audience].prompt}</h3></div><button type="button" className="back-button" onClick={onBack}>← Back</button></div>
+    <label>Full name<input name="name" required placeholder="Your name" /></label>
+    <label>Email address<input name="email" type="email" required placeholder="you@example.com" /></label>
+    <label>{audienceCopy[audience].label}<textarea name="context" required rows={4} placeholder={audienceCopy[audience].placeholder} /></label>
+    <label>Anything else we should know?<textarea name="notes" rows={3} placeholder="Optional context" /></label>
+    <button className="form-submit" type="submit" disabled={submitting}>{submitting ? 'Sending signal…' : 'Submit application'} <span>↗</span></button>
+  </form>
+}
 
 function FormationArtifact() {
   return (
@@ -40,6 +75,13 @@ function FormationArtifact() {
 
 export default function Page() {
   const [activePod, setActivePod] = useState(0)
+  const [audience, setAudience] = useState<Audience | null>(null)
+
+  function openAudience(nextAudience: Audience) {
+    setAudience(nextAudience)
+    window.requestAnimationFrame(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
+
   return (
     <main>
       <nav className="nav shell" aria-label="Primary navigation"><a href="#top" className="brand"><img src={logo} alt="Ighodalo Labs" /></a><div className="nav-links"><a href="#pod">Venture Pod</a><a href="#ventures">Ventures</a><a href="#contact">Contact</a></div><a className="nav-cta" href="#contact">Build with us <span>↗</span></a></nav>
@@ -58,7 +100,7 @@ export default function Page() {
 
       <section className="people section-light"><div className="shell people-inner"><p className="section-index">06 <span>/</span> People</p><div><h2>Built by people<br /><i>who build.</i></h2><p>Real people and relevant experience will live here. This is a trust surface, not a placeholder for invented credentials.</p><span className="quiet-note">Team profiles coming soon.</span></div></div></section>
 
-      <section id="contact" className="entry section-light shell"><p className="section-index">07 <span>/</span> Enter the ecosystem</p><h2>Where do you<br /><i>fit?</i></h2><div className="entry-paths"><a href="mailto:hello@ighodalo.com"><span>I have an idea.</span><b>Founder ↗</b></a><a href="mailto:hello@ighodalo.com"><span>I want to build.</span><b>Builder ↗</b></a><a href="mailto:hello@ighodalo.com"><span>I want to back companies.</span><b>Investor ↗</b></a></div></section>
+      <section id="contact" className="entry section-light shell"><p className="section-index">07 <span>/</span> Enter the ecosystem</p>{audience ? <AudienceForm audience={audience} onBack={() => setAudience(null)} /> : <><h2>Where do you<br /><i>fit?</i></h2><div className="entry-paths"><button type="button" onClick={() => openAudience('Founder')}><span>I have an idea.</span><b>Founder ↗</b></button><button type="button" onClick={() => openAudience('Builder')}><span>I want to build.</span><b>Builder ↗</b></button><button type="button" onClick={() => openAudience('Investor')}><span>I want to back companies.</span><b>Investor ↗</b></button></div></>}</section>
 
       <section className="final-cta"><div className="shell"><p className="section-index">Ighodalo Labs</p><h2>Let&apos;s build<br /><i>companies.</i></h2><a href="mailto:hello@ighodalo.com">hello@ighodalo.com <span>↗</span></a></div></section><footer className="footer shell"><img src={logo} alt="Ighodalo Labs" /><span>© 2026 Ighodalo Labs</span><span>Lagos / Everywhere</span></footer>
     </main>
