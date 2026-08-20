@@ -3,8 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Ighodalo Labs — We form what comes next.',
-  description: 'Ighodalo Labs is an independent venture studio building enduring companies for a world in motion.',
+  title: 'Ighodalo Labs — We build companies.',
+  description: 'Ighodalo Labs brings together founders, builders, capital, and structured execution to create companies.',
   generator: 'Ighodalo Labs',
   icons: {
     icon: [
