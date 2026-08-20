@@ -58,7 +58,7 @@ function FormationArtifact() {
         </defs>
         <ellipse cx="360" cy="335" rx="205" ry="70" fill="#0b1716" opacity=".72" filter="url(#soft-shadow)" />
         <g className="artifact-wires"><path d="M96 202L279 126L550 176L601 404L397 520L148 430Z" /><path d="M96 202L397 520M279 126L148 430M550 176L397 520M601 404L279 126" /><path d="M96 202L550 176M148 430L601 404" /></g>
-        <g className="artifact-planes">
+        <g className="artifact-planes" style={{ transformOrigin: '334px 300px' }}>
           <path fill="url(#forest-plane)" d="M96 202L279 126L334 300L148 430Z" />
           <path fill="url(#graphite-plane)" d="M279 126L550 176L455 328L334 300Z" />
           <path fill="#183A37" d="M148 430L334 300L455 328L397 520Z" />
@@ -91,7 +91,7 @@ export default function Page() {
 
       <section className="worldview shell section-light"><p className="section-index">01 <span>/</span> Worldview</p><div><p className="world-line">Great ideas are everywhere.</p><p className="world-line">Talent is everywhere.</p><p className="world-line">Capital is available.</p><h2>Execution<br /><i>is rare.</i></h2></div></section>
 
-      <section id="pod" className="pod section-dark"><div className="shell"><p className="section-index">02 <span>/</span> The Venture Pod</p><div className="pod-intro"><h2>Four independent<br /><i>pillars.</i></h2><p>A shared objective: creating a viable company.</p></div><div className="pod-visual"><div className="pod-axis axis-one" /><div className="pod-axis axis-two" /><div className="pod-core">THE<br /><span>VENTURE</span></div>{podSteps.map(([title], index) => <button key={title} className={`pod-orbit orbit-${index + 1} ${activePod === index ? 'is-active' : ''}`} onClick={() => setActivePod(index)}>{title}</button>)}</div><div className="pod-detail"><span>0{activePod + 1}</span><div><h3>{podSteps[activePod][0]}</h3><p>{podSteps[activePod][1]}</p></div></div></div></section>
+      <section id="pod" className="pod section-dark"><div className="shell"><p className="section-index">02 <span>/</span> The Venture Pod</p><div className="pod-intro"><h2>Four independent<br /><i>pillars.</i></h2><p>A shared objective: creating a viable company.</p></div><div className="pod-visual"><div className="pod-axis axis-one" /><div className="pod-axis axis-two" /><div className="pod-core" aria-label="Venture Pod core">THE<br /><span>VENTURE</span><small>FORMATION</small></div>{podSteps.map(([title], index) => <button key={title} className={`pod-orbit orbit-${index + 1} ${activePod === index ? 'is-active' : ''}`} onClick={() => setActivePod(index)}>{title}</button>)}</div><div className="pod-detail"><span>0{activePod + 1}</span><div><h3>{podSteps[activePod][0]}</h3><p>{podSteps[activePod][1]}</p></div></div></div></section>
 
       <section className="process shell section-light"><p className="section-index">03 <span>/</span> From idea to company</p><div className="process-head"><h2>Ideas become<br /><i>real</i> through<br />structured work.</h2><p>The participant journey is simple: <strong>Apply → Match → Build → Govern.</strong> The work changes as the venture takes shape.</p></div><div className="process-line"><span>Apply</span><b>→</b><span>Match</span><b>→</b><span>Build</span><b>→</b><span>Govern</span></div></section>
 
