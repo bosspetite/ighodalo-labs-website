@@ -7,10 +7,12 @@ import BuildersFirst from './components/BuildersFirst';
 
 export const metadata = pageMetadata({ title: 'We build companies', description: 'Ighodalo Labs brings founders, builders, capital, specialists, and execution together to build and strengthen companies.', path: '/' });
 
+const entryStates = ['Idea', 'Prototype', 'Product', 'Early venture', 'Existing business', 'Operating company'];
+
 const stages = [
-  ['Build', 'Create or strengthen what the company needs.'],
-  ['Ship', 'Move it into a stronger, tested state.'],
-  ['Scale', 'Prepare it for the next stage of growth.']
+  ['Build', 'Create or strengthen the company and the capabilities it needs.'],
+  ['Ship', 'Move it into a stronger, tested, operationally credible state.'],
+  ['Scale', 'Graduate toward independent growth or the next appropriate pathway.']
 ];
 
 export default function Home() {
@@ -46,7 +48,11 @@ export default function Home() {
       <section className="entry-home section">
         <div className="shell">
           <div className="section-heading"><p className="eyebrow">Where is your venture?</p><h2>Where is your venture today?</h2></div>
-          <div className="entry-rail"><span>Idea</span><span>Prototype</span><span>Early venture</span><span>Operating company</span></div>
+          <div className="entry-rail">
+            {entryStates.map((state) => (
+              <span key={state}>{state}</span>
+            ))}
+          </div>
           <Link className="text-link entry-action" href="/apply/start?path=founder">Tell us what you&apos;re building <span aria-hidden="true">→</span></Link>
         </div>
       </section>
