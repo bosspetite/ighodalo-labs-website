@@ -14,3 +14,5 @@ tmp/
 chii.txt
 uploads/
 *.log
+
+.vercel
