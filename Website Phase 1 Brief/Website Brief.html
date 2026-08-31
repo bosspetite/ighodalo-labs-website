@@ -1,0 +1,321 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ighodalo Labs Website Phase 1 Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#183A37;--forest-dark:#0F2725;--gold:#B8933F;--gold-dark:#94742F;--graphite:#3B3F46;--ink:#1C1C1C;--muted:#6E7274;--tint:#F5F4F1;--ground:#fff;--border:#E2E0DA;
+--disp:'Hanken Grotesk','Inter',sans-serif;--acc:'Space Grotesk',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#E7E5DE;font-family:var(--disp);color:var(--ink);line-height:1.6;font-size:16px}
+.doc{max-width:820px;margin:0 auto;background:var(--ground);padding:72px 72px 96px;box-shadow:0 2px 24px rgba(28,28,28,.08)}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.01em}
+h1{font-size:38px;font-weight:700;margin:0}
+h2{font-size:25px;font-weight:700;margin:56px 0 6px;padding-top:24px;border-top:1px solid var(--border)}
+h2:first-of-type{border-top:none;padding-top:0}
+h3{font-size:18px;font-weight:700;margin:28px 0 6px}
+h4{font-size:15px;font-weight:700;margin:20px 0 4px}
+p{margin:8px 0}
+a{color:var(--forest)}
+.kicker{font-family:var(--acc);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dark)}
+.lead{font-size:18px;color:var(--muted);margin:12px 0 0}
+.rule{height:3px;width:56px;background:var(--gold);border:none;margin:20px 0 0}
+header.cover{border-bottom:1px solid var(--border);padding-bottom:32px;margin-bottom:8px}
+header.cover img{height:30px;margin-bottom:28px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;font-size:13px;color:var(--muted);margin-top:24px;font-family:var(--acc)}
+.meta b{color:var(--ink);font-weight:500}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.callout{background:var(--tint);border-left:3px solid var(--gold);padding:14px 18px;margin:16px 0;border-radius:0 4px 4px 0}
+.callout.warn{border-left-color:var(--forest)}
+.callout p{margin:4px 0}
+.callout .lbl{font-family:var(--acc);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dark)}
+.callout.warn .lbl{color:var(--forest)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-family:var(--acc);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+td code,p code,li code{font-family:var(--acc);font-size:13px;background:var(--tint);padding:1px 5px;border-radius:3px}
+.copy{background:var(--tint);border:1px solid var(--border);border-radius:6px;padding:20px 24px;margin:14px 0}
+.copy .fld{font-family:var(--acc);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dark);margin-top:14px}
+.copy .fld:first-child{margin-top:0}
+.copy .h{font-size:22px;font-weight:700;margin:2px 0 2px}
+.copy .sub{color:var(--muted);margin:2px 0}
+.pill{display:inline-block;font-family:var(--acc);font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 9px;border-radius:3px;background:var(--forest);color:#F5F4F1}
+.pill.out{background:transparent;color:var(--ink);border:1px solid var(--border)}
+.pill.gold{background:var(--gold);color:#1C1C1C}
+.toc{font-family:var(--acc);font-size:14px;columns:2;column-gap:40px;margin:20px 0}
+.toc a{display:block;padding:3px 0;color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--forest)}
+footer.foot{margin-top:64px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--acc);font-size:12px;color:var(--muted)}
+@media print{body{background:#fff}.doc{box-shadow:none;max-width:none;padding:0}}
+</style></head>
+<body><div class="doc">
+
+<header class="cover">
+<img src="../assets/logo-forest-tight.png" alt="Ighodalo Labs">
+<span class="kicker">Website · Developer Brief</span>
+<h1>ighodalolabs.com Phase 1</h1>
+<hr class="rule">
+<p class="lead">A credibility website and application intake for Ighodalo Labs. Marketing pages plus a working application form. Everything needed to design, build, and ship Phase 1.</p>
+<div class="meta">
+<span>Document</span><b>IL-WEB-P1-2026-V1</b>
+<span>Prepared for</span><b>Website build pod</b>
+<span>Prepared by</span><b>Ighodalo Labs</b>
+<span>Status</span><b>Issued for build</b>
+<span>Scope</span><b>Phase 1 only, marketing site + application intake</b>
+</div>
+</header>
+
+<h2>Contents</h2>
+<nav class="toc">
+<a href="#about">1 · About Ighodalo Labs</a>
+<a href="#goal">2 · Phase 1 objective</a>
+<a href="#scope">3 · Scope, in &amp; out</a>
+<a href="#sitemap">4 · Sitemap</a>
+<a href="#pages">5 · Pages &amp; copy</a>
+<a href="#form">6 · Application form spec</a>
+<a href="#tech">7 · Technical requirements</a>
+<a href="#brand">8 · Brand &amp; design</a>
+<a href="#content-rules">9 · Content &amp; voice rules</a>
+<a href="#pm">10 · Project management &amp; delivery</a>
+<a href="#acceptance">11 · Acceptance criteria</a>
+<a href="#handover">12 · Handover checklist</a>
+<a href="#assets">13 · What's in this folder</a>
+</nav>
+
+<h2 id="about">1 · About Ighodalo Labs</h2>
+<p>Ighodalo Labs is a venture studio. It builds startups as a repeatable system, not one at a time. Its operating model is a programme called <b>Venture Pods</b>, which brings four roles together around each venture: the <b>Founder</b> (the idea and domain knowledge), the <b>Venture Pod</b> (the team that builds it), the <b>Investor</b> (capital, released against milestones), and <b>Ighodalo Labs</b> itself (facilitator, matching, and governance).</p>
+<p>The positioning in one line: <b>Ideas. Builders. Capital. Execution.</b> The belief behind it: great ideas are everywhere, talent is everywhere, capital is available, execution is rare. The studio exists to close that gap.</p>
+<div class="callout"><span class="lbl">Brand architecture: build this in</span>
+<p><b>Ighodalo Labs is the website's identity.</b> One brand, one name in the header. <b>Venture Pods is the programme within it</b>, the thing applications point to, not a competing brand with its own logo. Present Venture Pods as "our programme / how we work," never as a separate product.</p></div>
+
+<h2 id="goal">2 · Phase 1 objective</h2>
+<p>Ship a credible, fast marketing site that explains what Ighodalo Labs does and lets the right people apply. Two jobs, in priority order:</p>
+<ol>
+<li><b>Credibility.</b> A founder or developer who lands here should understand the model in under a minute and trust that this is a real, capable studio.</li>
+<li><b>Applications.</b> The single conversion action across the whole site is <b>Apply</b>. Every page routes toward it.</li>
+</ol>
+<div class="callout warn"><span class="lbl">Honest state, do not overstate</span>
+<p>The studio is <b>open for applications</b>. It is <b>not</b> a live, self-serve platform. Do not build or imply a member dashboard, a venture marketplace, investor logins, or a live scorecard, none of those exist yet. Copy says "open for applications," never "now live" or "join the platform."</p></div>
+
+<h2 id="scope">3 · Scope, in &amp; out</h2>
+<h4>In scope for Phase 1</h4>
+<ul>
+<li>Seven responsive marketing/content pages (see sitemap).</li>
+<li>One application form writing to a database, with an email notification to the Labs.</li>
+<li>Contact form (or mailto) and basic legal pages.</li>
+<li>SEO basics: titles, meta descriptions, Open Graph share card, favicon, sitemap.xml, robots.txt.</li>
+<li>Analytics (privacy-friendly, e.g. Vercel Analytics or Plausible).</li>
+<li>Full brand implementation from the design system in this folder.</li>
+</ul>
+<h4>Out of scope for Phase 1 (do not build)</h4>
+<table><tr><th>Excluded</th><th>Why / when</th></tr>
+<tr><td>Member / founder / investor dashboards</td><td>No live product yet</td></tr>
+<tr><td>Venture marketplace or public venture listings</td><td>Later phase</td></tr>
+<tr><td>Authentication / user accounts / login</td><td>Not needed for intake</td></tr>
+<tr><td>Live venture scorecard, reputation scores</td><td>Internal, not public</td></tr>
+<tr><td>Payments, investor onboarding flows</td><td>Later phase</td></tr>
+<tr><td>Blog / CMS</td><td>Optional Phase 2, leave a clean place for it</td></tr>
+<tr><td>Named client case studies</td><td>Track record stays anonymised (see §9)</td></tr>
+</table>
+
+<h2 id="sitemap">4 · Sitemap</h2>
+<table><tr><th>Path</th><th>Page</th><th>Purpose</th><th>Primary CTA</th></tr>
+<tr><td><code>/</code></td><td>Home</td><td>Explain the studio + model, build trust, drive Apply</td><td>Apply</td></tr>
+<tr><td><code>/how-it-works</code></td><td>How it works</td><td>The Venture Pods model, four pillars, lifecycle</td><td>Apply</td></tr>
+<tr><td><code>/apply</code></td><td>Apply</td><td>Three paths, choose one</td><td>Start application</td></tr>
+<tr><td><code>/apply/start</code></td><td>Application form</td><td>The intake form itself</td><td>Submit</td></tr>
+<tr><td><code>/about</code></td><td>About</td><td>Who the studio is, philosophy, what "ships" means</td><td>Apply</td></tr>
+<tr><td><code>/contact</code></td><td>Contact</td><td>General enquiries not covered by Apply</td><td>Send</td></tr>
+<tr><td><code>/privacy</code>, <code>/terms</code></td><td>Legal</td><td>Privacy policy, terms</td><td>None</td></tr>
+<tr><td><code>*</code></td><td>404</td><td>Branded not-found page, any unmatched path</td><td>Home / Apply</td></tr>
+</table>
+<p><b>Global header:</b> logo (top left, links home), nav links (How it works · About · Contact) in ink, and a single <span class="pill">Apply</span> button, the one Forest element in the header. <b>Global footer:</b> logo reversed on Forest, the descriptor <i>Build. Ship. Scale.</i>, nav repeat, legal links, and the registered-company line from §12.</p>
+
+<h2 id="pages">5 · Pages &amp; copy</h2>
+<p>Copy below is ready to use. It follows the voice rules in §9. Where a section needs body text not given here, write in the same register: plain, short sentences, no dashes of any kind (no em dashes, en dashes, or a hyphen used as a dash), no hype.</p>
+
+<h3>Home</h3>
+<div class="copy">
+<div class="fld">Hero, headline</div><div class="h">We build companies.</div>
+<div class="fld">Hero, subhead</div><div class="sub">Ideas. Builders. Capital. Execution. Ighodalo Labs turns promising ideas into companies through Venture Pods, a structured way to bring founders, builders, and capital together.</div>
+<div class="fld">Hero, buttons</div><div class="sub"><span class="pill">Apply now</span> &nbsp; <span class="pill out">See how it works</span></div>
+<div class="fld">Section: the model (four pillars)</div>
+<div class="sub"><b>A startup factory, not a startup.</b> Every venture brings four roles together:</div>
+<div class="sub">· <b>Founder</b>: brings the idea, the domain knowledge, and the conviction.<br>· <b>Venture Pod</b>: the team assembled to build and ship it.<br>· <b>Investor</b>: provides capital, released against milestones.<br>· <b>Ighodalo Labs</b>: facilitates, matches, and governs the model.</div>
+<div class="fld">Section: proof (anonymised, see §9)</div>
+<div class="sub"><b>Track record.</b> A selection of what we and our partners have shipped:<br>· An established marketplace business: rebuilt seller onboarding and listing tooling.<br>· A fintech risk-management tool: shipped a risk-scoring product for underwriting teams.<br>· A property-management platform: built leasing and maintenance software for an external client.</div>
+<div class="fld">Closing band</div>
+<div class="h">Great ideas are everywhere. Execution is rare.</div>
+<div class="sub"><span class="pill gold">Open for applications</span> &nbsp; <span class="pill">Apply now</span></div>
+</div>
+
+<h3>How it works</h3>
+<div class="copy">
+<div class="fld">Headline</div><div class="h">How Venture Pods work</div>
+<div class="fld">Subhead</div><div class="sub">Great ideas are everywhere. Talent is everywhere. Capital is available. Execution is rare. Venture Pods is how we close that gap.</div>
+<div class="fld">The four pillars</div><div class="sub">Reuse the pillar copy from Home, expanded one sentence each.</div>
+<div class="fld">The lifecycle (four steps)</div>
+<div class="sub"><b>01 Apply</b>: Founders, developers, and community teams apply.<br><b>02 Match</b>: We pair a founder with a venture pod and, where useful, an investor.<br><b>03 Build</b>: The pod ships the first version with the founder, inside a Venture Pod cycle.<br><b>04 Govern</b>: Ighodalo Labs facilitates the model and provides governance as the company grows.</div>
+<div class="fld">Closing CTA</div><div class="sub"><span class="pill">Apply now</span></div>
+</div>
+<div class="callout warn"><span class="lbl">Depth limit</span><p>Explain the model at the level above. Do <b>not</b> publish internal mechanics: pod compensation, equity splits, stipend figures, reputation scoring math, or milestone-funding tranche detail. Those are internal and must not appear on the site.</p></div>
+
+<h3>Apply</h3>
+<div class="copy">
+<div class="fld">Headline</div><div class="h">Choose your path</div>
+<div class="fld">Subhead</div><div class="sub">Applications are open. Pick the track that fits. It takes a few minutes.</div>
+<div class="fld">Three path cards (each: title · status · one line · button)</div>
+<div class="sub"><b>Founder</b> · <span class="pill gold">Open</span><br>Bring an idea and domain conviction. We match a pod and, where useful, capital. → <span class="pill">Apply as a founder</span></div>
+<div class="sub"><b>Developer</b> · <span class="pill gold">Rolling</span><br>Join a venture pod as a builder. Work across real, shipping products. → <span class="pill">Apply as a developer</span></div>
+<div class="sub"><b>Community</b> · <span class="pill gold">Open</span><br>Bring a team or help source ideas, talent, or capital into the model. → <span class="pill">Apply as a community</span></div>
+</div>
+<p>Each button opens the application form (§6) with the matching path pre-selected.</p>
+
+<h3>About</h3>
+<div class="copy">
+<div class="fld">Headline</div><div class="h">A studio that ships.</div>
+<div class="fld">Body</div><div class="sub">We build companies. Not one at a time, but as a repeatable system. We bring founders, builders, and capital together under one structure and stay hands-on from idea to launch. We earn our place by shipping, we take equity in the ventures we build, so we only win when they do.</div>
+<div class="fld">Philosophy line</div><div class="sub">Ideas are common. Execution is rare. Our job is to make execution repeatable.</div>
+</div>
+
+<h3>Contact</h3>
+<div class="copy">
+<div class="fld">Headline</div><div class="h">Get in touch</div>
+<div class="fld">Body</div><div class="sub">For anything that isn't an application. If you want to build, apply instead, it's the fastest route to us.</div>
+<div class="fld">Fields</div><div class="sub">Name · Email · Message · Submit. Same destination pattern as the application form (DB row + email), or a plain mailto if simpler for Phase 1.</div>
+</div>
+
+<h3>Legal</h3>
+<p><code>/privacy</code> and <code>/terms</code>, standard pages. Privacy must cover what the application form collects, where it is stored (Supabase), and how to request deletion. Use the registered-company details in §12 as the data controller. If final legal copy isn't ready, ship clearly-marked placeholder text and flag it, do not invent binding terms.</p>
+
+<h2 id="form">6 · Application form spec</h2>
+<p><b>One adaptive form.</b> The applicant picks a path at the top; a few fields adapt to the choice. One form is simpler to build and maintain than three for Phase 1.</p>
+<h4>Shared fields (all paths)</h4>
+<table><tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+<tr><td>Path</td><td>radio</td><td>Yes</td><td>Founder · Developer · Community. Pre-selected from the Apply card clicked.</td></tr>
+<tr><td>Full name</td><td>text</td><td>Yes</td><td></td></tr>
+<tr><td>Email</td><td>email</td><td>Yes</td><td>Validate format</td></tr>
+<tr><td>Location (country/city)</td><td>text</td><td>No</td><td></td></tr>
+<tr><td>Links (portfolio / site / LinkedIn)</td><td>text (url)</td><td>No</td><td>Free text, one per line</td></tr>
+<tr><td>Attachment</td><td>file</td><td>No</td><td>Optional. Founder deck or developer CV. PDF or DOC, max 10MB. Stored in Supabase Storage; URL saved on the row.</td></tr>
+<tr><td>Consent to be contacted</td><td>checkbox</td><td>Yes</td><td>Gates submit</td></tr>
+</table>
+<h4>Path-specific fields</h4>
+<table><tr><th>Path</th><th>Extra fields</th></tr>
+<tr><td>Founder</td><td>Idea / venture in one sentence (text); Stage (select: Just an idea · Early prototype · Already building); What validation exists so far (textarea, optional)</td></tr>
+<tr><td>Developer</td><td>Primary role (select: Product · Frontend · Backend · Design · AI/ML · Growth); Years of experience (select); Availability hrs/week (select)</td></tr>
+<tr><td>Community</td><td>Community / team name (text); What you bring (select: A builder team · Idea sourcing · Talent · Capital/network); Short description (textarea)</td></tr>
+</table>
+<h4>Behaviour</h4>
+<ul>
+<li>Client-side validation with inline errors (green focus ring, red error state per the design system).</li>
+<li>On submit: write a row to a Supabase <code>applications</code> table; fire an email notification to <code>applications@ighodalolabs.com</code>; show a success confirmation (modal or dedicated <code>/apply/thanks</code>).</li>
+<li>Success message: <b>"Application received. We review on a rolling basis and will be in touch within two weeks."</b></li>
+<li>Basic spam protection: honeypot field + rate limiting (and/or a lightweight captcha). No account required.</li>
+<li><b>Path pre-selection:</b> the Apply cards link to <code>/apply/start?path=founder|developer|community</code>. The form reads the query param and pre-selects the matching path (defaults to Founder if absent or invalid).</li>
+<li><b>Failure state:</b> if the database write or email fails, show an inline error with a retry and preserve everything the applicant has typed. Never a blank error screen or lost input.</li>
+<li>Store submission timestamp and the source path.</li>
+<li><b>Retention:</b> applicant data is kept per the privacy policy (7 years), then deleted. Offer a deletion-request route (email to <code>hello@ighodalolabs.com</code>).</li>
+</ul>
+<h4>Suggested <code>applications</code> table</h4>
+<p><code>id</code> · <code>created_at</code> · <code>path</code> · <code>full_name</code> · <code>email</code> · <code>location</code> · <code>links</code> · <code>attachment_url</code> · <code>payload</code> (jsonb, the path-specific answers) · <code>consent</code> · <code>source</code>.</p>
+
+<h2 id="tech">7 · Technical requirements</h2>
+<table><tr><th>Area</th><th>Requirement</th></tr>
+<tr><td>Framework</td><td><b>Next.js</b> (App Router) on <b>Vercel</b></td></tr>
+<tr><td>Data / backend</td><td><b>Supabase</b>: Postgres for the <code>applications</code> table, plus a serverless route/Edge Function for the email notification</td></tr>
+<tr><td>Email</td><td>Transactional email on submit (e.g. Resend or Supabase + provider) to <code>applications@ighodalolabs.com</code>. See §12 for mailbox provisioning.</td></tr>
+<tr><td>Hosting</td><td>Vercel. Note: Vercel's free/Hobby tier prohibits commercial use, so provision a paid seat before this represents the business publicly.</td></tr>
+<tr><td>Domain</td><td><code>ighodalolabs.com</code></td></tr>
+<tr><td>Performance</td><td>Lighthouse ≥ 90 on mobile for Performance, Accessibility, Best Practices, SEO. Static/SSG for marketing pages.</td></tr>
+<tr><td>Accessibility</td><td>WCAG 2.1 AA: semantic headings, labelled form fields, visible focus states, colour contrast (the palette meets it; keep Forest for text only at 14px+).</td></tr>
+<tr><td>Responsive</td><td>Mobile-first. At mobile width the horizontal logo reduces; below ~90px use the monogram, never a shrunken wordmark.</td></tr>
+<tr><td>SEO</td><td>Per-page title + meta description, Open Graph + Twitter card (1200×630 share image), favicon set, <code>sitemap.xml</code>, <code>robots.txt</code>.</td></tr>
+<tr><td>Analytics</td><td>Privacy-friendly (Vercel Analytics or Plausible). No invasive tracking.</td></tr>
+<tr><td>Error pages</td><td>Branded <code>404</code> (and <code>500</code>) page with routes back to Home and Apply.</td></tr>
+<tr><td>Data security</td><td>Enable Supabase Row Level Security on <code>applications</code>: inserts from the form only, no public read. Keep service keys server-side. Follow <code>PRE_LAUNCH_SECURITY_GUIDE.md</code>.</td></tr>
+<tr><td>Browser support</td><td>Current Chrome, Safari, Firefox, Edge, plus iOS Safari and Android Chrome. No IE.</td></tr>
+</table>
+
+<h2 id="brand">8 · Brand &amp; design</h2>
+<p>The full visual system is in this folder: <b>Brand &amp; UI Spec</b> (colours, type, logo, components) and the <b>Visual Reference</b>, a clickable build of these exact pages. Treat the Visual Reference as the intended look and behaviour; the Spec as the rules. Headlines in short:</p>
+<ul>
+<li><b>Colour:</b> Deep Forest <code>#183A37</code> (primary), Antique Gold <code>#B8933F</code> (accent, sparing), Graphite <code>#3B3F46</code>, Warm White <code>#F5F4F1</code> (dominant background), Rich Black <code>#1C1C1C</code> (text). One primary Forest action per view; gold is never a button fill.</li>
+<li><b>Type:</b> Hanken Grotesk (display/heading/body) + Space Grotesk (subheads, captions, labels), both free Google Fonts. Mixed case only, never all-caps headings or wordmark.</li>
+<li><b>Shape:</b> small 2-4px radii, structural not soft. Cards: white on Warm White, thin gold top-rule. Dividers: thin gold. Subtle shadows only.</li>
+<li><b>Logo:</b> use the supplied artwork in <code>assets/</code>, never rebuild it by typing the name. Keep clear space; keep the mark flat (no shadow, gradient, recolour, rotation).</li>
+</ul>
+
+<h2 id="content-rules">9 · Content &amp; voice rules</h2>
+<ul>
+<li>Plain language, short sentences. <b>No dashes in body copy, not em dashes, en dashes, or a spaced hyphen used as a dash.</b> Use a comma, a full stop, or rewrite the sentence. Direct statements, not hedging ("We build companies," not "We believe in building companies").</li>
+<li>Mixed case. All-caps only for small UI labels, sparingly.</li>
+<li>No emoji.</li>
+<li><b>"Open for applications"</b>, never "live," "operating," or "join the platform."</li>
+<li><b>Track record stays anonymised.</b> No client or venture names, no identifying detail, no statement of which builds came through the programme. Use the generic descriptors in the Home copy.</li>
+<li>Do not publish internal mechanics (pod pay, equity, reputation math, funding tranches).</li>
+</ul>
+
+<h2 id="pm">10 · Project management &amp; delivery</h2>
+<h4>Contacts</h4>
+<table><tr><th>Role</th><th>Who</th><th>Responsibility</th></tr>
+<tr><td>Build lead</td><td><b>Victor</b></td><td>Designs, builds, and ships Phase 1</td></tr>
+<tr><td>Client owner &amp; sign-off</td><td><b>Kunmi</b> (Ighodalo Labs)</td><td>Single point of contact. Victor reports to Kunmi. All questions, decisions, and approvals route through Kunmi.</td></tr>
+</table>
+<h4>Review cadence</h4>
+<ul>
+<li>Weekly progress check-in with Kunmi, by call or written async update, whichever suits.</li>
+<li>Blockers go to Kunmi as they arise, not held to the weekly slot.</li>
+<li>Each milestone below needs Kunmi's sign-off before the next begins.</li>
+</ul>
+<h4>Milestones</h4>
+<p>Indicative phasing. Dates are set with Kunmi at kickoff; the clock starts when the handover items in §12 are in hand, not at first contact.</p>
+<table><tr><th>#</th><th>Milestone</th><th>Deliverable</th><th>Target</th></tr>
+<tr><td>1</td><td>Kickoff &amp; setup</td><td>Repo created, Vercel + Supabase provisioned, domain access confirmed</td><td><span class="pill out">TBC</span></td></tr>
+<tr><td>2</td><td>Marketing pages</td><td>All static pages built and responsive, matching the Visual Reference</td><td><span class="pill out">TBC</span></td></tr>
+<tr><td>3</td><td>Application form + backend</td><td>Adaptive form writing to Supabase, email notification, spam protection</td><td><span class="pill out">TBC</span></td></tr>
+<tr><td>4</td><td>QA &amp; SEO</td><td>Lighthouse ≥ 90, accessibility pass, SEO essentials, cross-browser check</td><td><span class="pill out">TBC</span></td></tr>
+<tr><td>5</td><td>Launch</td><td>Live on <code>ighodalolabs.com</code>, mailboxes and legal finalised</td><td><span class="pill out">TBC</span></td></tr>
+</table>
+<h4>Commercials</h4>
+<p>Fee and payment schedule are agreed separately with Kunmi. Suggested structure: a deposit at kickoff and the balance on acceptance (§11), tied to the milestones above. <b>[Placeholder, confirm with Kunmi.]</b></p>
+
+<h2 id="acceptance">11 · Acceptance criteria</h2>
+<p>Phase 1 is accepted when, on the live domain:</p>
+<ol>
+<li>All seven pages render correctly and responsively (mobile + desktop), matching the Visual Reference and Brand Spec.</li>
+<li>An application can be submitted from each of the three paths; each writes a row to Supabase <b>and</b> triggers the email notification to the Labs.</li>
+<li>Form validation, error states, and the success confirmation all work; spam protection is in place.</li>
+<li>Lighthouse mobile ≥ 90 across all four categories on Home and Apply.</li>
+<li>SEO essentials present (titles, meta, OG share card, favicon, sitemap, robots).</li>
+<li>No named clients anywhere; no dashboard/marketplace/login present; copy reads "open for applications."</li>
+<li>Legal pages present (final or clearly-marked placeholder), footer carries the registered-company line.</li>
+</ol>
+
+<h2 id="handover">12 · Handover checklist &amp; open items from the Labs</h2>
+<p>The Labs will supply the following. Flag any blockers early, the timeline starts when these are in hand, not at kickoff.</p>
+<table><tr><th>Item</th><th>Status</th></tr>
+<tr><td>Registered company name</td><td><b>IGHODALO LABS LTD</b></td></tr>
+<tr><td>Company registration no. (RC)</td><td><b>9713283</b>, incorporated 27 July 2026 under CAMA 2020 (Nigeria)</td></tr>
+<tr><td>Notification inbox for applications</td><td><b>applications@ighodalolabs.com</b> (planned). Note: <code>admin@ighodalolabs.com</code> is the only live mailbox today, so provision <code>applications@</code> before go-live.</td></tr>
+<tr><td>General contact email</td><td><b>hello@ighodalolabs.com</b> (planned, to provision before go-live)</td></tr>
+<tr><td>Registered address for footer/legal</td><td><b>10 Ferrari Close, Alpha Grace Estate, Ibadan-Dugbe, Ibadan, Oyo State 200285, Nigeria</b></td></tr>
+<tr><td>Domain access (<code>ighodalolabs.com</code>)</td><td><span class="pill out">To confirm</span></td></tr>
+<tr><td>Supabase + Vercel access (shared org/team)</td><td><span class="pill out">To provision</span></td></tr>
+<tr><td>Final legal copy (privacy / terms)</td><td><span class="pill out">Placeholder OK for build; finalise before public launch</span></td></tr>
+<tr><td>Fonts</td><td><b>Hanken Grotesk + Space Grotesk</b>, both free from Google Fonts. No licensing needed.</td></tr>
+<tr><td>Favicon + 1200×630 OG share image</td><td><span class="pill out">Can be produced from the monogram in <code>assets/</code></span></td></tr>
+</table>
+
+<h2 id="assets">13 · What's in this folder</h2>
+<table><tr><th>Item</th><th>What it is</th></tr>
+<tr><td><code>Website Brief.html</code></td><td>This document</td></tr>
+<tr><td><code>Brand &amp; UI Spec.html</code></td><td>Colours, type, logo, components, the visual rules</td></tr>
+<tr><td><code>Visual Reference/index.html</code></td><td>Clickable build of these pages, open in a browser, click through. Reference for look + behaviour, not production code.</td></tr>
+<tr><td><code>assets/</code></td><td>Logo lockups (4 colourways), monogram set, vector SVGs, colour-palette reference</td></tr>
+<tr><td><code>README.txt</code></td><td>Folder guide + what's authoritative</td></tr>
+</table>
+
+<footer class="foot">Ighodalo Labs · Website Phase 1 Brief · IL-WEB-P1-2026-V1 · Build. Ship. Scale.</footer>
+
+</div></body></html>
