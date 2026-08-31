@@ -5,7 +5,7 @@ import { pageMetadata } from '../../lib/site.mjs';
 export const metadata = pageMetadata({ title: 'Contact', description: 'Contact Ighodalo Labs for general, partnership, or institutional enquiries not covered by an application.', path: '/contact' });
 
 export default function Contact() {
-  const email = process.env.CONTACT_EMAIL || 'support@ighodalolabs.com';
+  const email = (process.env.CONTACT_EMAIL && !process.env.CONTACT_EMAIL.includes('hello@')) ? process.env.CONTACT_EMAIL : 'support@ighodalolabs.com';
   return (
     <main id="main">
       <PageIntro eyebrow="Contact" title="Get in touch.">
