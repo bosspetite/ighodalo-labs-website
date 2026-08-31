@@ -23,7 +23,7 @@ export default function Header() {
         <Link className="brand" href="/" aria-label="Ighodalo Labs home">
           <img src={onHome ? '/logo-warmwhite.png' : '/logo-forest.png'} alt="Ighodalo Labs" />
         </Link>
-        <button ref={toggleRef} className="menu-button" type="button" aria-expanded={open} aria-controls="primary-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>
+        <button ref={toggleRef} className={open ? 'menu-button is-open' : 'menu-button'} type="button" aria-expanded={open} aria-controls="primary-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(current => !current)}>
           <span className="sr-only">Toggle navigation</span>
           <span /><span />
         </button>
