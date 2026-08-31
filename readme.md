@@ -1,11 +1,13 @@
-# Ighodalo Labs website
+# Ighodalo Labs
 
-Ighodalo Labs is an AI-native, builders-first Venture Studio that builds and strengthens companies. This repository contains its Phase 1 institutional website and secure application intake architecture.
+The production website for Ighodalo Labs—an AI-native, builders-first venture studio that builds and strengthens companies.
+
+The experience follows the Ighodalo Labs design system: editorial typography, deep green and warm neutral surfaces, restrained gold accents, purposeful motion, and real-world company-building photography. Its core operating idea is simple: **Build. Ship. Scale.**
 
 ## Stack
 
 - Next.js 16 App Router and React 19
-- CSS using the official Ighodalo Labs design system
+- Custom CSS implementing the Ighodalo Labs design system
 - Pinned Fontsource packages for Hanken Grotesk and Space Grotesk
 - Supabase Postgres and private Storage through server-only REST calls
 - Cloudflare Turnstile
@@ -22,6 +24,20 @@ Ighodalo Labs is an AI-native, builders-first Venture Studio that builds and str
 
 Without external credentials, public pages work locally. The intake endpoint fails safely with a configuration-required response. Local development has an explicit Turnstile bypass and in-memory rate limiter. Production fails closed when either production control is missing.
 
+## Repository structure
+
+```text
+app/                  Next.js pages, layouts, and API routes
+lib/                  Server integrations, validation, and security helpers
+public/               Production images, icons, and brand assets
+supabase/migrations/  Ordered database migrations
+tests/                Application intake and failure-path tests
+IMPLEMENTATION.md     Product and engineering implementation notes
+LAUNCH-RUNBOOK.md     Pre-launch and production verification checklist
+```
+
+Local design explorations, temporary exports, credentials, dependencies, and build output are intentionally excluded from the production repository.
+
 ## Public routes
 
 - `/`
@@ -37,19 +53,19 @@ The app also includes branded not-found, route error, and global error states. `
 
 ## Application architecture
 
-Founder, Builder, and Community / Specialist share one controlled adaptive form. The browser sends multipart form data and a stable idempotency key to the server route. The server validates fields, honeypot, Turnstile, rate limit, attachment metadata, and file signature before private upload and persistence.
+Founder, Builder, and Community share one controlled adaptive form. The browser sends multipart form data and a stable idempotency key to the server route. The server validates fields, honeypot, Turnstile, rate limit, attachment metadata, and file signature before private upload and persistence.
 
 The browser never writes to Supabase. The service-role key remains server-only. A unique database constraint prevents duplicate application rows. Notification failures preserve the application, record a non-sensitive retry state, and return an honest stored-but-notified-later response.
 
 ## Supabase setup
 
 1. Create the production Supabase project.
-2. Apply `supabase/migrations/202608300001_create_applications.sql`.
+2. Apply the ordered files in `supabase/migrations/`, or use `supabase/IGHODALO_LABS_SUPABASE_SETUP.sql` for a fresh consolidated setup.
 3. Confirm RLS is enabled and `anon` and `authenticated` have no table privileges.
-4. Confirm the `applications-private` bucket exists and is not public.
+4. Confirm the `application-attachments` bucket exists and is private.
 5. Confirm no public Storage policy grants applicant-file access.
-6. Set `SUPABASE_APPLICATIONS_BUCKET=applications-private`.
-7. Keep `SUPABASE_SERVICE_ROLE_KEY` out of every `NEXT_PUBLIC` variable.
+6. Set `SUPABASE_APPLICATIONS_BUCKET=application-attachments`.
+7. Keep `SUPABASE_SERVICE_ROLE_KEY` server-only and outside every `NEXT_PUBLIC_` variable.
 
 ## Turnstile, email, and rate limiting
 
@@ -77,10 +93,6 @@ Tests cover all three path schemas, invalid input, consent, attachment rejection
 
 Do not deploy until every blocker in `LAUNCH-RUNBOOK.md` is complete. When authorised, create or link the paid Vercel project, configure environment variables separately for preview and production, verify the canonical domain, run the full build and smoke-test matrix, and only then promote the deployment.
 
-## Source material
-
-The supplied brand assets, design tokens, briefs, UI kit, and institutional source documents remain in the repository as reference material. Where older concepts conflict with the canonical institutional definition, the current production implementation and `IMPLEMENTATION.md` document the resolution.
-
 ## Known launch blockers
 
-Production infrastructure, mailboxes, canonical domain and DNS, final legal review, retention policy, processor confirmation, analytics selection, and live end-to-end smoke tests remain external launch requirements.
+Turnstile, transactional email, Upstash rate limiting, the canonical domain and DNS, final legal review, retention policy, processor confirmation, analytics selection, and live end-to-end smoke tests remain external launch requirements until completed in `LAUNCH-RUNBOOK.md`.
