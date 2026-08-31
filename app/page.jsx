@@ -87,6 +87,7 @@ export default function Home() {
         <div className="shell closing-inner">
           <p className="eyebrow">The next company</p>
           <div className="closing-words" aria-label="Build. Ship. Scale."><span>Build.</span><span>Ship.</span><span>Scale.</span></div>
+          <figure className="closing-photo"><Image src="/images/next-company-tech-team.jpg" alt="Software developers reviewing code together in a contemporary technology workspace" fill priority sizes="(max-width: 768px) 100vw, 34vw" /></figure>
           <div className="closing-invitation"><p><span>Have something worth building</span><span>or strengthening?</span></p><Link className="button button-primary" href="/apply">Apply now</Link></div>
         </div>
       </section>
