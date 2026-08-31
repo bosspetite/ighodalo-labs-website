@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { isHoneypotClean, MAX_ATTACHMENT_BYTES, validateApplication, validateAttachment } from '../lib/application.mjs';
-import { checkRateLimit, verifyTurnstile } from '../lib/integrations.mjs';
+import { checkRateLimit, formatNotificationEmail, verifyTurnstile } from '../lib/integrations.mjs';
 import { persistAndNotify } from '../lib/submission-flow.mjs';
 
 const shared = { fullName: 'Ada Builder', email: 'ADA@EXAMPLE.COM', location: 'Lagos', links: 'https://example.com', consentToContact: true };
@@ -33,3 +33,11 @@ test('notification failure transitions to failed and retry reuses row', async ()
 test('development rate limit rejects attempts beyond limit', async () => { const key = `test-${Date.now()}`; const now = () => 1000; for (let i = 0; i < 5; i++) assert.equal((await checkRateLimit(key, { now })).ok, true); const limited = await checkRateLimit(key, { now }); assert.equal(limited.ok, false); assert.equal(limited.code, 'rate_limited'); });
 test('database failure does not attempt storage or notification', async () => { const setup = memoryDeps({ databaseFails: true }); await assert.rejects(() => persistAndNotify({ idempotencyKey: 'stable_key_123456', data: validateApplication(founder).data, attachment: null, deps: setup.deps }), error => error.safeCode === 'database_write_failed'); assert.equal(setup.calls.uploads, 0); assert.equal(setup.calls.notifications, 0); });
 test('storage failure marks application recoverable and does not notify', async () => { const setup = memoryDeps({ storageFails: true }); const file = new File([new Uint8Array([0x25,0x50,0x44,0x46,0x2d])], 'deck.pdf', { type: 'application/pdf' }); const attachment = (await validateAttachment(file)).attachment; await assert.rejects(() => persistAndNotify({ idempotencyKey: 'stable_key_123456', data: validateApplication(founder).data, attachment, deps: setup.deps }), error => error.safeCode === 'attachment_upload_failed'); assert.equal(setup.calls.applicationUpdates.at(-1).submission_status, 'attachment_failed'); assert.equal(setup.calls.applicationUpdates.at(-1).attachment_path, null); assert.equal(setup.calls.notifications, 0); });
+test('formatNotificationEmail formats structured subject and body correctly', () => {
+  const sample = { id: 'app-999', application_path: 'founder', full_name: 'Ada Builder', email: 'ada@example.com', location: 'Lagos', venture_description: 'A venture', entry_state: 'Product', attachment_path: 'path/doc.pdf' };
+  const { subject, text } = formatNotificationEmail(sample);
+  assert.equal(subject, 'New Founder application — Ighodalo Labs');
+  assert.equal(text.includes('Applicant:\nAda Builder'), true);
+  assert.equal(text.includes('Application ID:\napp-999'), true);
+  assert.equal(text.includes('Attachment:'), true);
+});
