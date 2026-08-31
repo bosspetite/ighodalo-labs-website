@@ -28,7 +28,7 @@ export async function POST(request) {
 
     const ip = request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
     const limitKey = `applications:${crypto.createHash('sha256').update(ip).digest('hex')}`;
-    const rateLimit = await checkRateLimit(limitKey);
+    const rateLimit = await checkRateLimit(limitKey, { limit: process.env.NODE_ENV === 'production' ? 5 : 200 });
     if (!rateLimit.ok) return response(429, { ok: false, code: rateLimit.code, message: 'Too many attempts were made. Please wait and try again.' });
 
     const turnstile = await verifyTurnstile(String(form.get('turnstileToken') || ''), ip);

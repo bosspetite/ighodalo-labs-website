@@ -5,9 +5,9 @@ import { checkRateLimit, verifyTurnstile } from '../lib/integrations.mjs';
 import { persistAndNotify } from '../lib/submission-flow.mjs';
 
 const shared = { fullName: 'Ada Builder', email: 'ADA@EXAMPLE.COM', location: 'Lagos', links: 'https://example.com', consentToContact: true };
-const founder = { ...shared, path: 'founder', description: 'A practical company serving a clear market need.', entryState: 'Product', operatingContext: '', evidence: '' };
+const founder = { ...shared, path: 'founder', description: 'A practical company serving a clear market need with structured execution, engineering talent, clear customer validation, and strong governance from inception to scale across our active operational markets.', entryState: 'Product', operatingContext: '', evidence: '' };
 const builder = { ...shared, path: 'builder', primaryCapability: 'Operations', experience: 'Experienced, 3 to 5 years', availability: '6 to 10 hours', portfolioLinks: 'https://example.com/work' };
-const community = { ...shared, path: 'community', communityName: 'Operators Network', category: 'operations', communityDescription: 'We bring experienced operators and practical systems.' };
+const community = { ...shared, path: 'community', communityName: 'Operators Network', category: 'operations', communityDescription: 'We bring experienced operators, technical advisors, and practical systems to accelerate venture studio development and support our cohort companies with structured resources, direct execution capability, and institutional depth across our network.' };
 
 test('Founder valid submission schema', () => { const result = validateApplication(founder); assert.equal(result.success, true); assert.equal(result.data.email, 'ada@example.com'); });
 test('Builder valid submission schema', () => assert.equal(validateApplication(builder).success, true));
