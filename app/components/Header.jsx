@@ -1,0 +1,39 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+
+export default function Header() {
+  const pathname = usePathname();
+  const onHome = pathname === '/';
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef(null);
+  const firstLinkRef = useRef(null);
+  useEffect(() => {
+    document.body.classList.toggle('nav-open', open);
+    if (open) firstLinkRef.current?.focus();
+    const onKeyDown = event => { if (event.key === 'Escape' && open) { setOpen(false); toggleRef.current?.focus(); } };
+    document.addEventListener('keydown', onKeyDown);
+    return () => { document.body.classList.remove('nav-open'); document.removeEventListener('keydown', onKeyDown); };
+  }, [open]);
+  return (
+    <header className={onHome ? 'site-header site-header-dark' : 'site-header'}>
+      <div className="nav-wrap">
+        <Link className="brand" href="/" aria-label="Ighodalo Labs home">
+          <img src={onHome ? '/logo-warmwhite.png' : '/logo-forest.png'} alt="Ighodalo Labs" />
+        </Link>
+        <button ref={toggleRef} className="menu-button" type="button" aria-expanded={open} aria-controls="primary-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>
+          <span className="sr-only">Toggle navigation</span>
+          <span /><span />
+        </button>
+        <nav id="primary-nav" className={open ? 'nav-links is-open' : 'nav-links'} aria-label="Primary navigation">
+          <Link ref={firstLinkRef} href="/how-it-works" onClick={() => setOpen(false)}>How it works</Link>
+          <Link href="/about" onClick={() => setOpen(false)}>About</Link>
+          <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
+          <Link className="button button-small" href="/apply" onClick={() => setOpen(false)}>Apply</Link>
+        </nav>
+      </div>
+    </header>
+  );
+}

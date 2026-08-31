@@ -1,0 +1,2 @@
+import Link from 'next/link';import PageIntro from './components/PageIntro';
+export default function NotFound(){return <main id="main"><PageIntro eyebrow="404" title="Page not found."><p>The page you are looking for is not here.</p></PageIntro><section className="content-page"><div className="shell error-actions"><Link className="button" href="/">Home</Link><Link className="text-link" href="/apply">Apply →</Link></div></section></main>}

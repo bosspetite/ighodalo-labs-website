@@ -1,0 +1,16 @@
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
+
+.next/
+node_modules/
+.DS_Store
+.venv/
+tmp/
+chii.txt
+uploads/
+*.log

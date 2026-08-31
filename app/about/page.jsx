@@ -1,0 +1,15 @@
+import Link from 'next/link';
+import PageIntro from '../components/PageIntro';
+import BuildersFirst from '../components/BuildersFirst';
+import { pageMetadata } from '../../lib/site.mjs';
+
+export const metadata = pageMetadata({ title: 'About', description: 'Learn why Ighodalo Labs exists and how its AI-native, builders-first Venture Studio model strengthens companies.', path: '/about' });
+
+export default function About() {
+  return <main id="main">
+    <PageIntro eyebrow="About Ighodalo Labs" title="We build and strengthen companies."><p>Ighodalo Labs is an AI-native, builders-first Venture Studio. We bring founders, builders, capital, specialists, and execution together around what a particular company needs.</p></PageIntro>
+    <section className="about-mission section"><div className="shell"><p className="eyebrow">Our mission</p><div className="mission-statement"><p>We build companies because companies create opportunities.</p><p>We create opportunities because opportunities create choices.</p><p>And people deserve the dignity of choice.</p></div><div className="mission-detail"><h2>Economic dignity means meaningful economic choice.</h2><p>Productive companies can create places to work, learn, and build. They can create supplier demand, careers, ownership pathways, future founders, investment opportunities, and meaningful economic alternatives. No single institution creates all of that alone, but stronger companies can widen what is possible.</p></div></div></section>
+    <BuildersFirst />
+    <section className="about-system section"><div className="shell"><div className="about-system-grid"><article><p className="eyebrow">AI-native</p><h2>An operating layer, not an eligibility test.</h2><p>AI increases leverage across research, diagnosis, strategy, company design, product and service work, operations, finance, data, sales, marketing, documentation, governance support, monitoring, decisions, and institutional learning. Human judgment and accountability remain essential.</p></article><article><p className="eyebrow">Venture Pods</p><h2>Capability shaped around the company.</h2><p>Venture Pods are multidisciplinary execution units. Their composition changes with the work, bringing together only the capabilities a company needs at that time.</p></article><article><p className="eyebrow">Build. Ship. Scale.</p><h2>A clear Studio progression.</h2><p>We create or strengthen the company, move it into a tested and operationally credible state, then help it graduate toward independent growth or the next appropriate pathway.</p></article></div><div className="about-clarity"><strong>What this means in practice</strong><p>We are not a generic software agency, a charity programme, or an advisory-only incubator. We do not require every venture to be an AI company, and we do not promise that every venture succeeds. We bring structure and hands-on execution to the serious work of company building.</p></div><Link className="button" href="/apply">Build with us</Link></div></section>
+  </main>;
+}
