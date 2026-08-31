@@ -1,0 +1,28 @@
+<!-- @dsCard group="Components" viewport="700x320" name="Forms" subtitle="Input, Select, Checkbox, Radio, Switch" -->
+<html><head><link rel="stylesheet" href="../../styles.css"><script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script><script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script><script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script><script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;font-family:var(--font-body);background:var(--surface-page);padding:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.group{display:flex;flex-direction:column;gap:10px}</style></head><body>
+<div id="root"></div>
+<script type="text/babel">
+const { Input, Select, Checkbox, Radio, Switch } = window.IghodaloLabsDesignSystem_a48a5d;
+function Demo(){
+  const [v,setV]=React.useState('');
+  const [chk,setChk]=React.useState(true);
+  const [path,setPath]=React.useState('founder');
+  const [sw,setSw]=React.useState(false);
+  return (<div className="grid">
+    <div className="group">
+      <Input label="Full name" placeholder="Ada Lovelace" value={v} onChange={(e)=>setV(e.target.value)} />
+      <Input label="Email" type="email" error="Enter a valid email" />
+      <Select label="Application path" options={[{label:'Founder',value:'founder'},{label:'Developer',value:'developer'},{label:'Community',value:'community'}]} value={path} onChange={()=>{}} />
+    </div>
+    <div className="group">
+      <Checkbox label="I agree to the terms" checked={chk} onChange={(e)=>setChk(e.target.checked)} />
+      <Radio name="path" label="Founder track" checked={path==='founder'} onChange={()=>setPath('founder')} />
+      <Radio name="path" label="Developer track" checked={path==='developer'} onChange={()=>setPath('developer')} />
+      <Switch label="Email me updates" checked={sw} onChange={(e)=>setSw(e.target.checked)} />
+    </div>
+  </div>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

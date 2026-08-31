@@ -1,0 +1,451 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyPropGuard — Strategic Product Record</title>
+<link rel="stylesheet" href="./doc-styles.css">
+<style>doc-page:not(:defined){visibility:hidden}</style>
+</head>
+<body>
+<doc-page margin="0.8in">
+
+<div slot="header" class="pg-head"><img src="./assets/monogram-forest-tight.png" alt=""><span class="r">MyPropGuard · Working Document</span></div>
+<div slot="footer" class="pg-foot"><span>Ighodalo Labs Ltd · Internal working document</span><span class="tag">v1.2 · August 2026</span></div>
+
+<div class="il">
+
+<header class="cover">
+<img class="mark" src="./assets/logo-forest-tight.png" alt="Ighodalo Labs">
+<span class="kicker">Strategic Product Record · Working Document</span>
+<h1>MyPropGuard<br>Working Document</h1>
+<hr class="rule">
+<p class="lead">Product, business, delivery, and integration roadmap. A single strategic source of truth maintained as decisions, integrations, and commercial milestones are confirmed.</p>
+<div class="meta">
+<span>Document</span><b>Strategic product record</b>
+<span>Version</span><b>1.2</b>
+<span>Date</span><b>August 2026</b>
+<span>Classification</span><b>Internal working document</b>
+</div>
+</header>
+
+<div class="promise"><span class="k">Core promise</span><span class="line">Trade your strategy. Let MyPropGuard enforce your discipline.</span></div>
+
+<h2 style="margin-top:40px">Current position</h2>
+<div class="stat-grid">
+<div class="stat"><div class="k">Product scope</div><div class="v">Multi-platform</div><p>Risk enforcement across trading ecosystems; MT5 is the pilot, not the boundary.</p></div>
+<div class="stat"><div class="k">Current phase</div><div class="v">Pre-launch, in build</div><p>Pilot integration, production billing, compliance, and beta validation remain in progress.</p></div>
+<div class="stat"><div class="k">Pilot connector</div><div class="v">FX-Socket (API2Trade)</div><p>Confirmed trading API vendor for the MetaTrader 5 pilot.</p></div>
+<div class="stat"><div class="k">Operating company</div><div class="v">Ighodalo Labs Ltd</div><p>Business registration has been completed.</p></div>
+<div class="stat"><div class="k">Merchant of record</div><div class="v">Creem</div><p>Selected for subscription billing and Merchant-of-Record responsibilities.</p></div>
+<div class="stat"><div class="k">Website connectivity</div><div class="v">Resolved</div><p>The earlier domain and access connection issue has been fixed.</p></div>
+</div>
+
+<h2>Executive update</h2>
+<p>This revision strengthens the project record, confirms the latest commercial and technical decisions, and converts the roadmap into a fully editable working section.</p>
+<ul>
+<li>FX-Socket (API2Trade) is now the confirmed API vendor for the MetaTrader 5 pilot.</li>
+<li>Ighodalo Labs Ltd has completed business registration and is the operating company behind MyPropGuard.</li>
+<li>Creem has been selected as the Merchant of Record for subscription payments.</li>
+<li>The earlier website and domain connection issue has been resolved.</li>
+<li>The language now reflects MyPropGuard as a multi-platform trading risk-enforcement product, with MT5 CFD prop trading as the pilot market rather than the permanent product boundary.</li>
+<li>The roadmap has been rebuilt as an editable, status-based programme view rather than an embedded image.</li>
+</ul>
+<div class="callout"><span class="lbl">How to use this document</span><p>This is an editable working document. Operational statuses should be updated as integrations, compliance reviews, beta testing, and commercial milestones are completed.</p></div>
+<div class="pair-grid">
+<div class="pair pos"><div class="h">Purpose</div><p>A single strategic source of truth for the product vision, commercial model, operating decisions, roadmap, and open questions.</p></div>
+<div class="pair neg"><div class="h">Not a substitute for</div><p>The delivery PRD, system architecture, API specification, security design, legal terms, incident runbooks, or detailed project plan.</p></div>
+</div>
+
+<h2>Contents</h2>
+<nav class="toc">
+<a href="#s1"><span class="num">01</span>The simplest description</a>
+<a href="#s2"><span class="num">02</span>Why the project was started</a>
+<a href="#s3"><span class="num">03</span>Product philosophy</a>
+<a href="#s4"><span class="num">04</span>Who it is for</a>
+<a href="#s5"><span class="num">05</span>Rules to enforce</a>
+<a href="#s6"><span class="num">06</span>Expected user workflow</a>
+<a href="#s7"><span class="num">07</span>Technical direction</a>
+<a href="#s8"><span class="num">08</span>Compliance position</a>
+<a href="#s9"><span class="num">09</span>Business model and pricing</a>
+<a href="#s10"><span class="num">10</span>Payments and Merchant of Record</a>
+<a href="#s11"><span class="num">11</span>Website and branding</a>
+<a href="#s12"><span class="num">12</span>Relationship with Ighodalo Labs</a>
+<a href="#s13"><span class="num">13</span>Integration roadmap</a>
+<a href="#s14"><span class="num">14</span>What has been settled</a>
+<a href="#s15"><span class="num">15</span>What is still unresolved</a>
+<a href="#s16"><span class="num">16</span>Pilot readiness and measures</a>
+<a href="#s17"><span class="num">17</span>Key risks and controls</a>
+<a href="#s18"><span class="num">18</span>Decision and change log</a>
+<a href="#s19"><span class="num">19</span>Current assessment</a>
+</nav>
+
+<h2 id="s1"><span class="n">01</span>The simplest description</h2>
+<p>MyPropGuard is a cloud-based automated risk-management and rule-enforcement platform for active traders across multiple electronic trading ecosystems.</p>
+<div class="promise alt"><span class="k">In one line</span><span class="line">Trade your strategy. Let MyPropGuard enforce your discipline.</span></div>
+<p>The product does not generate signals, choose trades, copy trades, manage accounts, or tell traders what to buy or sell. The trader defines the rules; MyPropGuard monitors the connected account and automatically acts when those rules are breached.</p>
+<p>MetaTrader 5 for CFD and prop-firm traders is the pilot integration and initial commercial wedge. The broader product is designed to expand across CFD, crypto-derivatives, and futures platforms as the roadmap progresses.</p>
+<h4>Current pilot positioning</h4>
+<ul>
+<li>Built first for MetaTrader 5 traders, particularly CFD prop traders.</li>
+<li>No user-managed EA, VPS, or complex local installation.</li>
+<li>Real-time account and position monitoring.</li>
+<li>Automatic enforcement of trader-defined risk rules.</li>
+<li>Telegram alerts and an auditable record of rule triggers and actions.</li>
+<li>A platform architecture intended to support cTrader, crypto derivatives, futures, and other trading ecosystems over time.</li>
+</ul>
+
+<h2 id="s2"><span class="n">02</span>Why the project was started</h2>
+<p>The idea came from the founder's experience as an algo trader, active trader, and prop-firm participant. The core observation is that many traders do not lose accounts because their strategies are completely ineffective. They lose them because, under pressure, they break the rules that were supposed to protect the account:</p>
+<ul>
+<li>Revenge trading after a loss.</li>
+<li>Increasing lot size to recover quickly.</li>
+<li>Overtrading or taking low-quality setups.</li>
+<li>Trading outside approved sessions.</li>
+<li>Ignoring daily drawdown limits.</li>
+<li>Continuing after consecutive losses.</li>
+<li>Giving back protected profits.</li>
+<li>Refusing to exit when the original trade idea is invalid.</li>
+</ul>
+<p>A normal trading plan is still only a written instruction. It depends on the trader having enough discipline to obey it during stressful conditions. MyPropGuard converts those rules into software-enforced controls. The founder story has included being open about losing funded accounts and deciding to build the protection that would have helped prevent those failures.</p>
+
+<h2 id="s3"><span class="n">03</span>Product philosophy</h2>
+<p>MyPropGuard is not intended to improve a trader's entries. It is intended to protect the trader from preventable rule-breaking.</p>
+<ul>
+<li>The trader owns the strategy.</li>
+<li>The trader defines the risk limits.</li>
+<li>MyPropGuard monitors the connected trading account.</li>
+<li>MyPropGuard intervenes only when a predefined rule or threshold is triggered.</li>
+<li>The trader should not be able to casually override protection during an emotional session.</li>
+<li>Every enforcement action should be transparent, logged, and explainable.</li>
+</ul>
+<div class="callout"><span class="lbl">Broader vision</span><p>A world where traders can enforce their own rules, protect capital, and trade confidently across multiple platforms.</p></div>
+<h4>Product-development principle</h4>
+<ul>
+<li>Simple, high-value rules first.</li>
+<li>Advanced behavioural and portfolio-level rules second.</li>
+<li>Multiple platform integrations after the pilot is stable.</li>
+<li>Reliability, security, and transparency before unnecessary complexity.</li>
+</ul>
+
+<h2 id="s4"><span class="n">04</span>Who it is for</h2>
+<p>The broader customer is an active trader who understands their strategy but needs consistent, automated enforcement of risk and discipline rules across connected trading accounts. The initial customer is an individual MetaTrader 5 CFD or prop trader. This focused pilot provides a clear entry market while the product develops toward additional platforms and asset classes.</p>
+<h4>Strong early user profiles</h4>
+<ul>
+<li>Traders completing prop-firm evaluations or managing funded accounts.</li>
+<li>Traders operating several accounts.</li>
+<li>Traders who revenge trade, overtrade, or increase risk after losses.</li>
+<li>Traders who frequently violate maximum daily-loss rules.</li>
+<li>Traders who need an external enforcement layer rather than another written checklist.</li>
+<li>Traders who prefer a cloud service instead of managing a local EA or VPS.</li>
+<li>Crypto-derivatives and futures traders who will benefit as supported integrations expand.</li>
+</ul>
+<h4>The product is not primarily for</h4>
+<div class="avoid"><span class="t">Out of audience</span><ul>
+<li>Signal providers.</li>
+<li>Copy-trading businesses.</li>
+<li>Account managers.</li>
+<li>Trading teams using one shared strategy across unrelated users.</li>
+<li>Traders attempting to bypass broker, exchange, or prop-firm rules.</li>
+<li>High-frequency, latency-arbitrage, or other prohibited trading systems.</li>
+</ul></div>
+
+<h2 id="s5"><span class="n">05</span>The rules MyPropGuard is intended to enforce</h2>
+<p>The rule engine is designed to be platform-agnostic. The exact enforcement options available will depend on the capabilities and restrictions of each connected platform.</p>
+<h3>Simple rules, first-release foundation</h3>
+<h4>Maximum daily loss</h4>
+<p>The trader defines the maximum acceptable daily loss or drawdown. When the threshold is reached, MyPropGuard may close open positions, prevent or reverse additional positions, lock trading until the configured reset time, and send an immediate notification.</p>
+<h4>Maximum position or order size</h4>
+<p>Any new trade above the trader's approved size may be blocked, reduced, or closed, depending on the capabilities of the connected platform.</p>
+<h4>Maximum number of trades</h4>
+<p>Once the configured trade count is reached, additional trades may be prevented for the relevant period.</p>
+<h4>Trading-session restrictions</h4>
+<p>The trader specifies approved trading hours. Trades opened outside those hours may be blocked, closed, or flagged.</p>
+<h4>Consecutive-loss protection</h4>
+<p>The trader can define how many consecutive losses are permitted before trading is suspended or additional confirmation is required.</p>
+<h3>Advanced rules, later-stage capabilities</h3>
+<h4>Profit protection and profit lockout</h4>
+<p>Once a profit threshold is reached, the trader can define how much must be protected, or choose to stop trading after a specified daily profit is achieved.</p>
+<h4>Trade expiry</h4>
+<p>A position can be treated as invalid after a predefined period. Possible actions include closing the position, moving the stop loss, restricting additional entries, or notifying the trader before intervention.</p>
+<h4>Exposure restrictions</h4>
+<p>Limits can eventually be applied to one position, one instrument, one account, a group of accounts, or an entire portfolio.</p>
+<h4>Behavioural rules</h4>
+<p>The longer-term direction includes conditions designed to identify and stop patterns such as rapid re-entry, escalating risk after a loss, repeated rule overrides, and uncontrolled account-to-account exposure.</p>
+
+<h2 id="s6"><span class="n">06</span>The expected user workflow</h2>
+<ol>
+<li>The user creates a MyPropGuard account.</li>
+<li>The user selects a subscription plan.</li>
+<li>The user connects one or more supported trading accounts.</li>
+<li>MyPropGuard establishes a secure connection through the relevant platform connector. The pilot connection is MetaTrader 5 through FX-Socket (API2Trade).</li>
+<li>The user activates and configures risk rules.</li>
+<li>The system continuously monitors account balance, equity, positions, orders, and relevant trading activity.</li>
+<li>The rule engine evaluates each relevant event against the active controls.</li>
+<li>When a rule is breached, the enforcement engine executes the configured action.</li>
+<li>The user receives Telegram and, where enabled, email or in-app notifications.</li>
+<li>The dashboard records the trigger, action, timing, and account state.</li>
+<li>Time-based restrictions reset only according to the configured rule rather than through an impulsive override.</li>
+</ol>
+<h4>Current dashboard concepts</h4>
+<ul>
+<li>Connected accounts.</li>
+<li>Active guards.</li>
+<li>Rule breaches.</li>
+<li>Account equity and drawdown status.</li>
+<li>Position-size and trade-count controls.</li>
+<li>Telegram breach alerts.</li>
+<li>Safe-session summaries.</li>
+<li>Audit history.</li>
+</ul>
+
+<h2 id="s7"><span class="n">07</span>The technical direction</h2>
+<p>The application is web-first and cloud-based. Its architecture is divided into an application layer, a rule-and-enforcement layer, and a set of platform-specific connectivity adapters.</p>
+<h4>Application layer</h4>
+<ul>
+<li>Authentication and user profiles.</li>
+<li>Subscription and entitlement management.</li>
+<li>Connected-account configuration.</li>
+<li>Risk-rule configuration.</li>
+<li>Dashboard and reporting.</li>
+<li>Notifications.</li>
+<li>Audit history.</li>
+<li>Administration and support tooling.</li>
+</ul>
+<p>The current infrastructure direction is Vercel for the web application and Supabase for authentication, database, and supporting services, managed under the Ighodalo Labs operating structure.</p>
+<h4>Trading-connectivity layer</h4>
+<div class="callout warn"><span class="lbl">Confirmed decision</span><p>FX-Socket (API2Trade) is the confirmed API vendor for the MetaTrader 5 pilot.</p></div>
+<p>The connectivity layer must be able to maintain trading sessions, read account state, stream orders and positions, detect relevant events quickly, modify or close positions, support independent users, and recover safely from connection interruptions.</p>
+<p>The working commercial quote currently used for planning is <b>$19</b> for the first connected account and <b>$16</b> for each additional connected account. The team has also discussed dedicated or consistent session identity, IP handling, and isolated trading environments to reduce the risk that several customers are interpreted as one coordinated trading operation. These controls remain subject to vendor capability, platform requirements, and prop-firm policy.</p>
+<div class="callout"><span class="lbl">On "no EA"</span><p>"No EA" means the customer should not need to install and manage a personal EA or VPS. It does not necessarily mean that no bridge, terminal, or MetaTrader-side component exists within the vendor's managed infrastructure.</p></div>
+<h4>Multi-platform architecture</h4>
+<p>The core rule engine should remain independent of any one trading platform. Platform-specific connectors should translate account events and enforcement commands between the shared MyPropGuard rule engine and each external platform. This design matters because MT5 is the pilot integration, while cTrader, crypto derivatives, and futures are part of the planned product expansion.</p>
+
+<h2 id="s8"><span class="n">08</span>Prop-firm and platform compliance position</h2>
+<p>The intended legal and product position is deliberate: MyPropGuard is a risk-management utility, not a trading service. It does not provide trading signals, investment advice, recommended entries, copy trading, account management, shared strategies, coordinated trading, arbitrage, or HFT services.</p>
+<table><thead><tr><th>Firm</th><th>Reported position</th></tr></thead><tbody>
+<tr><td><b>FTMO</b></td><td>The response received indicated that EAs are generally allowed provided the trader does not engage in forbidden practices. This appears broadly compatible with MyPropGuard, subject to the final implementation and the firm's current rules.</td></tr>
+<tr><td><b>E8 Markets</b></td><td>Indicated that a third-party tool could be acceptable where it serves one trader's own strategy, does not distribute signals, does not enable team trading, does not create coordinated behaviour across unrelated users, and does not facilitate prohibited hedging or HFT-style activity.</td></tr>
+<tr><td><b>AquaFunded</b></td><td>Appeared relatively compatible with automated tools provided the system does not perform prohibited activities such as arbitrage, HFT, tick scalping, platform manipulation, delayed-data exploitation, or emulator-based abuse.</td></tr>
+<tr><td><b>Equity Edge</b></td><td>Reportedly prohibited EAs. It indicated that analytics tools might connect using an investor password, but an investor password would generally be insufficient for automatic trade closure or modification. Full enforcement compatibility therefore remained unresolved.</td></tr>
+</tbody></table>
+<h4>Other firms and the broader requirement</h4>
+<p>Conversations were also initiated with FundingPips, Goat Funded Trader, FundedNext, and other CFD prop firms. Not every firm provided a final or sufficiently detailed answer. The requirement is not simply to confirm that an EA is allowed. MyPropGuard must confirm that remote, trader-controlled risk enforcement is acceptable and is not classified as account management, copy trading, shared trading, third-party strategy execution, or suspicious multi-account access. As the product expands beyond prop trading, the same discipline applies to broker, exchange, and platform terms: each connector must respect the relevant API policies, rate limits, account permissions, and prohibited-use rules.</p>
+
+<h2 id="s9"><span class="n">09</span>Business model and pricing</h2>
+<p>The primary business model is recurring SaaS subscription pricing based mainly on the number of connected accounts and, potentially, the level of rule sophistication and support included.</p>
+<h4>Current working pricing</h4>
+<table><thead><tr><th>Plan</th><th>Accounts</th><th>Working price</th></tr></thead><tbody>
+<tr><td><b>Starter</b></td><td>1</td><td>$39 / month</td></tr>
+<tr><td><b>Basic</b></td><td>2</td><td>$59 / month</td></tr>
+<tr><td><b>Pro</b></td><td>5</td><td>$129 / month</td></tr>
+<tr><td><b>Elite</b></td><td>10</td><td>$199 / month</td></tr>
+</tbody></table>
+<p>These prices have not been publicly launched. The live site currently refers to founder pricing without displaying the final subscription amounts.</p>
+<h4>Current unit-economics view based on FX-Socket pricing</h4>
+<table><thead><tr><th>Accounts</th><th>Estimated API cost</th><th>Working retail price</th><th>Gross before other costs</th></tr></thead><tbody>
+<tr><td>1</td><td>$19</td><td>$39</td><td>$20</td></tr>
+<tr><td>2</td><td>$35</td><td>$59</td><td>$24</td></tr>
+<tr><td>5</td><td>$83</td><td>$129</td><td>$46</td></tr>
+<tr><td>10</td><td>$163</td><td>$199</td><td>$36</td></tr>
+</tbody></table>
+<p>The ten-account plan currently shows a relatively thin gross contribution despite the higher selling price. The economics therefore depend on negotiating volume pricing, reducing per-account infrastructure cost, charging appropriately for advanced controls, avoiding unlimited-account promises, and keeping support costs efficient. The pricing above remains a working commercial model and should be updated when the FX-Socket contract, Creem fees, taxes, support cost, and final plan entitlements are confirmed.</p>
+
+<h2 id="s10"><span class="n">10</span>Payments and Merchant of Record</h2>
+<div class="callout warn"><span class="lbl">Confirmed decision</span><p>Creem has been selected as MyPropGuard's Merchant of Record.</p></div>
+<p>This resolves the payment-provider selection question. Creem will be used for the subscription checkout and Merchant-of-Record layer, subject to final onboarding, configuration, and production integration. The remaining payment work is operational rather than vendor selection:</p>
+<ul>
+<li>Complete Creem account and product onboarding.</li>
+<li>Configure plans, currencies, founder pricing, and entitlements.</li>
+<li>Integrate checkout, customer portal, and billing webhooks.</li>
+<li>Map successful payments, renewals, cancellations, and failed payments to MyPropGuard access.</li>
+<li>Define refund, dispute, and chargeback procedures.</li>
+<li>Confirm payout timing, settlement details, and reporting for Ighodalo Labs Ltd.</li>
+<li>Test the full subscription lifecycle before beta launch.</li>
+</ul>
+<p>Earlier exploration of Stripe, Paddle, NomuPay, TailoredPay, and FastSpring is retained as historical context but is no longer an open provider-selection decision.</p>
+
+<h2 id="s11"><span class="n">11</span>Current website and branding</h2>
+<p>The apex domain and the www version are live. The landing page remains intentionally lean and focused on collecting founding users rather than presenting every future feature.</p>
+<h4>Core messages</h4>
+<div class="msg-grid">
+<div class="msg"><p>Trade your strategy. Let MyPropGuard enforce your discipline.</p></div>
+<div class="msg"><p>Your strategy gets you funded. MyPropGuard helps keep you funded.</p></div>
+<div class="msg"><p>No user-managed EA, VPS, or complex setup.</p></div>
+<div class="msg"><p>Most funded accounts are lost to broken rules, not bad strategies.</p></div>
+<div class="msg"><p>Protect your account. Protect your future payouts.</p></div>
+<div class="msg"><p>Because consistency beats revenge trading.</p></div>
+</div>
+<div class="callout"><span class="lbl">Resolved status</span><p>The earlier domain and access connection issue has been fixed and is no longer an open launch blocker.</p></div>
+<p>The site continues to present MyPropGuard as powered by Ighodalo Labs and directs prospective users to the founding waitlist. As the product broadens, website language should retain the strong MT5 prop-trading pilot message while clearly signalling that MyPropGuard is being built as a broader trading risk-enforcement platform.</p>
+
+<h2 id="s12"><span class="n">12</span>Relationship with Ighodalo Labs Ltd</h2>
+<div class="callout warn"><span class="lbl">Completed milestone</span><p>Ighodalo Labs Ltd has completed business registration.</p></div>
+<p>MyPropGuard is an internal venture and product operated under Ighodalo Labs Ltd. It is not property technology; "Prop" refers to proprietary trading.</p>
+<div class="stat-grid two">
+<div class="stat"><div class="k">Operating entity</div><div class="v">Ighodalo Labs Ltd</div><p>Provides the registered company for contracts, vendors, billing, and future partnerships.</p></div>
+<div class="stat"><div class="k">Venture relationship</div><div class="v">Internal venture</div><p>A product-building and portfolio case study within the Ighodalo Labs venture-studio model.</p></div>
+<div class="stat"><div class="k">Founder role</div><div class="v">Trading-domain owner</div><p>Owns the problem insight, product direction, and market context behind MyPropGuard.</p></div>
+<div class="stat"><div class="k">Current stage</div><div class="v">Pre-launch, in build</div><p>The site is collecting interest while the pilot, billing, and beta validation are completed.</p></div>
+</div>
+<p>The completed company registration supports formal vendor, payment, contractual, and partnership relationships. MyPropGuard remains a distinct product brand powered by Ighodalo Labs Ltd. The safest current product classification remains pre-launch and in build: the site is live and collecting interest, while the MT5 pilot integration, production billing, and beta validation are still being completed.</p>
+
+<h2 id="s13"><span class="n">13</span>Product and platform integration roadmap</h2>
+<p>The roadmap is deliberately status-based rather than tied to artificial dates. MetaTrader 5 is the pilot integration; later stages broaden MyPropGuard across CFD, crypto-derivatives, futures, and additional broker or prop-firm ecosystems.</p>
+<h4>Programme view</h4>
+<div class="prog">
+<div class="prog-row"><div class="stage"><span class="pill prog">01 · In progress</span><span class="st">Pilot foundation</span></div><div class="body"><span class="plat">MetaTrader 5</span><p>Complete and stabilise the first live connector and prove the shared enforcement engine.</p></div></div>
+<div class="prog-row"><div class="stage"><span class="pill next">02 · Next</span><span class="st">CFD expansion</span></div><div class="body"><span class="plat">cTrader</span><p>Extend coverage through a more API-accessible CFD and prop-trading ecosystem.</p></div></div>
+<div class="prog-row"><div class="stage"><span class="pill plan">03 · Planned</span><span class="st">Crypto derivatives</span></div><div class="body"><span class="plat">Bybit + Binance</span><p>Add exchange-native derivatives workflows after the pilot is stable.</p></div></div>
+<div class="prog-row"><div class="stage"><span class="pill plan">04 · Later</span><span class="st">Futures and platform breadth</span></div><div class="body"><span class="plat">TradeStation, Match-Trader, DXtrade, IBKR</span><p>Broaden into futures and additional broker or prop-firm platforms based on demand and access.</p></div></div>
+</div>
+<p>A platform only moves forward when the preceding integration is sufficiently stable, commercially viable, and supported by user demand, API access, and platform policy.</p>
+<h4>Editable integration register</h4>
+<table><thead><tr><th>#</th><th>Programme stage</th><th>Platform</th><th>Priority</th><th>Status</th><th>Strategic role</th></tr></thead><tbody>
+<tr><td>1</td><td>Pilot foundation</td><td>MetaTrader 5</td><td>In progress</td><td>Stabilise</td><td>Proves the platform-neutral rule engine in the initial CFD prop-trading market.</td></tr>
+<tr><td>2</td><td>CFD expansion</td><td>cTrader</td><td>Next</td><td>Planned</td><td>Extends the CFD and prop-trading footprint through an API-accessible ecosystem.</td></tr>
+<tr><td>3</td><td>Crypto derivatives</td><td>Bybit derivatives</td><td>Planned</td><td>Planned</td><td>First expansion outside the CFD pilot.</td></tr>
+<tr><td>4</td><td>Crypto derivatives</td><td>Binance USD-M Futures</td><td>Planned</td><td>Planned</td><td>Broadens crypto-futures coverage and user choice.</td></tr>
+<tr><td>5</td><td>Futures</td><td>TradeStation Futures</td><td>Planned</td><td>Planned</td><td>Introduces futures-focused workflows and controls.</td></tr>
+<tr><td>6</td><td>Platform breadth</td><td>Match-Trader</td><td>Planned</td><td>Planned</td><td>Adds another broker and prop-firm ecosystem.</td></tr>
+<tr><td>7</td><td>Platform breadth</td><td>DXtrade</td><td>Planned</td><td>Planned</td><td>Adds further broker and prop-firm coverage.</td></tr>
+<tr><td>8</td><td>Long-term futures</td><td>Interactive Brokers Futures</td><td>Long-term</td><td>Planned</td><td>Long-term multi-asset and futures expansion after the core platform matures.</td></tr>
+</tbody></table>
+
+<h2 id="s14"><span class="n">14</span>What has been settled</h2>
+<p>The following decisions now appear sufficiently stable to be treated as the current project baseline:</p>
+<ul>
+<li>MyPropGuard is a risk-enforcement platform, not a signal or account-management platform.</li>
+<li>The product is intended to support multiple trading ecosystems; MetaTrader 5 for CFD prop traders is the pilot integration.</li>
+<li>The product is web-first and cloud-based.</li>
+<li>The customer should not need to operate a personal EA or VPS.</li>
+<li>The first release should prioritise simple, highly reliable controls.</li>
+<li>Telegram notifications and auditable enforcement records are important.</li>
+<li>FX-Socket (API2Trade) is the selected API vendor for the MetaTrader 5 pilot.</li>
+<li>MetaTrader 5 must be completed and stabilised before the next platform integration.</li>
+<li>cTrader is the next planned platform.</li>
+<li>The revenue model is recurring SaaS subscription, primarily based on connected-account limits and plan entitlements.</li>
+<li>Creem is the selected Merchant of Record.</li>
+<li>Ighodalo Labs Ltd business registration is complete.</li>
+<li>The website connection issue has been fixed.</li>
+<li>The landing page remains waitlist-focused until the product is ready for beta and launch.</li>
+<li>Multi-platform expansion is strategic, but not a reason to over-expand the MVP.</li>
+</ul>
+
+<h2 id="s15"><span class="n">15</span>What is still unresolved</h2>
+<h4>Product definition</h4>
+<ul>
+<li>Final MVP rule list and plan entitlements.</li>
+<li>Exact enforcement action for each type of breach.</li>
+<li>Whether users can temporarily disable rules, and the cooling-off process for changes.</li>
+<li>Daily drawdown calculation methodology.</li>
+<li>Balance, equity, and floating-profit treatment.</li>
+<li>Platform timezone and daily-reset handling.</li>
+<li>Treatment of deposits, withdrawals, commissions, and swaps.</li>
+<li>Behaviour during partial service or external-platform outages.</li>
+</ul>
+<h4>Technical delivery</h4>
+<ul>
+<li>Complete and stabilise the production FX-Socket integration.</li>
+<li>Confirm production SLA, reliability, rate limits, and recovery behaviour.</li>
+<li>Finalise credential storage and encryption.</li>
+<li>Validate dedicated identity, IP, and session-isolation requirements.</li>
+<li>Measure event-to-enforcement latency under realistic load.</li>
+<li>Complete background-worker and queue architecture.</li>
+<li>Complete audit logging, emergency controls, and disaster recovery.</li>
+<li>Confirm the final production deployment and operational ownership model.</li>
+</ul>
+<h4>Compliance</h4>
+<ul>
+<li>Written approval or sufficiently clear policy confirmation from priority prop firms.</li>
+<li>How each firm classifies remote enforcement and managed connectivity.</li>
+<li>Whether trading credentials, investor credentials, or another permission model is required.</li>
+<li>Whether vendor-managed bridges are treated as EAs or third-party execution tools.</li>
+<li>Controls that prevent coordinated behaviour or identical access patterns across unrelated users.</li>
+<li>Clear user terms prohibiting copy trading, shared strategies, account management, and coordinated abuse.</li>
+<li>Platform-specific compliance as crypto and futures integrations are introduced.</li>
+</ul>
+<h4>Commercial and payments</h4>
+<ul>
+<li>Final public prices and founder-pricing structure.</li>
+<li>FX-Socket volume discounts and final contract economics.</li>
+<li>Creem onboarding, checkout, and webhook integration.</li>
+<li>Refund, cancellation, dispute, and chargeback policies.</li>
+<li>Sustainable margin for multi-account plans.</li>
+<li>Launch currencies, countries, and tax treatment.</li>
+</ul>
+<h4>Go-to-market</h4>
+<ul>
+<li>Number and quality of waitlist signups.</li>
+<li>Beta-user selection criteria.</li>
+<li>Whether the earliest beta accounts should be evaluations, funded accounts, or personal broker accounts.</li>
+<li>Testimonials and verified outcomes.</li>
+<li>Prop-firm or broker partnerships.</li>
+<li>Referral programme.</li>
+<li>Support model and incident-response expectations.</li>
+<li>Public beta and launch dates.</li>
+</ul>
+
+<h2 id="s16"><span class="n">16</span>Pilot readiness and success measures</h2>
+<p>The working document is strategically detailed enough to guide product, commercial, and delivery conversations, but public-beta readiness should be judged against explicit evidence rather than a subjective sense that the application is mostly complete.</p>
+<h4>Readiness gates</h4>
+<table><thead><tr><th>Readiness gate</th><th>Evidence required before public beta</th><th>Current position</th></tr></thead><tbody>
+<tr><td><b>Trading connection</b></td><td>Stable account connection, reconnection, and state synchronisation through FX-Socket.</td><td><span class="pill plan">Open, pilot validation</span></td></tr>
+<tr><td><b>Rule enforcement</b></td><td>Every MVP rule executes the intended action consistently, with no unexplained or duplicate actions.</td><td><span class="pill plan">Open, criteria required</span></td></tr>
+<tr><td><b>Safety and failure handling</b></td><td>Defined behaviour for outages, stale data, partial failures, and emergency suspension.</td><td><span class="pill plan">Open</span></td></tr>
+<tr><td><b>Security</b></td><td>Credentials, secrets, and personal data are encrypted, access-controlled, and auditable.</td><td><span class="pill plan">Open, review required</span></td></tr>
+<tr><td><b>Billing</b></td><td>Creem checkout, entitlements, renewals, cancellation, failed-payment, and webhook flows pass end-to-end testing.</td><td><span class="pill plan">Open, integration required</span></td></tr>
+<tr><td><b>Compliance</b></td><td>Priority platform and prop-firm policies reviewed, and user terms reflect prohibited uses.</td><td><span class="pill plan">Open</span></td></tr>
+<tr><td><b>Support readiness</b></td><td>Operational ownership, monitoring, incident response, and customer support paths are documented.</td><td><span class="pill plan">Open</span></td></tr>
+<tr><td><b>Beta evidence</b></td><td>Selected beta users complete realistic sessions and produce measurable reliability and usability evidence.</td><td><span class="pill plan">Open</span></td></tr>
+</tbody></table>
+<div class="callout"><span class="lbl">Gate discipline</span><p>A gate should only be marked complete when the evidence is documented and repeatable. Visual completion of the dashboard is not sufficient evidence of enforcement readiness.</p></div>
+<h4>Measures to establish during private beta</h4>
+<table><thead><tr><th>Measure</th><th>Definition</th><th>Working target or treatment</th></tr></thead><tbody>
+<tr><td>Connection reliability</td><td>Successful connection and reconnection rate.</td><td>Target to be approved before beta</td></tr>
+<tr><td>Detection latency</td><td>Time from trading event to rule-engine evaluation.</td><td>Measure under realistic load</td></tr>
+<tr><td>Enforcement reliability</td><td>Successful configured actions divided by total triggered actions.</td><td>Target to be approved before beta</td></tr>
+<tr><td>Safety</td><td>False or unintended enforcement incidents.</td><td>Zero tolerance for unexplained actions</td></tr>
+<tr><td>Availability</td><td>Monitoring and enforcement service availability.</td><td>SLA to be agreed with vendor and internally</td></tr>
+<tr><td>Activation</td><td>Users who connect an account and activate at least one rule.</td><td>Baseline during private beta</td></tr>
+<tr><td>Retention</td><td>Beta users who continue after the initial test period.</td><td>Baseline during private beta</td></tr>
+<tr><td>Support quality</td><td>Time to acknowledge and resolve critical incidents.</td><td>Operational target to be defined</td></tr>
+</tbody></table>
+<p>Numeric targets remain deliberately uncommitted in this version. They should be agreed after the team establishes FX-Socket baseline performance and the acceptable safety threshold for live trading accounts.</p>
+
+<h2 id="s17"><span class="n">17</span>Key risks and controls</h2>
+<p>The risks below are the highest-level programme risks currently visible. They should be reviewed at every major integration, beta, and launch decision.</p>
+<table><thead><tr><th>Risk</th><th>Severity</th><th>Why it matters</th><th>Control or required mitigation</th></tr></thead><tbody>
+<tr><td>API and vendor dependency</td><td><b>High</b></td><td>A vendor outage, pricing change, or capability limit directly affects the pilot.</td><td>Contract and SLA review, observability, graceful degradation, and an abstraction layer that reduces switching cost.</td></tr>
+<tr><td>Incorrect enforcement</td><td><b>Critical</b></td><td>A false closure or duplicate action can damage user trust and account performance.</td><td>Deterministic rules, idempotent actions, pre-production simulations, audit trails, and staged beta limits.</td></tr>
+<tr><td>Credential or data exposure</td><td><b>Critical</b></td><td>Trading credentials and account data are sensitive.</td><td>Encryption, least privilege, secret isolation, access logging, key rotation, and incident procedures.</td></tr>
+<tr><td>Platform or prop-firm policy conflict</td><td><b>High</b></td><td>A connector or enforcement method may be classified as prohibited activity.</td><td>Written policy review, clear product boundaries, user terms, and platform-specific controls.</td></tr>
+<tr><td>Latency or partial outage</td><td><b>High</b></td><td>Late or incomplete enforcement can create a false sense of protection.</td><td>Health checks, stale-data detection, fail-safe states, user alerts, and transparent service-status records.</td></tr>
+<tr><td>Weak unit economics</td><td><b>High</b></td><td>Per-account API cost may compress margins on larger plans.</td><td>Volume negotiation, plan limits, feature-based pricing, and ongoing cohort-level contribution analysis.</td></tr>
+<tr><td>Payment and dispute risk</td><td><b>Medium</b></td><td>Trading-adjacent products may face elevated disputes or processor scrutiny.</td><td>Clear claims, evidence logs, refund policy, Creem compliance review, and conservative marketing.</td></tr>
+<tr><td>Scope expansion</td><td><b>Medium</b></td><td>Too many platforms or advanced rules can delay a reliable pilot.</td><td>MT5 completion gate, platform-neutral core design, and roadmap changes only through explicit decisions.</td></tr>
+</tbody></table>
+<p>This register is a strategic overview. A separate security threat model, data-protection assessment, incident plan, and technical failure-mode review will still be required before production launch.</p>
+
+<h2 id="s18"><span class="n">18</span>Decision and change log</h2>
+<p>Confirmed decisions should be recorded here so that older assumptions do not continue circulating across product, engineering, and commercial workstreams.</p>
+<table><thead><tr><th>Recorded</th><th>Decision area</th><th>Decision</th><th>Status</th></tr></thead><tbody>
+<tr><td>Aug 2026</td><td>Trading API vendor</td><td>FX-Socket (API2Trade) confirmed for the MetaTrader 5 pilot.</td><td><span class="pill done">Confirmed</span></td></tr>
+<tr><td>Aug 2026</td><td>Operating company</td><td>Ighodalo Labs Ltd business registration completed.</td><td><span class="pill done">Completed</span></td></tr>
+<tr><td>Aug 2026</td><td>Merchant of Record</td><td>Creem selected for subscription billing and Merchant-of-Record responsibilities.</td><td><span class="pill done">Selected</span></td></tr>
+<tr><td>Aug 2026</td><td>Website connectivity</td><td>The earlier domain and access connection issue was resolved.</td><td><span class="pill done">Resolved</span></td></tr>
+<tr><td>Aug 2026</td><td>Product scope language</td><td>MyPropGuard is described as multi-platform; MT5 CFD prop trading remains the pilot wedge.</td><td><span class="pill done">Confirmed</span></td></tr>
+<tr><td>Aug 2026</td><td>Roadmap format</td><td>The integration roadmap is maintained as an editable status-based record rather than an embedded graphic.</td><td><span class="pill done">Confirmed</span></td></tr>
+</tbody></table>
+<p>Future entries should record the decision date, owner, evidence or source, implementation impact, and any superseded assumption.</p>
+
+<h2 id="s19"><span class="n">19</span>Current assessment</h2>
+<p>The strongest part of MyPropGuard is that it addresses a real and emotionally expensive problem: traders often know what they should do but cannot consistently make themselves do it. MyPropGuard does not help you find trades. It stops you from destroying good accounts with bad decisions.</p>
+<p>The strongest near-term positioning remains focused on the MT5 CFD prop-trading pilot, because that market has a clear pain point and a compelling founder story. However, the platform should be described and engineered as a broader trading risk-enforcement product rather than as an MT5-only utility.</p>
+<p>The largest risk is not the frontend or dashboard. It is delivering fast, reliable, secure, and policy-compliant enforcement at a cost that supports sustainable subscription margins across different platforms. MyPropGuard should therefore be treated less like a normal dashboard SaaS and more like financial-control infrastructure. Its credibility will depend on enforcement accuracy, low latency, high availability, clear audit trails, secure credentials, correct reset calculations, careful failure handling, and platform-specific compliance.</p>
+<div class="callout"><span class="lbl">Current project description</span><p>A well-positioned, pre-launch multi-platform risk-enforcement platform with an MT5 pilot in progress, a confirmed API vendor, a registered operating company, a selected Merchant of Record, and a resolved website connection issue. Commercial readiness now depends primarily on completing and validating the pilot enforcement infrastructure, production billing, compliance, and beta performance.</p></div>
+<div class="callout warn"><span class="lbl">Update discipline</span><p>This document should be updated whenever a decision moves from exploring to selected, an implementation milestone is completed, a roadmap priority changes, a compliance answer is obtained, or a commercial assumption becomes contractually confirmed.</p></div>
+
+<div class="divider-dot"><span></span></div>
+<p class="end-note">MyPropGuard · Strategic Product Record · v1.2 · Powered by Ighodalo Labs Ltd · mypropguard.io</p>
+
+</div>
+</doc-page>
+<script src="./doc-page.js"></script>
+</body></html>

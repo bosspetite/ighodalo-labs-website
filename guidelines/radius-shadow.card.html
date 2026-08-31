@@ -1,0 +1,11 @@
+<!-- @dsCard group="Brand" viewport="700x150" name="Radius + Shadow" subtitle="Small, structural radii, no pill shapes" -->
+<html><head><link rel="stylesheet" href="../styles.css"><style>
+body{margin:0;font-family:var(--font-body);background:var(--surface-page);padding:18px;display:flex;gap:16px}
+.box{width:90px;height:90px;background:var(--surface-card);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-muted)}
+.r1{border-radius:2px;box-shadow:var(--shadow-card)}
+.r2{border-radius:4px;box-shadow:var(--shadow-card)}
+.r3{border-radius:8px;box-shadow:var(--shadow-raised)}
+.r4{border-radius:8px;box-shadow:none;border:1px solid var(--border-default)}
+</style></head><body>
+<div class="box r1">2px</div><div class="box r2">4px</div><div class="box r3">8px raised</div><div class="box r4">8px border</div>
+</body></html>

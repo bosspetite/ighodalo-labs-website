@@ -1,0 +1,195 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ighodalo Labs Website Phase 1 · Visual Reference</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="./_ds_bundle.js"></script>
+<style>body{margin:0}a{color:var(--link)}a:hover{color:var(--link-hover)}
+.ref-note{position:fixed;bottom:12px;right:12px;z-index:9999;background:var(--color-surface-dark);color:#F5F4F1;font-family:var(--font-accent);font-size:11px;padding:7px 12px;border-radius:4px;opacity:.85}</style>
+</head><body>
+<div id="root"></div>
+<div class="ref-note">Visual reference · Phase 1 layout &amp; copy. Not production code.</div>
+<script type="text/babel">
+const NS = 'IghodaloLabsDesignSystem_a48a5d';
+
+function Header({ page, onNav }) {
+  const { Button } = window[NS];
+  const link = (label, key) => React.createElement('a', {
+    key, href: '#', onClick: (e) => { e.preventDefault(); onNav(key); },
+    style: { fontFamily: 'var(--font-body)', fontSize: 15, fontWeight: 600, color: page === key ? 'var(--color-primary)' : 'var(--color-ink)', textDecoration: 'none' },
+  }, label);
+  return React.createElement('header', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 48px', background: 'var(--surface-card)', borderBottom: '1px solid var(--border-default)' } },
+    React.createElement('img', { src: './assets/logo-forest-tight.png', alt: 'Ighodalo Labs', style: { height: 34, cursor: 'pointer' }, onClick: () => onNav('home') }),
+    React.createElement('nav', { style: { display: 'flex', gap: 32, alignItems: 'center' } },
+      link('How it works', 'how'), link('About', 'about'), link('Contact', 'contact'),
+      React.createElement(Button, { variant: 'primary', size: 'sm', onClick: () => onNav('apply') }, 'Apply')));
+}
+
+function Footer({ onNav }) {
+  const flink = (label, key) => React.createElement('a', { href: '#', onClick: (e) => { e.preventDefault(); onNav(key); }, style: { color: 'rgba(255,255,255,.75)', textDecoration: 'none', fontSize: 13 } }, label);
+  return React.createElement('footer', { style: { background: 'var(--surface-dark)', color: 'rgba(255,255,255,.75)', padding: '40px 48px', fontFamily: 'var(--font-body)', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 24 } },
+    React.createElement('div', null,
+      React.createElement('img', { src: './assets/logo-warmwhite-tight.png', alt: 'Ighodalo Labs', style: { height: 30, marginBottom: 8 } }),
+      React.createElement('div', { style: { fontFamily: 'var(--font-accent)', fontSize: 13 } }, 'Build. Ship. Scale.')),
+    React.createElement('div', { style: { display: 'flex', gap: 20, flexWrap: 'wrap' } }, flink('How it works', 'how'), flink('About', 'about'), flink('Contact', 'contact'), flink('Privacy', 'legal'), flink('Terms', 'legal')),
+    React.createElement('div', { style: { fontSize: 12, lineHeight: 1.6, textAlign: 'right' } },
+      React.createElement('div', null, '© 2026 Ighodalo Labs Ltd. Open for applications.'),
+      React.createElement('div', { style: { opacity: .7 } }, 'RC 9713283 · hello@ighodalolabs.com'),
+      React.createElement('div', { style: { opacity: .7 } }, '10 Ferrari Close, Alpha Grace Estate, Ibadan, Oyo State, Nigeria')));
+}
+
+function Home({ onNav }) {
+  const { Button, Card, Badge } = window[NS];
+  const pillars = [
+    ['Founder', 'Brings the idea and domain conviction.'],
+    ['Venture Pod', 'A builder team assembled to ship it.'],
+    ['Investor', 'Provides capital at the right stage.'],
+    ['Ighodalo Labs', 'Facilitates and governs the model.'],
+  ];
+  const track = [
+    ['An established marketplace business', 'Rebuilt onboarding and seller tooling for a multi-market marketplace.'],
+    ['A fintech risk-management tool', 'Shipped a risk-scoring product for underwriting teams.'],
+    ['A property-management platform', 'Built a leasing and maintenance platform for an external client.'],
+  ];
+  return React.createElement('div', { style: { fontFamily: 'var(--font-body)' } },
+    React.createElement('section', { style: { padding: '96px 48px', textAlign: 'center', background: 'var(--surface-page)' } },
+      React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 52, fontWeight: 700, color: 'var(--color-ink)', maxWidth: 780, margin: '0 auto 20px', lineHeight: 1.1 } }, 'We build companies.'),
+      React.createElement('div', { style: { fontSize: 19, color: 'var(--text-muted)', maxWidth: 560, margin: '0 auto 36px', lineHeight: 1.6 } }, 'Ideas. Builders. Capital. Execution.'),
+      React.createElement('div', { style: { display: 'flex', gap: 14, justifyContent: 'center' } },
+        React.createElement(Button, { variant: 'primary', size: 'lg', onClick: () => onNav('apply') }, 'Apply now'),
+        React.createElement(Button, { variant: 'secondary', size: 'lg', onClick: () => onNav('how') }, 'See how it works'))),
+    React.createElement('section', { style: { padding: '72px 48px', background: 'var(--surface-card)' } },
+      React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, textAlign: 'center', marginBottom: 40 } }, 'A startup factory, not a startup.'),
+      React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20, maxWidth: 1100, margin: '0 auto' } },
+        pillars.map(([t, d]) => React.createElement(Card, { key: t, title: t }, d)))),
+    React.createElement('section', { style: { padding: '72px 48px', background: 'var(--surface-page)' } },
+      React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, textAlign: 'center', marginBottom: 12 } }, 'Track record'),
+      React.createElement('div', { style: { textAlign: 'center', color: 'var(--text-muted)', marginBottom: 40 } }, 'Anonymized examples from work we and our partners have shipped.'),
+      React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20, maxWidth: 1100, margin: '0 auto' } },
+        track.map(([t, d]) => React.createElement(Card, { key: t, title: t }, d)))),
+    React.createElement('section', { style: { padding: '64px 48px', background: 'var(--surface-dark)', textAlign: 'center' } },
+      React.createElement(Badge, { tone: 'accent' }, 'Open for applications'),
+      React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 26, color: '#fff', margin: '16px 0 24px' } }, 'Great ideas are everywhere. Execution is rare.'),
+      React.createElement(Button, { variant: 'primary', size: 'lg', onClick: () => onNav('apply') }, 'Apply now')));
+}
+
+function HowItWorks({ onNav }) {
+  const { Button, Card } = window[NS];
+  const steps = [
+    ['01', 'Apply', 'Founders, developers, or community members submit an application.'],
+    ['02', 'Match', 'We pair a founder with a venture pod and, where useful, an investor.'],
+    ['03', 'Build', 'The pod ships the first version with the founder, inside a Venture Pod cycle.'],
+    ['04', 'Govern', 'Ighodalo Labs facilitates the model and provides governance as the company grows.'],
+  ];
+  return React.createElement('div', { style: { fontFamily: 'var(--font-body)' } },
+    React.createElement('section', { style: { padding: '80px 48px', background: 'var(--surface-page)', textAlign: 'center' } },
+      React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 40, fontWeight: 700, marginBottom: 16 } }, 'How Venture Pods work'),
+      React.createElement('div', { style: { fontSize: 17, color: 'var(--text-muted)', maxWidth: 620, margin: '0 auto' } }, 'Great ideas are everywhere. Talent is everywhere. Capital is available. Execution is rare.')),
+    React.createElement('section', { style: { padding: '64px 48px', background: 'var(--surface-card)' } },
+      React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20, maxWidth: 1100, margin: '0 auto' } },
+        steps.map(([n, t, d]) => React.createElement('div', { key: n, style: { padding: 'var(--space-5)' } },
+          React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 32, color: 'var(--color-accent-dark)', fontWeight: 700, marginBottom: 8 } }, n),
+          React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700, marginBottom: 6 } }, t),
+          React.createElement('div', { style: { fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.55 } }, d))))),
+    React.createElement('section', { style: { padding: '64px 48px', textAlign: 'center', background: 'var(--surface-page)' } },
+      React.createElement(Button, { variant: 'primary', size: 'lg', onClick: () => onNav('apply') }, 'Apply now')));
+}
+
+function Apply({ onNav }) {
+  const { Card, Badge, Button } = window[NS];
+  const paths = [
+    ['Founder', 'Open', 'Bring an idea and domain conviction. We match a pod and, where useful, capital.'],
+    ['Developer', 'Rolling', 'Join a venture pod as a builder. Work across multiple ventures over time.'],
+    ['Community', 'Open', 'Help source ideas, talent, or capital into the model without building full-time.'],
+  ];
+  return React.createElement('div', { style: { fontFamily: 'var(--font-body)' } },
+    React.createElement('section', { style: { padding: '72px 48px', background: 'var(--surface-page)', textAlign: 'center' } },
+      React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 38, fontWeight: 700, marginBottom: 14 } }, 'Choose your path'),
+      React.createElement('div', { style: { fontSize: 16, color: 'var(--text-muted)' } }, 'Applications are open. Pick the track that fits.')),
+    React.createElement('section', { style: { padding: '48px 48px 80px', background: 'var(--surface-card)' } },
+      React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, maxWidth: 1100, margin: '0 auto' } },
+        paths.map(([t, badge, d]) => React.createElement('div', { key: t, style: { display: 'flex', flexDirection: 'column', gap: 14 } },
+          React.createElement(Card, { title: t }, React.createElement(Badge, { tone: badge === 'Open' ? 'accent' : 'neutral' }, badge), React.createElement('div', { style: { marginTop: 10 } }, d)),
+          React.createElement(Button, { variant: 'primary', onClick: () => onNav('form') }, 'Apply as ' + t.toLowerCase()))))));
+}
+
+function ApplicationForm({ onNav }) {
+  const { Input, Select, Checkbox, Radio, Button, Dialog } = window[NS];
+  const [path, setPath] = React.useState('founder');
+  const [agreed, setAgreed] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
+  const submit = (e) => { e.preventDefault(); setOpen(true); };
+  return React.createElement('div', { style: { fontFamily: 'var(--font-body)', background: 'var(--surface-page)', padding: '64px 48px', display: 'flex', justifyContent: 'center' } },
+    React.createElement('form', { onSubmit: submit, style: { background: 'var(--surface-card)', borderTop: '3px solid var(--border-accent)', boxShadow: 'var(--shadow-card)', borderRadius: 'var(--radius-lg)', padding: 'var(--space-7)', maxWidth: 480, width: '100%', display: 'flex', flexDirection: 'column', gap: 20 } },
+      React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700 } }, 'Apply to Ighodalo Labs'),
+      React.createElement('div', { style: { fontSize: 14, color: 'var(--text-muted)', marginTop: -12 } }, 'Open for applications. We review on a rolling basis.'),
+      React.createElement('div', { style: { display: 'flex', gap: 24 } },
+        React.createElement(Radio, { name: 'path', label: 'Founder', checked: path === 'founder', onChange: () => setPath('founder') }),
+        React.createElement(Radio, { name: 'path', label: 'Developer', checked: path === 'developer', onChange: () => setPath('developer') }),
+        React.createElement(Radio, { name: 'path', label: 'Community', checked: path === 'community', onChange: () => setPath('community') })),
+      React.createElement(Input, { label: 'Full name', placeholder: 'Ada Lovelace', required: true }),
+      React.createElement(Input, { label: 'Email', type: 'email', placeholder: 'ada@example.com', required: true }),
+      React.createElement(Select, { label: 'Stage', options: [{ label: 'Just an idea', value: 'idea' }, { label: 'Early prototype', value: 'prototype' }, { label: 'Already building', value: 'building' }] }),
+      React.createElement(Checkbox, { label: 'I agree to the terms', checked: agreed, onChange: (e) => setAgreed(e.target.checked) }),
+      React.createElement(Button, { variant: 'primary', size: 'lg', disabled: !agreed }, 'Submit application')),
+    React.createElement(Dialog, { open: open, title: 'Application received', onClose: () => { setOpen(false); onNav('home'); } }, 'We build companies, not one at a time. We will be in touch within two weeks.'));
+}
+
+function About({ onNav }) {
+  const { Button } = window[NS];
+  return React.createElement('div', { style: { fontFamily: 'var(--font-body)' } },
+    React.createElement('section', { style: { padding: '80px 48px', background: 'var(--surface-page)', maxWidth: 820, margin: '0 auto' } },
+      React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 40, fontWeight: 700, marginBottom: 20 } }, 'A studio that ships.'),
+      React.createElement('p', { style: { fontSize: 18, color: 'var(--color-ink)', lineHeight: 1.6, marginBottom: 16 } }, 'We build companies. Not one at a time, but as a repeatable system. We bring founders, builders, and capital together under one structure and stay hands-on from idea to launch.'),
+      React.createElement('p', { style: { fontSize: 18, color: 'var(--color-ink)', lineHeight: 1.6, marginBottom: 16 } }, 'We earn our place by shipping. We take equity in the ventures we build, so we only win when they do.'),
+      React.createElement('p', { style: { fontSize: 18, color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: 32 } }, 'Ideas are common. Execution is rare. Our job is to make execution repeatable.'),
+      React.createElement(Button, { variant: 'primary', size: 'lg', onClick: () => onNav('apply') }, 'Apply now')));
+}
+
+function Contact({ onNav }) {
+  const { Input, Button } = window[NS];
+  const [sent, setSent] = React.useState(false);
+  return React.createElement('div', { style: { fontFamily: 'var(--font-body)', background: 'var(--surface-page)', padding: '72px 48px', display: 'flex', justifyContent: 'center' } },
+    React.createElement('div', { style: { maxWidth: 480, width: '100%' } },
+      React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 34, fontWeight: 700, marginBottom: 10 } }, 'Get in touch'),
+      React.createElement('p', { style: { color: 'var(--text-muted)', marginBottom: 24 } }, 'For anything that is not an application. If you want to build, apply instead. It is the fastest route to us.'),
+      sent
+        ? React.createElement('div', { style: { background: 'var(--surface-card)', borderTop: '3px solid var(--border-accent)', boxShadow: 'var(--shadow-card)', borderRadius: 'var(--radius-lg)', padding: 'var(--space-6)' } }, 'Thanks. We will reply to you at the email you gave, usually within a few days.')
+        : React.createElement('form', { onSubmit: (e) => { e.preventDefault(); setSent(true); }, style: { background: 'var(--surface-card)', borderTop: '3px solid var(--border-accent)', boxShadow: 'var(--shadow-card)', borderRadius: 'var(--radius-lg)', padding: 'var(--space-6)', display: 'flex', flexDirection: 'column', gap: 18 } },
+            React.createElement(Input, { label: 'Name', placeholder: 'Ada Lovelace', required: true }),
+            React.createElement(Input, { label: 'Email', type: 'email', placeholder: 'ada@example.com', required: true }),
+            React.createElement('label', { style: { display: 'flex', flexDirection: 'column', gap: 6, fontFamily: 'var(--font-body)' } },
+              React.createElement('span', { style: { fontSize: 13, fontWeight: 600 } }, 'Message'),
+              React.createElement('textarea', { rows: 4, style: { fontFamily: 'var(--font-body)', fontSize: 15, padding: '10px 12px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-default)', resize: 'vertical' } })),
+            React.createElement(Button, { variant: 'primary', size: 'lg' }, 'Send'))));
+}
+
+function Legal() {
+  const H = (t) => React.createElement('h2', { style: { fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 700, margin: '32px 0 8px' } }, t);
+  const P = (t) => React.createElement('p', { style: { color: 'var(--color-ink)', lineHeight: 1.6, margin: '8px 0' } }, t);
+  return React.createElement('div', { style: { fontFamily: 'var(--font-body)', background: 'var(--surface-page)', padding: '64px 48px' } },
+    React.createElement('div', { style: { maxWidth: 720, margin: '0 auto' } },
+      React.createElement('div', { style: { background: 'var(--color-tint)', borderLeft: '3px solid var(--color-accent)', padding: '14px 18px', borderRadius: '0 4px 4px 0', fontSize: 14, marginBottom: 24 } }, 'Placeholder copy, pending legal review. Bracketed fields to be completed before launch.'),
+      React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 700 } }, 'Privacy Policy'),
+      H('Who we are'), P('Ighodalo Labs Ltd (RC 9713283), incorporated in Nigeria under CAMA 2020, is the data controller for this website. Contact: hello@ighodalolabs.com.'),
+      H('What we collect'), P('Application and contact form data you submit (name, email, location, links, your chosen path, and your answers), plus basic, privacy-friendly usage analytics.'),
+      H('Where it is stored'), P('Form submissions are stored in our database (Supabase) and processed by our email provider to notify us. Data may be processed outside Nigeria; we take reasonable steps to protect it.'),
+      H('Your rights'), P('Under the Nigeria Data Protection Act 2023 you can ask us to access, correct, or delete your data. Email hello@ighodalolabs.com to make a request.'),
+      React.createElement('div', { style: { fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 700, marginTop: 48 } }, 'Terms of Use'),
+      H('What this site is'), P('This website is informational and an application intake only. It is not an offer, a contract, or a guarantee of acceptance. Any working relationship is agreed separately in writing.'),
+      H('Governing law'), P('These terms are governed by the laws of the Federal Republic of Nigeria.')));
+}
+
+function App(){
+  const [page, setPage] = React.useState('home');
+  const pages = { home: Home, how: HowItWorks, apply: Apply, form: ApplicationForm, about: About, contact: Contact, legal: Legal };
+  const Page = pages[page];
+  return React.createElement(React.Fragment, null,
+    React.createElement(Header, { page, onNav: setPage }),
+    React.createElement(Page, { onNav: setPage }),
+    React.createElement(Footer, { onNav: setPage }));
+}
+function mount(){ if(window[NS] && window[NS].Button){ ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App)); } else { setTimeout(mount, 30); } }
+mount();
+</script>
+</body></html>
