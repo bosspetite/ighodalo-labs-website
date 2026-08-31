@@ -247,8 +247,6 @@ body{overflow-x:hidden}
 @media(max-width:768px){
   .entry-home{padding-block:72px}
   .entry-home .section-heading{margin-bottom:32px}
-  .entry-home .entry-rail{grid-template-columns:1fr 1fr}
-  .entry-home .entry-rail span{padding:19px 14px;border-bottom:1px solid rgba(59,63,70,.22)}
   .entry-home .entry-rail{display:grid;grid-template-columns:1fr 1fr}
   .entry-home .entry-rail span{padding:19px 14px;border-right:1px solid rgba(59,63,70,.22);border-bottom:1px solid rgba(59,63,70,.22)}
   .entry-home .entry-rail span:nth-child(2n){border-right:0}
