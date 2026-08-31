@@ -13,6 +13,7 @@ export default function Footer() {
         <nav aria-label="Application links"><span>Apply</span><Link href="/apply/start?path=founder">Founder</Link><Link href="/apply/start?path=builder">Builder</Link><Link href="/apply/start?path=community">Community</Link></nav>
         <nav aria-label="Legal links"><span>Legal</span><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></nav>
       </div>
+      <div className="footer-base shell"><p>© {new Date().getFullYear()} Ighodalo Labs Ltd. RC 9713283.</p></div>
       <div className="footer-base shell"><p>© {new Date().getFullYear()} Ighodalo Labs Ltd.</p></div>
     </footer>
   );
