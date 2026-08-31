@@ -11,6 +11,15 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }
 ];
 
-const nextConfig = { reactStrictMode: true, async headers() { return [{ source: '/(.*)', headers: securityHeaders }]; } };
+const nextConfig = {
+  reactStrictMode: true,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 31536000
+  },
+  async headers() {
+    return [{ source: '/(.*)', headers: securityHeaders }];
+  }
+};
 
 export default nextConfig;

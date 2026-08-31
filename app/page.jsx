@@ -40,6 +40,7 @@ export default function Home() {
 
       <section className="human-chapter">
         <div className="human-image"><Image src="/images/lagos-team.jpg" alt="Three Nigerian professionals reviewing work together on a laptop in Lagos" fill sizes="(max-width: 700px) 100vw, 60vw" /></div>
+        <div className="human-image"><Image src="/images/lagos-team.jpg" alt="Three Nigerian professionals reviewing work together on a laptop in Lagos" fill priority sizes="(max-width: 700px) 100vw, 60vw" /></div>
         <div className="human-copy"><p className="eyebrow">Company building is human work</p><h2><span>Ideas move</span><span>when people</span><span>move together.</span></h2><p className="human-summary">Enduring companies are formed by people who stay close to the work, make decisions, test assumptions, and take responsibility for what happens next.</p></div>
       </section>
 
@@ -78,6 +79,7 @@ export default function Home() {
             <article><span>Property technology</span><h3>A property-management platform</h3><p>Built leasing and maintenance software for an external client.</p></article>
           </div>
           <div className="proof-image-row"><figure><Image src="/images/design-studio.jpg" alt="Two designers reviewing materials and iterations together" fill sizes="(max-width: 700px) 100vw, 46vw" /></figure><div><p className="eyebrow">Execution is practical</p><h3>Strategy earns its value in the work.</h3><p>We stay interested in what becomes clearer, stronger, more useful, and more operationally credible.</p></div></div>
+          <div className="proof-image-row"><figure><Image src="/images/design-studio.jpg" alt="Two designers reviewing materials and iterations together" fill priority sizes="(max-width: 700px) 100vw, 46vw" /></figure><div><p className="eyebrow">Execution is practical</p><h3>Strategy earns its value in the work.</h3><p>We stay interested in what becomes clearer, stronger, more useful, and more operationally credible.</p></div></div>
         </div>
       </section>
 
@@ -88,6 +90,7 @@ export default function Home() {
           <p className="eyebrow">The next company</p>
           <div className="closing-words" aria-label="Build. Ship. Scale."><span>Build.</span><span>Ship.</span><span>Scale.</span></div>
           <figure className="closing-photo"><Image src="/images/next-company-tech-team.jpg" alt="Software developers reviewing code together in a contemporary technology workspace" fill sizes="(max-width: 768px) 100vw, 34vw" /></figure>
+          <figure className="closing-photo"><Image src="/images/next-company-tech-team.jpg" alt="Software developers reviewing code together in a contemporary technology workspace" fill priority sizes="(max-width: 768px) 100vw, 34vw" /></figure>
           <div className="closing-invitation"><p><span>Have something worth building</span><span>or strengthening?</span></p><Link className="button button-primary" href="/apply">Apply now</Link></div>
         </div>
       </section>
