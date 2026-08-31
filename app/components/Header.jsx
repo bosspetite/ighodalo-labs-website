@@ -8,19 +8,41 @@ export default function Header() {
   const pathname = usePathname();
   const onHome = pathname === '/';
   const [open, setOpen] = useState(false);
+  const headerRef = useRef(null);
   const toggleRef = useRef(null);
   const firstLinkRef = useRef(null);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   useEffect(() => {
     document.body.classList.toggle('nav-open', open);
     if (open) firstLinkRef.current?.focus();
-    const onKeyDown = event => { if (event.key === 'Escape' && open) { setOpen(false); toggleRef.current?.focus(); } };
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape' && open) {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onClickOutside = (event) => {
+      if (open && headerRef.current && !headerRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
     document.addEventListener('keydown', onKeyDown);
-    return () => { document.body.classList.remove('nav-open'); document.removeEventListener('keydown', onKeyDown); };
+    document.addEventListener('pointerdown', onClickOutside);
+    return () => {
+      document.body.classList.remove('nav-open');
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onClickOutside);
+    };
   }, [open]);
+
   return (
-    <header className={onHome ? 'site-header site-header-dark' : 'site-header'}>
+    <header ref={headerRef} className={onHome ? 'site-header site-header-dark' : 'site-header'}>
       <div className="nav-wrap">
-        <Link className="brand" href="/" aria-label="Ighodalo Labs home">
+        <Link className="brand" href="/" aria-label="Ighodalo Labs home" onClick={() => setOpen(false)}>
           <img src={onHome ? '/logo-warmwhite.png' : '/logo-forest.png'} alt="Ighodalo Labs" />
         </Link>
         <button ref={toggleRef} className={open ? 'menu-button is-open' : 'menu-button'} type="button" aria-expanded={open} aria-controls="primary-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(current => !current)}>
