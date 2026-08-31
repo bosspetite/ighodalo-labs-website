@@ -94,11 +94,8 @@ export default function ApplicationForm({ initialPath, turnstileSiteKey, isDevel
           <div className="honeypot" aria-hidden="true"><label htmlFor="companyWebsite">Company website</label><input id="companyWebsite" name="companyWebsite" value={values.companyWebsite} onChange={set} tabIndex={-1} autoComplete="off" /></div>
           {turnstileSiteKey ? <><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" /><div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-callback="onIghodaloTurnstile" data-expired-callback="onIghodaloTurnstileExpired" /></> : null}
         </fieldset>
-        <div className="form-action-wrap">
-          {status.message ? <div className={`form-status ${status.state}`} aria-live="polite">{status.message}</div> : null}
-          <button className="button submit-button" type="submit" disabled={status.state === 'submitting'}>{status.state === 'submitting' ? 'Submitting…' : `Submit ${labels[values.path]} application →`}</button>
-          <p className="form-action-note">🔒 Direct submission to Ighodalo Labs · Private &amp; encrypted</p>
-        </div>
+        <div className={`form-status ${status.state}`} aria-live="polite">{status.message}</div>
+        <button className="button submit-button" type="submit" disabled={status.state === 'submitting'}>{status.state === 'submitting' ? 'Submitting…' : `Submit ${labels[values.path]} application`}</button>
       </form>}
     </div>
   </div></section>;

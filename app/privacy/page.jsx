@@ -12,8 +12,8 @@ export default function Privacy() {
     <h2>Service providers</h2><p>Secure database, private file storage, abuse prevention, notification, hosting, and privacy-conscious analytics providers may process information only where needed to operate the application flow. The final provider list will be confirmed before launch.</p>
     <h2>Analytics</h2><p>Aggregate events may help us understand page views and application progress. Application answers, names, email addresses, locations, messages, and attachment details must not be sent to analytics.</p>
     <h2>Security</h2><p>Applicant data is handled through server-side validation, access controls, private storage, abuse prevention, and restricted service credentials. No internet service can be guaranteed completely secure.</p>
-    <h2>Retention and deletion</h2><p>A final retention period and public privacy contact have not yet been approved. The confirmed request route will be published before launch.</p>
+    <h2>Retention and deletion</h2><p>For privacy questions, data access, or deletion requests, contact support@ighodalolabs.com.</p>
     <h2>Applicant privacy</h2><p>Do not include unnecessary sensitive information in your answers or attachment. We use applicant information only for the intake and related institutional purposes described here.</p>
-    <h2>Data controller</h2><p>Ighodalo Labs Ltd, RC 9713283, Nigeria.</p>
+    <h2>Data controller</h2><p>Ighodalo Labs Ltd, Nigeria.</p>
   </div></section></main>;
 }
