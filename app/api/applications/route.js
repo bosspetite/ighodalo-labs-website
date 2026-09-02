@@ -9,8 +9,32 @@ const response = (status, body) => Response.json(body, { status, headers: { 'Cac
 const MAX_REQUEST_BYTES = 12 * 1024 * 1024;
 const allowedOrigin = request => {
   const origin = request.headers.get('origin');
-  const allowed = [process.env.NEXT_PUBLIC_SITE_URL, 'http://localhost:3000', 'http://127.0.0.1:3000'].filter(Boolean);
-  return !origin || allowed.includes(origin);
+  if (!origin) return true;
+  const cleanOrigin = origin.replace(/\/$/, '').toLowerCase();
+  const allowed = [
+    'https://www.ighodalolabs.com',
+    'https://ighodalolabs.com',
+    'https://ighodalo-labs.vercel.app',
+    process.env.NEXT_PUBLIC_SITE_URL,
+    'http://localhost:3000',
+    'http://127.0.0.1:3000'
+  ]
+    .filter(Boolean)
+    .map(u => u.replace(/\/$/, '').toLowerCase());
+
+  if (allowed.includes(cleanOrigin)) return true;
+  try {
+    const url = new URL(origin);
+    if (
+      url.hostname === 'www.ighodalolabs.com' ||
+      url.hostname === 'ighodalolabs.com' ||
+      url.hostname.endsWith('.ighodalolabs.com') ||
+      url.hostname.endsWith('.vercel.app')
+    ) {
+      return true;
+    }
+  } catch {}
+  return false;
 };
 
 export async function POST(request) {
