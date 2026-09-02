@@ -129,11 +129,6 @@ export default function BuildSequence() {
           );
         })}
       </div>
-      <div className="build-sequence-controls">
-        <span>0{activeRealIndex + 1} / 0{images.length}</span>
-        <button type="button" onClick={() => move(-1)} aria-label="Previous image">←</button>
-        <button type="button" onClick={() => move(1)} aria-label="Next image">→</button>
-      </div>
     </div>
   );
 }
