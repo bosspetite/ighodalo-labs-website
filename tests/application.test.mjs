@@ -36,8 +36,8 @@ test('storage failure marks application recoverable and does not notify', async 
 test('formatNotificationEmail formats structured subject and body correctly', () => {
   const sample = { id: 'app-999', application_path: 'founder', full_name: 'Ada Builder', email: 'ada@example.com', location: 'Lagos', venture_description: 'A venture', entry_state: 'Product', attachment_path: 'path/doc.pdf' };
   const { subject, text } = formatNotificationEmail(sample);
-  assert.equal(subject, 'New Founder application — Ighodalo Labs');
-  assert.equal(text.includes('Applicant:\nAda Builder'), true);
+  assert.equal(subject, 'New Founder Application — Ighodalo Labs');
+  assert.equal(text.includes('Name:\nAda Builder'), true);
   assert.equal(text.includes('Application ID:\napp-999'), true);
-  assert.equal(text.includes('Attachment:'), true);
+  assert.equal(text.includes('Attachment submitted: Yes'), true);
 });
