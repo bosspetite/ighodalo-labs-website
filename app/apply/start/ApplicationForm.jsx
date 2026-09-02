@@ -35,8 +35,8 @@ export default function ApplicationForm({ initialPath, turnstileSiteKey, isDevel
     setStatus({ state: 'submitting', message: 'Submitting your application.' });
     setErrors({});
     const data = new FormData();
-    Object.entries(values).forEach(([key, value]) => data.set(key, String(value)));
-    data.set('consentToContact', values.consentToContact ? 'true' : 'false');
+    Object.entries(values).forEach(([key, value]) => data.set(key, String(value || '')));
+    data.set('consentToContact', 'true');
     data.set('turnstileToken', turnstileToken);
     if (attachment) data.set('attachment', attachment);
     try {
@@ -69,23 +69,23 @@ export default function ApplicationForm({ initialPath, turnstileSiteKey, isDevel
         </div></fieldset>
 
         {values.path === 'founder' && <fieldset><legend>Current venture context</legend>
-          <Field id="description" label="Describe the venture, business, company, idea, or opportunity in detail" error={errors.description} hint={`Minimum 200 characters (${values.description.length}/200 characters entered).`}><textarea id="description" name="description" value={values.description} onChange={set} rows={5} minLength={200} maxLength={2000} required aria-invalid={Boolean(errors.description)} aria-describedby={describedBy('description', errors, true)} /></Field>
-          <Field id="entryState" label="Entry State" error={errors.entryState}><select id="entryState" name="entryState" value={values.entryState} onChange={set} required aria-invalid={Boolean(errors.entryState)} aria-describedby={describedBy('entryState', errors)}><option value="">Choose the current state</option>{entryStates.map(item => <option key={item}>{item}</option>)}</select></Field>
+          <Field id="description" label="Describe the venture, business, company, idea, or opportunity in detail" error={errors.description}><textarea id="description" name="description" value={values.description} onChange={set} rows={5} maxLength={2000} aria-invalid={Boolean(errors.description)} aria-describedby={describedBy('description', errors)} /></Field>
+          <Field id="entryState" label="Entry State" error={errors.entryState}><select id="entryState" name="entryState" value={values.entryState} onChange={set} aria-invalid={Boolean(errors.entryState)} aria-describedby={describedBy('entryState', errors)}><option value="">Choose the current state</option>{entryStates.map(item => <option key={item}>{item}</option>)}</select></Field>
           <Field id="operatingContext" label="Current customers, revenue, team, or operating context, optional" error={errors.operatingContext}><textarea id="operatingContext" name="operatingContext" value={values.operatingContext} onChange={set} rows={4} maxLength={2000} /></Field>
           <Field id="evidence" label="Evidence, constraints, or questions so far, optional" error={errors.evidence}><textarea id="evidence" name="evidence" value={values.evidence} onChange={set} rows={4} maxLength={2000} /></Field>
         </fieldset>}
 
         {values.path === 'builder' && <fieldset><legend>Your hands-on capability</legend><div className="form-grid">
-          <Field id="primaryCapability" label="Primary capability" error={errors.primaryCapability}><select id="primaryCapability" name="primaryCapability" value={values.primaryCapability} onChange={set} required aria-invalid={Boolean(errors.primaryCapability)} aria-describedby={describedBy('primaryCapability', errors)}><option value="">Choose a capability</option>{capabilities.map(item => <option key={item}>{item}</option>)}</select></Field>
-          <Field id="experience" label="Experience" error={errors.experience}><select id="experience" name="experience" value={values.experience} onChange={set} required aria-invalid={Boolean(errors.experience)} aria-describedby={describedBy('experience', errors)}><option value="">Choose a level</option><option>Early career, up to 2 years</option><option>Experienced, 3 to 5 years</option><option>Senior, 6 to 9 years</option><option>Expert, 10 or more years</option></select></Field>
-          <Field id="availability" label="Availability" error={errors.availability}><select id="availability" name="availability" value={values.availability} onChange={set} required aria-invalid={Boolean(errors.availability)} aria-describedby={describedBy('availability', errors)}><option value="">Choose weekly hours</option><option>Up to 5 hours</option><option>6 to 10 hours</option><option>11 to 20 hours</option><option>More than 20 hours</option></select></Field>
+          <Field id="primaryCapability" label="Primary capability" error={errors.primaryCapability}><select id="primaryCapability" name="primaryCapability" value={values.primaryCapability} onChange={set} aria-invalid={Boolean(errors.primaryCapability)} aria-describedby={describedBy('primaryCapability', errors)}><option value="">Choose a capability</option>{capabilities.map(item => <option key={item}>{item}</option>)}</select></Field>
+          <Field id="experience" label="Experience" error={errors.experience}><select id="experience" name="experience" value={values.experience} onChange={set} aria-invalid={Boolean(errors.experience)} aria-describedby={describedBy('experience', errors)}><option value="">Choose a level</option><option>Early career, up to 2 years</option><option>Experienced, 3 to 5 years</option><option>Senior, 6 to 9 years</option><option>Expert, 10 or more years</option></select></Field>
+          <Field id="availability" label="Availability" error={errors.availability}><select id="availability" name="availability" value={values.availability} onChange={set} aria-invalid={Boolean(errors.availability)} aria-describedby={describedBy('availability', errors)}><option value="">Choose weekly hours</option><option>Up to 5 hours</option><option>6 to 10 hours</option><option>11 to 20 hours</option><option>More than 20 hours</option></select></Field>
           <Field id="portfolioLinks" label="Portfolio or work links, optional" error={errors.portfolioLinks} hint="One complete web address per line."><textarea id="portfolioLinks" name="portfolioLinks" value={values.portfolioLinks} onChange={set} rows={3} aria-invalid={Boolean(errors.portfolioLinks)} aria-describedby={describedBy('portfolioLinks', errors, true)} /></Field>
         </div></fieldset>}
 
         {values.path === 'community' && <fieldset><legend>Your community</legend>
-          <Field id="communityName" label="Community or team name" error={errors.communityName}><input {...commonInput('communityName')} maxLength={160} required /></Field>
-          <Field id="category" label="What do you bring?" error={errors.category}><select id="category" name="category" value={values.category} onChange={set} required aria-invalid={Boolean(errors.category)} aria-describedby={describedBy('category', errors)}><option value="">Choose a category</option>{categories.map(item => <option key={item}>{item}</option>)}</select></Field>
-          <Field id="communityDescription" label="Detailed description" error={errors.communityDescription} hint={`Minimum 200 characters (${values.communityDescription.length}/200 characters entered).`}><textarea id="communityDescription" name="communityDescription" value={values.communityDescription} onChange={set} rows={5} minLength={200} maxLength={2000} required aria-invalid={Boolean(errors.communityDescription)} aria-describedby={describedBy('communityDescription', errors, true)} /></Field>
+          <Field id="communityName" label="Community or team name" error={errors.communityName}><input {...commonInput('communityName')} maxLength={160} /></Field>
+          <Field id="category" label="What do you bring?" error={errors.category}><select id="category" name="category" value={values.category} onChange={set} aria-invalid={Boolean(errors.category)} aria-describedby={describedBy('category', errors)}><option value="">Choose a category</option>{categories.map(item => <option key={item}>{item}</option>)}</select></Field>
+          <Field id="communityDescription" label="Detailed description" error={errors.communityDescription}><textarea id="communityDescription" name="communityDescription" value={values.communityDescription} onChange={set} rows={5} maxLength={2000} aria-invalid={Boolean(errors.communityDescription)} aria-describedby={describedBy('communityDescription', errors)} /></Field>
         </fieldset>}
 
         <fieldset><legend>Attachment and consent</legend>
