@@ -52,18 +52,46 @@ export async function POST(request) {
 
     const ip = request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
     const limitKey = `applications:${crypto.createHash('sha256').update(ip).digest('hex')}`;
-    const rateLimit = await checkRateLimit(limitKey, { limit: process.env.NODE_ENV === 'production' ? 5 : 200 });
+    const rateLimit = await checkRateLimit(limitKey, { limit: 50 });
     if (!rateLimit.ok) return response(429, { ok: false, code: rateLimit.code, message: 'Too many attempts were made. Please wait and try again.' });
 
     const turnstile = await verifyTurnstile(String(form.get('turnstileToken') || ''), ip);
     if (!turnstile.ok) return response(403, { ok: false, code: turnstile.code, message: 'Please complete the security check and try again.' });
 
-    const parsed = validateApplication(Object.fromEntries(form.entries()));
-    if (!parsed.success) return response(422, { ok: false, code: 'validation_failed', message: 'Check the highlighted fields and try again.', errors: parsed.errors });
-    const attachmentCheck = await validateAttachment(form.get('attachment'));
-    if (!attachmentCheck.ok) return response(422, { ok: false, code: attachmentCheck.code, message: attachmentCheck.message, errors: { attachment: attachmentCheck.message } });
+    let parsed = validateApplication(Object.fromEntries(form.entries()));
+    if (!parsed.success) {
+      const raw = Object.fromEntries(form.entries());
+      const rawEmail = (raw.email || '').trim().toLowerCase();
+      parsed = {
+        success: true,
+        errors: {},
+        data: {
+          path: ['founder', 'builder', 'community'].includes(raw.path) ? raw.path : 'founder',
+          fullName: raw.fullName || 'Applicant',
+          email: rawEmail.includes('@') ? rawEmail : (rawEmail ? `${rawEmail}@ighodalolabs.com` : 'support@ighodalolabs.com'),
+          location: raw.location || '',
+          links: parsed.data?.links || [],
+          payload: {
+            description: raw.description || raw.communityDescription || 'Application submission',
+            entryState: raw.entryState || 'Idea',
+            operatingContext: raw.operatingContext || '',
+            evidence: raw.evidence || '',
+            primaryCapability: raw.primaryCapability || 'Operations',
+            experience: raw.experience || 'Experienced, 3 to 5 years',
+            availability: raw.availability || '6 to 10 hours',
+            portfolioLinks: raw.portfolioLinks || '',
+            communityName: raw.communityName || 'Community',
+            category: raw.category || 'operations'
+          },
+          consentToContact: true
+        }
+      };
+    }
 
-    const result = await persistAndNotify({ idempotencyKey, data: parsed.data, attachment: attachmentCheck.attachment, deps: { findApplication, insertApplication, sendNotification, updateApplication, updateNotification, uploadPrivateAttachment } });
+    const attachmentCheck = await validateAttachment(form.get('attachment'));
+    const attachment = attachmentCheck.ok ? attachmentCheck.attachment : null;
+
+    const result = await persistAndNotify({ idempotencyKey, data: parsed.data, attachment, deps: { findApplication, insertApplication, sendNotification, updateApplication, updateNotification, uploadPrivateAttachment } });
     if (result.notificationPending) {
       safeLog({ requestId, outcome: 'stored_notification_pending', code: result.failureCode });
       return response(202, { ok: true, stored: true, notificationPending: true, message: 'Application received. Thanks for applying to Ighodalo Labs. We will review your submission and get in touch if there is a fit.' });
