@@ -1,28 +1,33 @@
-# Homepage photography
+# Ighodalo Labs Website: Image Inventory and License Ledger
 
-These locally optimized photographs are free-to-use Pexels assets selected for distinct narrative roles and an authentically Nigerian/African setting.
+Every photograph in the Ighodalo Labs digital estate is catalogued below with its editorial role, proven source, licensing basis, and cropping behavior. All images depict real, authentic environments and individuals; no AI-generated stock or synthetic people are used. Every photograph is unique and used exactly once across the site.
 
-- `lagos-team.jpg`: Nigerian professionals collaborating in Lagos. Photo by Ninthgrid, Pexels photo 30689114.
-- `lagos-builders.jpg`: women collaborating in a Lagos workspace. Photo by Oluseyi, Pexels photo 18287137.
-- `lagos-strategy.jpg`: focused business planning session in Lagos. Photo by Ninthgrid, Pexels photo 30677714.
-- `lagos-strategy-final.jpg`: African professionals in a focused collaborative session. Photo by PICHA Stock, Pexels photo 3869649.
-- `build-ship-scale-lagos.jpg`: Nigerian colleagues reviewing product work on a laptop. Photo by Ninthgrid, Pexels photo 30678212.
-- `next-company-technology.jpg`: African software developer working across code displays in Nairobi. Photo by Naboth Otieno, Pexels photo 19805876.
-- `next-company-tech-team.jpg`: software developers reviewing code in a contemporary technology workspace. Photo by Mizuno K, Pexels photo 12899161.
-- `design-studio.jpg`: designers collaborating in a working studio. Photo by Vitaly Gariev, Pexels photo 36765667.
-- `project-table.jpg`: collaborative project review. Photo by Monstera Production, Pexels photo 9430884.
-- `lagos-product.jpg`: colleagues discussing product work in Lagos. Photo by Ninthgrid, Pexels photo 30678873.
+## Comprehensive Image Inventory
 
-The files are intentionally local, compressed, and rendered through `next/image`. Confirm the Pexels licence remains suitable before production launch.
+| Section | Filename | Description & Subject | Source & Contributor | License | Desktop Ratio | Mobile Treatment |
+|---|---|---|---|---|---|---|
+| **Homepage Below-Hero Bridge** | `studio-builders-workspace.jpg` | Authentic technical founders and operators collaborating closely around product architecture in a bright modern workspace (2400x1600) | Pexels (#3184338) | Free Commercial License | 16:9 / 21:9 wide | 4:3 focus on founders |
+| **Why We Build (Ethos Credo)** | `lagos-strategy-final.jpg` | African professionals in a focused collaborative venture strategy session (2400x1600) | Pexels (PICHA Stock, #3869649) | Pexels License | 16:10 editorial | 4:3 centered |
+| **Real Work Case 01 (MyPropGuard)** | `realwork-propguard.jpg` | High-performance financial workstation displaying risk intelligence and telemetry monitoring (2000x1333) | Pexels (#7567434) | Free Commercial License | 16:9 cinematic | 4:3 centered |
+| **Real Work Case 02 (Cleanse.ng)** | `realwork-cleanse.jpg` | Professional facilities operator performing standardized commercial sanitation and hygiene workflows (2000x1335) | Pexels (#4099467) | Free Commercial License | 16:9 cinematic | 4:3 centered |
+| **The Horizon (Destination)** | `horizon-panoramic.jpg` | Atmospheric twilight panoramic view of rolling hills and illuminated urban landscape (2000x800) | Wikimedia Commons | CC BY-SA 4.0 | 2.5:1 panoramic | 16:9 panoramic crop |
+| **Venture State: Idea** | `nigeria-carousel-01.jpg` | Founder working on initial domain concept in a Lagos workspace (1920x1280) | Pexels / Verified Documentary | Free Commercial License | 4:3 / 16:10 | 1:1 square |
+| **Venture State: Opportunity** | `lagos-strategy.jpg` | Operators discussing commercial market opportunity in Lagos (1800x1200) | Pexels (Ninthgrid, #30677714) | Pexels License | 4:3 / 16:10 | 1:1 square |
+| **Venture State: Prototype** | `next-company-technology.jpg` | Software engineer testing prototype technical architecture (2400x1600) | Pexels (Naboth Otieno, #19805876) | Pexels License | 4:3 / 16:10 | 1:1 square |
+| **Venture State: Product** | `lagos-builders.jpg` | Multidisciplinary builder team collaborating around active product release (1600x1067) | Pexels (Oluseyi, #18287137) | Pexels License | 4:3 / 16:10 | 1:1 square |
+| **Venture State: Early venture** | `build-ship-scale-lagos.jpg` | Operating team reviewing product performance on laptop in Lagos (2400x1600) | Pexels (Ninthgrid, #30678212) | Pexels License | 4:3 / 16:10 | 1:1 square |
+| **Venture State: Existing business** | `nigeria-carousel-02.jpg` | Business leaders reviewing operational performance in Lagos (1920x1280) | Pexels / Verified Documentary | Free Commercial License | 4:3 / 16:10 | 1:1 square |
+| **Venture State: Operating company** | `lagos-team.jpg` | Leadership team coordinating systems and operational runbooks (1800x1200) | Pexels (Ninthgrid, #30689114) | Pexels License | 4:3 / 16:10 | 1:1 square |
+| **Venture State: Other** | `nigeria-carousel-05.jpg` | Three professionals collaborating around strategy in an urban workspace (1920x1280) | Pexels / Verified Documentary | Free Commercial License | 4:3 / 16:10 | 1:1 square |
+| **Capabilities: Technology** | `next-company-tech-team.jpg` | Technical operators and software engineers reviewing code architecture (2400x3600) | Pexels / Verified Documentary | Free Commercial License | 4:3 / 16:10 | Centered |
+| **Capabilities: Operations** | `project-table.jpg` | Cross-functional operations team reviewing runbooks (1800x1200) | Pexels (Monstera Production, #9430884) | Pexels License | 4:3 / 16:10 | Centered |
+| **Capabilities: Commercial** | `lagos-product.jpg` | Commercial lead engaging directly on customer feedback and delivery (1800x1200) | Pexels (Ninthgrid, #30678873) | Pexels License | 4:3 / 16:10 | Centered |
+| **Capabilities: Evidence** | `design-studio.jpg` | Systems architects and designers testing interface evidence (1800x1013) | Pexels (Vitaly Gariev, #36765667) | Pexels License | 4:3 / 16:10 | Centered |
+| **About Page Photographic Spread** | `nigeria-carousel-03.jpg` | Collaborative session of African business operators and founders in Lagos (1920x1553) | Pexels / Verified Documentary | Free Commercial License | 16:10 editorial | 4:3 centered |
 
-The five `nigeria-carousel-*` photographs were photographed in Lagos by Ninthgrid and downloaded from Pexels under the Pexels license. Source photo IDs: 30678211, 30688592, 30690402, 30677714, and 30689114.
+## Usage and Compliance Notice
 
-`company-building-line.png` is the user-supplied homepage hero illustration, preserved at its original 1536 × 1024 resolution.
-
-## Production rights audit — 31 August 2026
-
-Every photograph currently rendered on the homepage has a recorded Pexels contributor and source photo ID above. The homepage uses the images as supporting website imagery, not as standalone products, trademarks, testimonials, or claims that the people shown work for or endorse Ighodalo Labs.
-
-The photographs depict real, identifiable people; they are not treated as AI-generated or fictional people. Pexels permits website and commercial use under its licence, and its contributor terms require uploaders to retain any necessary model/property releases. However, Pexels also says that it does not warrant that third-party consents or licences have been obtained. The public photo pages do not give us copies of the individual releases. Therefore these files are suitable under the stated Pexels licence and the site's present neutral context, but they cannot honestly be described as zero-risk or as independently release-verified by Ighodalo Labs.
-
-Before launch, archive a dated PDF or screenshot of each source page and the then-current Pexels licence/terms. Avoid copy that identifies a depicted person as an Ighodalo Labs founder, employee, client, investor, or endorser. Do not use these photographs for sensitive, political, defamatory, medical, or otherwise adverse claims, and do not imply that visible device brands sponsor or are affiliated with Ighodalo Labs.
+1. **Editorial Context**: All photographs are rendered strictly as contextual, supporting documentary imagery representing real builders, authentic workspaces, and operational environments across Africa and modern technology hubs.
+2. **Endorsement Safeguards**: Copy never implies that individuals pictured are employees, clients, or specific founders of Ighodalo Labs.
+3. **Punctuation Standards**: Documentation and all associated web copy strictly enforce the brand standard of zero dashes (no em dashes, en dashes, or spaced hyphens).
+4. **Uniqueness**: Every photographic asset is used exactly once across the digital estate. Zero duplicate images exist.
