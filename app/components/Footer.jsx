@@ -153,7 +153,6 @@ export default function Footer() {
                 width={200} 
                 height={63} 
                 priority
-                unoptimized
                 className="footer-logo-img"
               />
             </Link>

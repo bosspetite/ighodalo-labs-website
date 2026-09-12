@@ -30,20 +30,20 @@ const cases = [
     num: '02',
     category: 'Services & Operations',
     headline: 'A professional cleaning company.',
-    summary: 'Strengthening a service model built around dependable delivery, easier scheduling, trained teams, and repeatable operations.',
-    status: 'Operating model refinement and repeatable service rollout',
+    summary: 'Building a more reliable professional cleaning service around trained supply, consistent delivery, and repeatable operations.',
+    status: 'Testing paid demand, unit economics, and cleaner operations in Ibadan',
     image: '/images/lagos-strategy-final.jpg',
     imageAlt: 'Operational team collaborating on process workflows and service standards in Lagos',
     operationalFocus: [
-      'Dependable on demand and scheduled service delivery',
-      'Structured operational training for cleaning teams',
-      'Standardized quality verification workflows',
-      'Predictable operating systems for recurring commercial demand'
+      'Testing initial paid demand for residential and move related cleaning',
+      'Structured operational training and runbooks for cleaners',
+      'Standardized service delivery and quality verification workflows',
+      'Validating viable unit economics and cleaner supply density'
     ],
     visualHighlights: [
-      { label: 'Service Model', val: 'Standardized delivery' },
-      { label: 'Operating Teams', val: 'Trained and verified' },
-      { label: 'Current State', val: 'Operational rollout' }
+      { label: 'Proof Market', val: 'Ibadan pilot' },
+      { label: 'Maturity', val: 'First paid delivery' },
+      { label: 'Current State', val: 'Demand & unit testing' }
     ]
   }
 ];

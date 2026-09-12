@@ -8,24 +8,24 @@ const progressionStages = [
     num: '01',
     name: 'Build',
     tagline: 'Work to capability',
-    desc: 'Create or strengthen the company and the capabilities required to move.',
+    desc: 'Assemble what is needed and create the company or product.',
     activities: [
       'Product and MVP architecture',
       'Core software and technical systems',
       'Company and operating foundations',
       'Design and interface systems',
-      'Founder led commercial testing'
+      'Founder-led commercial testing'
     ]
   },
   {
     num: '02',
     name: 'Ship',
     tagline: 'Capability to reality',
-    desc: 'Move the company into real world operation and test it against the market.',
+    desc: 'Put the work into real operation and customer use.',
     activities: [
       'Production deployment and infrastructure',
       'Real customer onboarding',
-      'Founder led sales execution',
+      'Founder-led sales execution',
       'Reliability and security validation',
       'Operational feedback systems'
     ]
@@ -34,7 +34,7 @@ const progressionStages = [
     num: '03',
     name: 'Scale',
     tagline: 'Evidence to endurance',
-    desc: 'Strengthen what is working and prepare the company for its appropriate next stage.',
+    desc: 'Use evidence to strengthen and grow what works.',
     activities: [
       'Repeatable distribution channels',
       'Unit economics and commercial viability',

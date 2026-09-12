@@ -1,16 +1,13 @@
 import PageIntro from '../components/PageIntro';
 import EntryConvergence from '../components/EntryConvergence';
 import StudioProgression from '../components/StudioProgression';
-import VenturePodImmersive from '../components/VenturePodImmersive';
-import CapabilitiesInMotion from '../components/CapabilitiesInMotion';
 import RealWorkShowcase from '../components/RealWorkShowcase';
-import WhatHappensNext from '../components/WhatHappensNext';
 import HowItWorksCTA from '../components/HowItWorksCTA';
 import { pageMetadata } from '../../lib/site.mjs';
 
 export const metadata = pageMetadata({
   title: 'How it works',
-  description: 'How Ighodalo Labs diagnoses constraints, assembles Venture Pods, and helps companies build, ship, and scale.',
+  description: 'How Ighodalo Labs helps African companies build, ship, and scale.',
   path: '/how-it-works'
 });
 
@@ -22,29 +19,20 @@ export default function HowItWorks() {
         title="We build from where the company actually is."
       >
         <p>
-          A venture may reach Ighodalo Labs as an idea, prototype, product, early venture, existing business, or operating company. We diagnose what is holding it back, then assemble the people and capabilities needed around that constraint.
+          We assemble the people and capabilities a venture needs around the work.
         </p>
       </PageIntro>
 
-      {/* 01 Entry States (FROZEN) */}
+      {/* 01 Entry States */}
       <EntryConvergence />
 
-      {/* 02 Studio Progression: Build. Ship. Scale. (FROZEN) */}
+      {/* 02 Studio Progression: Build. Ship. Scale. */}
       <StudioProgression />
 
-      {/* 03 Venture Pod: Capability assembly around the work */}
-      <VenturePodImmersive />
-
-      {/* 04 Capabilities in Motion: Large image-led editorial stories */}
-      <CapabilitiesInMotion />
-
-      {/* 05 Real Work / Evidence: High Alpha style anonymous showcase */}
+      {/* 03 Real Work / Evidence */}
       <RealWorkShowcase />
 
-      {/* 06 What Happens Next: Post-Ship branching destination architecture */}
-      <WhatHappensNext />
-
-      {/* 07 Final CTA: Unboxed editorial close */}
+      {/* 04 Final CTA */}
       <HowItWorksCTA />
     </main>
   );

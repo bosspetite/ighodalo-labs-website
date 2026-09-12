@@ -84,6 +84,10 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
     };
   }, []);
 
+  useEffect(() => {
+    setActivePath(initialPath);
+  }, [initialPath]);
+
   async function submit(event) {
     event.preventDefault();
     if (status.state === 'submitting') return;
@@ -171,75 +175,35 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
           box-sizing: border-box;
         }
 
-        /* Top Pathway Switcher (Quiet, understated tabs) */
-        .app-path-switcher {
+        /* Pathway Header Row */
+        .app-path-header-row {
           display: flex;
-          gap: 12px;
-          margin-bottom: 40px;
-          border-bottom: 1px solid var(--line, #E2E0DA);
-          padding-bottom: 16px;
-          flex-wrap: wrap;
-        }
-
-        .app-path-tab {
-          background: transparent;
-          border: none;
-          font: 600 13px/1 'Space Grotesk', sans-serif;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: #7A7D84;
-          cursor: pointer;
-          padding: 8px 12px;
-          border-radius: 2px;
-          transition: all 0.2s ease;
-        }
-
-        .app-path-tab:hover {
-          color: var(--forest, #183A37);
-        }
-
-        .app-path-tab.is-active {
-          color: var(--forest, #183A37);
-          background: #FFFFFF;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-        }
-
-        /* Header Card */
-        .app-flow-header {
-          background: #FFFFFF;
-          border-radius: 4px;
-          padding: 40px;
-          box-shadow: 0 4px 20px rgba(24, 58, 55, 0.04);
+          justify-content: space-between;
+          align-items: center;
           margin-bottom: 32px;
+          padding-bottom: 16px;
+          border-bottom: 1px solid var(--line, #E2E0DA);
         }
 
-        @media (max-width: 600px) {
-          .app-flow-header {
-            padding: 28px 20px;
-          }
-        }
-
-        .app-flow-eyebrow {
+        .app-path-badge-text {
           font: 600 11px/1 'Space Grotesk', sans-serif;
-          letter-spacing: 0.16em;
+          letter-spacing: 0.14em;
           text-transform: uppercase;
           color: var(--gold, #B8933F);
-          margin: 0 0 12px;
         }
 
-        .app-flow-title {
-          font: 700 clamp(28px, 3.8vw, 44px)/1.12 'Hanken Grotesk', sans-serif;
-          letter-spacing: -0.03em;
+        .app-path-switch-link {
+          font: 500 13px/1 'Space Grotesk', sans-serif;
           color: var(--forest, #183A37);
-          margin: 0 0 14px;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          transition: color 0.2s ease;
         }
 
-        .app-flow-reassurance {
-          font-size: clamp(15px, 1.6vw, 17px);
-          line-height: 1.6;
-          color: var(--graphite, #3B3F46);
-          margin: 0;
-          max-width: 680px;
+        .app-path-switch-link:hover {
+          color: var(--gold, #B8933F);
         }
 
         /* Main Form Frame */
@@ -533,66 +497,16 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
       `}</style>
 
       <div className="app-flow-shell">
-        {/* Pathway Switcher Tabs */}
-        <nav className="app-path-switcher" aria-label="Application paths">
-          <button
-            type="button"
-            className={`app-path-tab ${activePath === 'founder' ? 'is-active' : ''}`}
-            onClick={() => { setActivePath('founder'); setErrors({}); }}
-          >
-            Founder Application
-          </button>
-          <button
-            type="button"
-            className={`app-path-tab ${activePath === 'builder' ? 'is-active' : ''}`}
-            onClick={() => { setActivePath('builder'); setErrors({}); }}
-          >
-            Builder Application
-          </button>
-          <button
-            type="button"
-            className={`app-path-tab ${activePath === 'community' ? 'is-active' : ''}`}
-            onClick={() => { setActivePath('community'); setErrors({}); }}
-          >
-            Community & Partnership
-          </button>
-        </nav>
-
-        {/* Dynamic Header Card */}
-        <div className="app-flow-header">
-          {activePath === 'founder' && (
-            <div>
-              <p className="app-flow-eyebrow">Founder Application</p>
-              <h1 className="app-flow-title">We&apos;d love to know what you&apos;re building.</h1>
-              <p className="app-flow-reassurance">
-                Feel free to give us as much information as you can. The more context you share, the better we can understand you and the project, venture, or company you&apos;re building.
-              </p>
-            </div>
-          )}
-
-          {activePath === 'builder' && (
-            <div>
-              <p className="app-flow-eyebrow">Builder Application</p>
-              <h1 className="app-flow-title">Build with Ighodalo Labs.</h1>
-              <p className="app-flow-reassurance">
-                We work with experienced engineers, designers, product architects, and commercial operators who want to build practical ventures from the inside.
-              </p>
-            </div>
-          )}
-
-          {activePath === 'community' && (
-            <div>
-              <p className="app-flow-eyebrow">Community & Partnership</p>
-              <h1 className="app-flow-title">Partner with Ighodalo Labs.</h1>
-              <p className="app-flow-reassurance">
-                We collaborate with talent ecosystems, domain specialists, and distribution partners across Africa to support company building.
-              </p>
-            </div>
-          )}
-        </div>
-
         {/* Main Form or Submission Result */}
         <div className="app-form-card">
+          <div className="app-path-header-row">
+            <span className="app-path-badge-text">
+              {activePath === 'founder' ? 'Founder Application' : activePath === 'builder' ? 'Builder Application' : 'Community & Partnership'}
+            </span>
+            <Link href="/apply" className="app-path-switch-link">
+              View all pathways <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
           {isSuccess ? (
             <div className="app-success-box" role="status">
               <div className="app-success-icon">✓</div>
