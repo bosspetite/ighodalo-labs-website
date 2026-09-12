@@ -28,7 +28,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   const organization = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Ighodalo Labs', url: siteUrl(), description: SITE_DESCRIPTION, logo: `${siteUrl()}/logo-forest.png` };
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }} />
         <a className="skip-link" href="#main">Skip to content</a>
