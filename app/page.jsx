@@ -2,9 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { pageMetadata } from '../lib/site.mjs';
 import VentureStateShowcase from './components/VentureStateShowcase';
-import VenturePodImmersive from './components/VenturePodImmersive';
 import RealWorkShowcase from './components/RealWorkShowcase';
-import WhatHappensNext from './components/WhatHappensNext';
 
 export const metadata = pageMetadata({
   title: 'We build companies',
@@ -16,17 +14,17 @@ const stages = [
   {
     num: '01',
     name: 'Build',
-    desc: 'Assemble the team and create what is needed.'
+    desc: 'Assemble what is needed and create the company or product.'
   },
   {
     num: '02',
     name: 'Ship',
-    desc: 'Put the work into the real world.'
+    desc: 'Put the work into real operation and customer use.'
   },
   {
     num: '03',
     name: 'Scale',
-    desc: 'Use evidence to determine the right next move.'
+    desc: 'Use evidence to strengthen and grow what works.'
   }
 ];
 
@@ -409,9 +407,8 @@ export default function Home() {
               alt="African software engineers and technical operators collaborating on product architecture in a studio workspace"
               fill
               priority
-              unoptimized
               className="hero-bridge-img"
-              sizes="(max-width: 1200px) 100vw, 1200px"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1200px"
             />
           </div>
         </div>
@@ -445,14 +442,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 04 WHAT THE POD BRINGS TO THE WORK (Dynamic Venture Pod Assembly) */}
-      <VenturePodImmersive />
-
       {/* 05 REAL WORK / PROOF (High Alpha Style Anonymous Editorial Showcase) */}
       <RealWorkShowcase />
-
-      {/* 06 THE HORIZON: Evidence opens the right path */}
-      <WhatHappensNext />
 
       {/* 07 WHY IGHODALO LABS EXISTS (Worldview & Credo) */}
       <section className="home-why-section" aria-label="Why Ighodalo Labs exists">
@@ -478,7 +469,6 @@ export default function Home() {
               alt="Founders and operators in collaborative venture strategy session in Lagos"
               fill
               priority
-              unoptimized
               className="home-why-img"
               sizes="(max-width: 1200px) 100vw, 1200px"
             />

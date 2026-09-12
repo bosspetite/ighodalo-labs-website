@@ -488,7 +488,6 @@ export default function CapabilitiesInMotion() {
                     fill
                     priority
                     loading="eager"
-                    unoptimized
                     sizes="(max-width: 960px) 100vw, 55vw"
                     className="cim-image-img"
                   />

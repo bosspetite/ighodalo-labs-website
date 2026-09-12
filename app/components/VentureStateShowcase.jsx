@@ -550,7 +550,6 @@ export default function VentureStateShowcase() {
               alt={activeState.alt}
               fill
               priority
-              unoptimized
               className="vss-img"
               sizes="(max-width: 900px) 100vw, 60vw"
             />

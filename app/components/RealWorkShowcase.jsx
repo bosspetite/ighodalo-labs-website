@@ -8,11 +8,9 @@ const ventures = [
   {
     id: 'propguard',
     name: 'MyPropGuard',
-    category: 'Risk Intelligence and Infrastructure',
-    tagline: 'Automated discipline and systematic drawdown protection for proprietary operators.',
-    context: 'Proprietary traders and capitalized operators face critical drawdown vulnerability and unforced discipline failures in volatile market environments.',
-    studioRole: 'Architected automated risk rule enforcement, quantitative telemetry, and real-time execution monitoring.',
-    outcome: 'Active operational testing with systematic capital protection runbooks and real-time guardrails.',
+    category: 'Financial Technology',
+    headline: 'Automated discipline and systematic drawdown protection for active traders.',
+    summary: 'Traders frequently understand their rules but struggle to maintain discipline under market pressure. We architected automated risk rule enforcement and real-time execution controls, currently in pre-launch build with MetaTrader 5 pilot integration.',
     href: '/apply/start?path=founder',
     linkLabel: 'Explore founder partnership',
     image: '/images/realwork-propguard.jpg',
@@ -21,11 +19,9 @@ const ventures = [
   {
     id: 'cleanse',
     name: 'Cleanse.ng',
-    category: 'Services and Operations',
-    tagline: 'Tech-enabled commercial hygiene and facilities operations across urban centres.',
-    context: 'Residential and commercial facilities operations across Nigeria suffer from fragmented supply, inconsistent standards, and unreliable scheduling.',
-    studioRole: 'Engineered service delivery workflows, trained operator runbooks, automated dispatch mechanics, and quality verification.',
-    outcome: 'Operational deployments across Lagos with standardized field operations and recurring commercial contracts.',
+    category: 'Services & Operations',
+    headline: 'Building a more reliable professional cleaning service around trained supply, consistent delivery and repeatable operations.',
+    summary: 'Residential and commercial cleaning across Nigeria suffers from unvetted supply, variable quality standards, and unreliable scheduling. The current work is testing paid demand, service quality, unit economics and a scalable cleaner operating model in Ibadan.',
     href: '/apply/start?path=founder',
     linkLabel: 'Explore builder collaboration',
     image: '/images/realwork-cleanse.jpg',
@@ -86,7 +82,7 @@ export default function RealWorkShowcase() {
           margin: 0;
         }
 
-        /* Minimal Single-Navigation Selector (No 01/02 counters, no arrows) */
+        /* Minimal Single-Navigation Selector */
         .rws-selector {
           display: flex;
           align-items: center;
@@ -160,7 +156,7 @@ export default function RealWorkShowcase() {
         .rws-narrative {
           display: flex;
           flex-direction: column;
-          gap: 20px;
+          gap: 16px;
         }
 
         .rws-cat {
@@ -179,49 +175,18 @@ export default function RealWorkShowcase() {
         }
 
         .rws-tagline {
-          font-size: 16.5px;
-          line-height: 1.6;
-          color: var(--graphite, #3B3F46);
+          font-size: 17px;
+          line-height: 1.5;
+          font-weight: 600;
+          color: var(--forest, #183A37);
           margin: 0;
         }
 
-        /* High Alpha Style Structured Case Breakdown */
-        .rws-meta-grid {
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-          padding: 20px 0;
-          border-top: 1px solid var(--line, #E2E0DA);
-          border-bottom: 1px solid var(--line, #E2E0DA);
-          margin: 4px 0 8px;
-        }
-
-        .rws-meta-item {
-          display: grid;
-          grid-template-columns: 100px 1fr;
-          gap: 16px;
-          align-items: baseline;
-        }
-
-        @media (max-width: 480px) {
-          .rws-meta-item {
-            grid-template-columns: 1fr;
-            gap: 4px;
-          }
-        }
-
-        .rws-meta-label {
-          font: 600 11px/1.3 'Space Grotesk', sans-serif;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          color: var(--gold, #B8933F);
-        }
-
-        .rws-meta-text {
-          font-size: 14px;
-          line-height: 1.55;
+        .rws-summary {
+          font-size: 15.5px;
+          line-height: 1.65;
           color: var(--graphite, #3B3F46);
-          margin: 0;
+          margin: 0 0 8px;
         }
 
         .rws-link {
@@ -308,22 +273,8 @@ export default function RealWorkShowcase() {
           <div className="rws-narrative">
             <span className="rws-cat">{current.category}</span>
             <h3 className="rws-name">{current.name}</h3>
-            <p className="rws-tagline">{current.tagline}</p>
-
-            <div className="rws-meta-grid">
-              <div className="rws-meta-item">
-                <span className="rws-meta-label">Context</span>
-                <p className="rws-meta-text">{current.context}</p>
-              </div>
-              <div className="rws-meta-item">
-                <span className="rws-meta-label">Studio Role</span>
-                <p className="rws-meta-text">{current.studioRole}</p>
-              </div>
-              <div className="rws-meta-item">
-                <span className="rws-meta-label">Outcome</span>
-                <p className="rws-meta-text">{current.outcome}</p>
-              </div>
-            </div>
+            <p className="rws-tagline">{current.headline}</p>
+            <p className="rws-summary">{current.summary}</p>
 
             <Link className="rws-link" href={current.href}>
               {current.linkLabel} <span aria-hidden="true">→</span>
@@ -337,7 +288,6 @@ export default function RealWorkShowcase() {
               alt={current.imageAlt}
               fill
               priority
-              unoptimized
               className="rws-img"
               sizes="(max-width: 900px) 100vw, 55vw"
             />

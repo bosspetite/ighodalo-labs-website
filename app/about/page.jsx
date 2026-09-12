@@ -342,7 +342,7 @@ export default function About() {
             alt="Collaborative session of African business operators and founders working in Lagos"
             fill
             priority
-            unoptimized
+            sizes="(max-width: 1200px) 100vw, 1200px"
             className="about-photo-img"
           />
         </figure>
