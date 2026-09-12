@@ -67,6 +67,13 @@ export default function Header() {
         >
           <Link
             ref={firstLinkRef}
+            href="/"
+            className={pathname === '/' ? 'active' : ''}
+            onClick={() => setOpen(false)}
+          >
+            Home
+          </Link>
+          <Link
             href="/how-it-works"
             className={isActive('/how-it-works') ? 'active' : ''}
             onClick={() => setOpen(false)}
