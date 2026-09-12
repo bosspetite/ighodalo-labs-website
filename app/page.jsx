@@ -279,6 +279,7 @@ export default function Home() {
 
         .home-why-img {
           object-fit: cover;
+          object-position: center 30%;
           width: 100%;
           height: 100%;
         }
@@ -465,8 +466,8 @@ export default function Home() {
 
           <figure className="home-why-photo">
             <Image
-              src="/images/lagos-strategy-final.jpg"
-              alt="Founders and operators in collaborative venture strategy session in Lagos"
+              src="/images/project-table.jpg"
+              alt="African creative builders and technical operators reviewing venture strategy in a studio workspace"
               fill
               priority
               className="home-why-img"
