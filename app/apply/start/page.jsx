@@ -12,14 +12,14 @@ const PATH_CONFIGS = {
   builder: {
     title: 'Builder Application',
     introEyebrow: 'Builder Application',
-    introTitle: 'Build with Ighodalo Labs.',
-    introLead: 'We work with experienced engineers, designers, product architects, and commercial operators who want to build practical ventures from the inside.'
+    introTitle: 'Join the Builder Pool.',
+    introLead: 'Builders are engineers, designers, product, data, commercial and operating specialists who contribute hands-on to ventures. Applying adds you to our Builder Pool for review. It is not an application for employment with Ighodalo Labs.'
   },
   community: {
     title: 'Community & Partnership Application',
     introEyebrow: 'Community & Partnership',
     introTitle: 'Partner with Ighodalo Labs.',
-    introLead: 'We collaborate with talent ecosystems, domain specialists, and distribution partners across Africa to support company building.'
+    introLead: 'For communities, organisations, specialist networks and distribution partners who can strengthen ventures built with the Studio.'
   }
 };
 
@@ -50,7 +50,6 @@ export default async function Start({ searchParams }) {
         key={initialPath}
         initialPath={initialPath}
         turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''}
-        isDevelopment={process.env.NODE_ENV !== 'production'}
       />
     </main>
   );

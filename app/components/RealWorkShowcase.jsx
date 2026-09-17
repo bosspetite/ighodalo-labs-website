@@ -4,27 +4,32 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
+// Ventures are described anonymously. Do not add a venture name, brand, domain,
+// named integration partner or identifying city unless that venture has given
+// explicit written approval to be named publicly.
 const ventures = [
   {
-    id: 'propguard',
-    name: 'MyPropGuard',
+    id: 'fintech-risk',
+    tab: 'Fintech risk tool',
+    name: 'A fintech risk-management tool',
     category: 'Financial Technology',
     headline: 'Automated discipline and systematic drawdown protection for active traders.',
-    summary: 'Traders frequently understand their rules but struggle to maintain discipline under market pressure. We architected automated risk rule enforcement and real-time execution controls, currently in pre-launch build with MetaTrader 5 pilot integration.',
+    summary: 'Traders frequently understand their rules but struggle to maintain discipline under market pressure. We architected automated risk rule enforcement and real-time execution controls, currently in pre-launch build with a pilot integration on an established trading platform.',
     href: '/apply/start?path=founder',
     linkLabel: 'Explore founder partnership',
-    image: '/images/realwork-propguard.jpg',
+    image: '/images/realwork-fintech-risk.jpg',
     imageAlt: 'High-performance financial workstation displaying risk intelligence and telemetry monitoring'
   },
   {
-    id: 'cleanse',
-    name: 'Cleanse.ng',
+    id: 'services-operations',
+    tab: 'Cleaning services',
+    name: 'A professional cleaning services company',
     category: 'Services & Operations',
     headline: 'Building a more reliable professional cleaning service around trained supply, consistent delivery and repeatable operations.',
-    summary: 'Residential and commercial cleaning across Nigeria suffers from unvetted supply, variable quality standards, and unreliable scheduling. The current work is testing paid demand, service quality, unit economics and a scalable cleaner operating model in Ibadan.',
-    href: '/apply/start?path=founder',
+    summary: 'Residential and commercial cleaning in Nigeria suffers from unvetted supply, variable quality standards, and unreliable scheduling. The current work is testing paid demand, service quality, unit economics and a scalable cleaner operating model in a first city.',
+    href: '/apply/start?path=builder',
     linkLabel: 'Explore builder collaboration',
-    image: '/images/realwork-cleanse.jpg',
+    image: '/images/realwork-services-operations.jpg',
     imageAlt: 'Professional facilities operator performing standardized commercial sanitation and hygiene workflows'
   }
 ];
@@ -258,7 +263,7 @@ export default function RealWorkShowcase() {
               className={`rws-tab ${activeIdx === i ? 'active' : ''}`}
               onClick={() => setActiveIdx(i)}
             >
-              {v.name}
+              {v.tab}
             </button>
           ))}
         </div>

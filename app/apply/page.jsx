@@ -14,21 +14,21 @@ const applicationPaths = [
     slug: 'founder',
     title: 'Founder & Venture Lead',
     summary: 'For founders, venture leads, and operating business owners building or scaling an African company.',
-    highlight: 'Dedicated Pod assembly around your active constraint'
+    highlight: 'A Pod shaped around your venture where there is a fit'
   },
   {
     num: '02',
     slug: 'builder',
     title: 'Hands-on Builder & Operator',
-    summary: 'For engineers, interface designers, product architects, data leads, and commercial operators building directly with our ventures.',
-    highlight: 'Direct contribution to active studio companies'
+    summary: 'For engineers, interface designers, product architects, data leads, and commercial operators who want to join our Builder Pool and contribute to ventures.',
+    highlight: 'Matched to venture Pods where your capability fits. Not an employment application.'
   },
   {
     num: '03',
     slug: 'community',
     title: 'Community & Ecosystem Partner',
-    summary: 'For talent ecosystems, domain specialist networks, and distribution partners collaborating with our portfolio.',
-    highlight: 'Shared ecosystem acceleration and strategic access'
+    summary: 'For talent ecosystems, domain specialist networks, and distribution partners who want to strengthen ventures built with the Studio.',
+    highlight: 'Practical collaboration with the Studio and its ventures'
   }
 ];
 
