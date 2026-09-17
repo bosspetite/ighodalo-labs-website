@@ -675,7 +675,7 @@ export default function StudioProgression() {
             <h2 className="sp-title">A disciplined path from work to evidence.</h2>
           </div>
           <p className="sp-lead">
-            Every stage produces stronger evidence, stronger execution, and a clearer next move.
+            Every stage produces stronger evidence, stronger execution, and a clearer next move. We review that evidence to decide whether a venture continues, changes course or stops.
           </p>
         </div>
 

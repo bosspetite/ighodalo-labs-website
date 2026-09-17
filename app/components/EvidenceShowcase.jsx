@@ -31,7 +31,7 @@ const cases = [
     category: 'Services & Operations',
     headline: 'A professional cleaning company.',
     summary: 'Building a more reliable professional cleaning service around trained supply, consistent delivery, and repeatable operations.',
-    status: 'Testing paid demand, unit economics, and cleaner operations in Ibadan',
+    status: 'Testing paid demand, unit economics, and cleaner operations in a first city',
     image: '/images/lagos-strategy-final.jpg',
     imageAlt: 'Operational team collaborating on process workflows and service standards in Lagos',
     operationalFocus: [
@@ -41,7 +41,7 @@ const cases = [
       'Validating viable unit economics and cleaner supply density'
     ],
     visualHighlights: [
-      { label: 'Proof Market', val: 'Ibadan pilot' },
+      { label: 'Proof Market', val: 'First city pilot' },
       { label: 'Maturity', val: 'First paid delivery' },
       { label: 'Current State', val: 'Demand & unit testing' }
     ]

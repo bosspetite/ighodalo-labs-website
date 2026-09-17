@@ -19,7 +19,7 @@ export const metadata = {
   manifest: '/site.webmanifest',
   openGraph: {
     title: 'Ighodalo Labs | We build companies',
-    description: 'Ideas. Builders. Capital. Execution.',
+    description: 'Founders. Builders. Infrastructure. Execution.',
     images: ['/og.png']
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] }

@@ -3,43 +3,48 @@
 import Link from 'next/link';
 import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
+import useIntakeSubmission from '../../components/useIntakeSubmission';
+import {
+  APPLICATION_PATHS,
+  ATTACHMENT_ACCEPT,
+  ATTACHMENT_HINT,
+  AVAILABILITY_OPTIONS as availabilityOptions,
+  BUILDER_CAPABILITIES as builderCapabilities,
+  COMMUNITY_CATEGORIES,
+  ENTRY_STATES as entryStates,
+  EXPERIENCE_LEVELS as experienceLevels,
+  NEXT_STEPS,
+  PATHWAY_LABELS
+} from '../../../lib/intake-schema.mjs';
 
-const entryStates = [
-  'Idea',
-  'Opportunity',
-  'Prototype',
-  'Product',
-  'Early venture',
-  'Existing business',
-  'Operating company',
-  'Customers or revenue',
-  'Other'
-];
+const ROUTE_BRIEFS = {
+  founder: {
+    title: 'Working with the Studio',
+    points: [
+      ['What it means', 'We work alongside you with builders, shared infrastructure and hands-on execution shaped around what your venture needs. This is not a funding application. Capital is one possible pathway later, where the evidence supports it.'],
+      ['What we expect', 'Honest context, real commitment to the venture, and a willingness to test it against customer evidence. Evidence decides whether a venture continues, changes course or stops.'],
+      ['After you apply', 'We review every application ourselves and email you if there may be a fit.']
+    ]
+  },
+  builder: {
+    title: 'How the Builder Pool works',
+    points: [
+      ['The Builder Pool', 'Applying adds your capability, experience and availability to the pool we review when ventures need hands-on contributors.'],
+      ['Not employment', 'Applying is not an application for employment with Ighodalo Labs, and joining the pool does not guarantee work.'],
+      ['Venture Pods', 'When a venture needs what you bring, we may invite you into that venture’s Pod. A Pod is built around the venture, and any role, terms and time commitment are agreed for that venture.']
+    ]
+  },
+  community: {
+    title: 'Who this route is for',
+    points: [
+      ['For', 'Communities, organisations, specialist networks and distribution partners who want to strengthen ventures built with the Studio.'],
+      ['Meaningful contributions', 'Builder talent, sector expertise, customer or distribution access, operational support, venture opportunities, and connections to capital or programmes where they fit a venture.'],
+      ['After you submit', 'We review what you bring and contact you if there is a practical way to work together.']
+    ]
+  }
+};
 
-const builderCapabilities = [
-  'Product Architecture',
-  'Full-Stack Systems',
-  'Interface & Design',
-  'AI & Data Systems',
-  'Growth Operations',
-  'Commercial Strategy',
-  'Operations & Finance',
-  'Legal & Governance'
-];
-
-const experienceLevels = [
-  'Early career, 1 to 2 years',
-  'Experienced, 3 to 5 years',
-  'Senior, 6 to 9 years',
-  'Principal / Lead, 10+ years'
-];
-
-const availabilityOptions = [
-  'Flexible, up to 5 hours / week',
-  'Part-time, 6 to 15 hours / week',
-  'Substantial, 16 to 30 hours / week',
-  'Full-time venture dedication'
-];
+const FieldError = ({ id, message }) => (message ? <p className="app-error-msg" id={id} role="alert">{message}</p> : null);
 
 export default function ApplicationForm({ initialPath = 'founder', turnstileSiteKey = '' }) {
   const [activePath, setActivePath] = useState(initialPath);
@@ -70,93 +75,42 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
   // General form states
   const [attachment, setAttachment] = useState(null);
   const [honeypot, setHoneypot] = useState('');
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState({ state: 'idle', message: '' });
-  const [turnstileToken, setTurnstileToken] = useState('');
-  const idempotencyKey = useRef(globalThis.crypto?.randomUUID?.() || `${Date.now()}_${Math.random().toString(36).slice(2)}`);
-
-  useEffect(() => {
-    window.onIghodaloTurnstile = (token) => setTurnstileToken(token);
-    window.onIghodaloTurnstileExpired = () => setTurnstileToken('');
-    return () => {
-      delete window.onIghodaloTurnstile;
-      delete window.onIghodaloTurnstileExpired;
-    };
-  }, []);
+  const successRef = useRef(null);
+  const { status, errors, result, clearError, submit } = useIntakeSubmission({ endpoint: '/api/applications', allowedPaths: APPLICATION_PATHS, turnstileSiteKey });
 
   useEffect(() => {
     setActivePath(initialPath);
   }, [initialPath]);
 
-  async function submit(event) {
+  const isSuccess = status.state === 'success' && result;
+
+  useEffect(() => {
+    if (isSuccess) successRef.current?.focus();
+  }, [isSuccess]);
+
+  function handleSubmit(event) {
     event.preventDefault();
-    if (status.state === 'submitting') return;
-
-    setStatus({ state: 'submitting', message: 'Submitting your application...' });
-    setErrors({});
-
-    const computedEntryState = selectedEntryState === 'Other'
-      ? (customEntryState.trim() ? `Other: ${customEntryState.trim().slice(0, 32)}` : 'Other')
-      : selectedEntryState;
-
-    const data = new FormData();
-    data.set('path', activePath);
-    data.set('fullName', fullName);
-    data.set('email', email);
-    data.set('location', location);
-    data.set('links', links);
-    data.set('consentToContact', consentToContact ? 'true' : 'false');
-    data.set('companyWebsite', honeypot);
-    data.set('turnstileToken', turnstileToken);
-
+    const values = { path: activePath, fullName, email, location, links, consentToContact };
     if (activePath === 'founder') {
-      data.set('description', description);
-      data.set('entryState', computedEntryState);
-      data.set('operatingContext', operatingContext);
-      data.set('evidence', evidence);
+      const entryState = selectedEntryState === 'Other'
+        ? (customEntryState.trim() ? `Other: ${customEntryState.trim().slice(0, 32)}` : 'Other')
+        : selectedEntryState;
+      Object.assign(values, { description, entryState, operatingContext, evidence });
     } else if (activePath === 'builder') {
-      data.set('primaryCapability', primaryCapability);
-      data.set('experience', experience);
-      data.set('availability', availability);
-      data.set('portfolioLinks', portfolioLinks || links);
+      Object.assign(values, { primaryCapability, experience, availability, portfolioLinks });
     } else if (activePath === 'community') {
-      data.set('communityName', communityName);
-      data.set('category', communityCategory);
-      data.set('communityDescription', communityDescription);
+      Object.assign(values, { communityName, category: communityCategory, communityDescription });
     }
-
-    if (attachment) {
-      data.set('attachment', attachment);
-    }
-
-    try {
-      const result = await fetch('/api/applications', {
-        method: 'POST',
-        headers: { 'Idempotency-Key': idempotencyKey.current },
-        body: data
-      });
-      const body = await result.json().catch(() => ({}));
-      if (!result.ok) {
-        setErrors(body.errors || {});
-        setStatus({
-          state: 'error',
-          message: body.message || 'We could not complete your application. Please check the marked fields and try again.'
-        });
-        return;
-      }
-      setStatus({
-        state: body.notificationPending ? 'stored-warning' : 'success',
-        message: body.message || 'Application received successfully.'
-      });
-    } catch {
-      setStatus({
-        state: 'error',
-        message: 'Network connection was interrupted. Your entries have been kept. Please try submitting again.'
-      });
-    }
+    submit({ values, attachment, honeypot });
   }
 
-  const isSuccess = status.state === 'success' || status.state === 'stored-warning';
+  const fieldProps = name => ({
+    'data-field': name,
+    'aria-invalid': errors[name] ? true : undefined,
+    'aria-describedby': errors[name] ? `${name}-error` : undefined
+  });
+  const brief = ROUTE_BRIEFS[activePath];
+  const pathLabel = PATHWAY_LABELS[activePath];
 
   return (
     <section className="app-flow-section" aria-label="Application form">
@@ -494,6 +448,102 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
         .honeypot {
           display: none;
         }
+
+        /* Route Brief (Milestone 2) */
+        .app-route-brief {
+          margin: 0 0 36px;
+          padding: 18px 20px;
+          background: #FAF9F6;
+          border-left: 3px solid var(--gold, #B8933F);
+          border-radius: 0 3px 3px 0;
+        }
+
+        .app-route-brief-title {
+          font: 600 11px/1 'Space Grotesk', sans-serif;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: var(--forest, #183A37);
+          margin: 0 0 12px;
+        }
+
+        .app-route-brief ul {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .app-route-brief li {
+          font-size: 14px;
+          line-height: 1.55;
+          color: var(--graphite, #3B3F46);
+        }
+
+        .app-route-brief strong {
+          font: 600 13px/1.4 'Space Grotesk', sans-serif;
+          color: var(--forest, #183A37);
+          margin-right: 6px;
+        }
+
+        /* Confirmation (Milestone 2) */
+        .app-success-box:focus {
+          outline: none;
+        }
+
+        .app-reference {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 6px;
+          padding: 14px 28px;
+          background: #FAF9F6;
+          border: 1px solid var(--line, #E2E0DA);
+          border-radius: 3px;
+        }
+
+        .app-reference span {
+          font: 600 11px/1 'Space Grotesk', sans-serif;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: var(--gold, #B8933F);
+        }
+
+        .app-reference strong {
+          font: 700 22px/1.1 'Space Grotesk', sans-serif;
+          letter-spacing: 0.04em;
+          color: var(--forest, #183A37);
+        }
+
+        .app-next-steps {
+          width: 100%;
+          max-width: 540px;
+          text-align: left;
+        }
+
+        .app-next-steps h3 {
+          font: 700 16px/1.2 'Hanken Grotesk', sans-serif;
+          color: var(--forest, #183A37);
+          margin: 0 0 10px;
+        }
+
+        .app-next-steps ol {
+          margin: 0;
+          padding-left: 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          font-size: 14.5px;
+          line-height: 1.55;
+          color: var(--graphite, #3B3F46);
+        }
+
+        .app-chip-error {
+          outline: 1px solid #C62828;
+          outline-offset: 4px;
+          border-radius: 3px;
+        }
       `}</style>
 
       <div className="app-flow-shell">
@@ -508,22 +558,52 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
             </Link>
           </div>
           {isSuccess ? (
-            <div className="app-success-box" role="status">
-              <div className="app-success-icon">✓</div>
-              <h2 className="app-success-title">Thank you for reaching out.</h2>
-              <p className="app-success-msg">{status.message}</p>
+            <div className="app-success-box" role="status" aria-live="polite" tabIndex={-1} ref={successRef}>
+              <div className="app-success-icon" aria-hidden="true">✓</div>
+              <h2 className="app-success-title">Application received.</h2>
+              <p className="app-success-msg">
+                Thank you{fullName.trim() ? `, ${fullName.trim().split(' ')[0]}` : ''}. Your {pathLabel} application is safely with the Ighodalo Labs team.
+              </p>
+              {result.reference && (
+                <div className="app-reference">
+                  <span>Your reference</span>
+                  <strong>{result.reference}</strong>
+                </div>
+              )}
+              <div className="app-next-steps">
+                <h3>What happens next</h3>
+                <ol>
+                  {NEXT_STEPS[activePath].map((step) => <li key={step}>{step}</li>)}
+                </ol>
+              </div>
+              <p className="app-success-msg">
+                {result.acknowledgementPending
+                  ? 'We could not send your confirmation email just now, but your application is stored. Keep this reference and quote it if you write to hello@ighodalolabs.com.'
+                  : `A confirmation email with this reference is on its way to ${email.trim()}. If it does not arrive, check your spam folder or write to hello@ighodalolabs.com quoting your reference.`}
+              </p>
               <Link className="button button-primary" href="/">Return to homepage ↗</Link>
             </div>
           ) : (
-            <form onSubmit={submit} noValidate>
+            <form onSubmit={handleSubmit} noValidate>
+              {brief && (
+                <aside className="app-route-brief" aria-label={brief.title}>
+                  <p className="app-route-brief-title">{brief.title}</p>
+                  <ul>
+                    {brief.points.map(([label, text]) => (
+                      <li key={label}><strong>{label}.</strong>{text}</li>
+                    ))}
+                  </ul>
+                </aside>
+              )}
+
               {/* Founder Section */}
               {activePath === 'founder' && (
                 <fieldset className="app-fieldset">
                   <legend className="app-legend">Where you are</legend>
 
                   <div className="app-field-group">
-                    <label>Which of these best describes where you are today?</label>
-                    <div className="app-entry-grid" role="radiogroup" aria-label="Current entry state">
+                    <label id="entryStateLabel">Which of these best describes where you are today?</label>
+                    <div className={`app-entry-grid ${errors.entryState ? 'app-chip-error' : ''}`} role="radiogroup" aria-labelledby="entryStateLabel">
                       {entryStates.map((state) => {
                         const isSelected = selectedEntryState === state;
                         return (
@@ -534,7 +614,8 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                             aria-checked={isSelected}
                             tabIndex={0}
                             className={`app-entry-chip ${isSelected ? 'is-selected' : ''}`}
-                            onClick={() => setSelectedEntryState(state)}
+                            onClick={() => { setSelectedEntryState(state); clearError('entryState'); }}
+                            {...(isSelected ? { 'data-field': 'entryState' } : {})}
                           >
                             <span className="app-chip-radio-circle" />
                             <span className="app-chip-label">{state}</span>
@@ -550,13 +631,14 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                           id="customEntryInput"
                           className="app-input"
                           type="text"
-                          maxLength={40}
+                          maxLength={32}
                           placeholder="e.g. Stealth pre-seed, corporate spinout, joint venture..."
                           value={customEntryState}
-                          onChange={(e) => setCustomEntryState(e.target.value)}
+                          onChange={(e) => { setCustomEntryState(e.target.value); clearError('entryState'); }}
                         />
                       </div>
                     )}
+                    <FieldError id="entryState-error" message={errors.entryState} />
                   </div>
 
                   <div className="app-field-group">
@@ -568,10 +650,11 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                       maxLength={2000}
                       placeholder="Tell us about the company, the problem you are solving, who the customer is, and what you have built or validated so far."
                       value={description}
-                      onChange={(e) => { setDescription(e.target.value); setErrors(prev => ({ ...prev, description: undefined })); }}
+                      onChange={(e) => { setDescription(e.target.value); clearError('description'); }}
                       required
+                      {...fieldProps('description')}
                     />
-                    {errors.description && <p className="app-error-msg">{errors.description}</p>}
+                    <FieldError id="description-error" message={errors.description} />
                   </div>
 
                   <div className="app-field-group">
@@ -608,8 +691,8 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                   <legend className="app-legend">Your capability & availability</legend>
 
                   <div className="app-field-group">
-                    <label>Primary capability *</label>
-                    <div className="app-entry-grid" role="radiogroup" aria-label="Primary capability">
+                    <label id="primaryCapabilityLabel">Primary capability *</label>
+                    <div className={`app-entry-grid ${errors.primaryCapability ? 'app-chip-error' : ''}`} role="radiogroup" aria-labelledby="primaryCapabilityLabel">
                       {builderCapabilities.map((cap) => {
                         const isSelected = primaryCapability === cap;
                         return (
@@ -620,7 +703,8 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                             aria-checked={isSelected}
                             tabIndex={0}
                             className={`app-entry-chip ${isSelected ? 'is-selected' : ''}`}
-                            onClick={() => setPrimaryCapability(cap)}
+                            onClick={() => { setPrimaryCapability(cap); clearError('primaryCapability'); }}
+                            {...(isSelected ? { 'data-field': 'primaryCapability' } : {})}
                           >
                             <span className="app-chip-radio-circle" />
                             <span className="app-chip-label">{cap}</span>
@@ -628,6 +712,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                         );
                       })}
                     </div>
+                    <FieldError id="primaryCapability-error" message={errors.primaryCapability} />
                   </div>
 
                   <div className="app-grid-2">
@@ -635,28 +720,32 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                       <label htmlFor="builderExperience">Experience level *</label>
                       <select
                         id="builderExperience"
-                        className="app-input"
+                        className={`app-input ${errors.experience ? 'has-error' : ''}`}
                         value={experience}
-                        onChange={(e) => setExperience(e.target.value)}
+                        onChange={(e) => { setExperience(e.target.value); clearError('experience'); }}
+                        {...fieldProps('experience')}
                       >
                         {experienceLevels.map((lvl) => (
                           <option key={lvl} value={lvl}>{lvl}</option>
                         ))}
                       </select>
+                      <FieldError id="experience-error" message={errors.experience} />
                     </div>
 
                     <div className="app-field-group">
                       <label htmlFor="builderAvailability">Weekly availability *</label>
                       <select
                         id="builderAvailability"
-                        className="app-input"
+                        className={`app-input ${errors.availability ? 'has-error' : ''}`}
                         value={availability}
-                        onChange={(e) => setAvailability(e.target.value)}
+                        onChange={(e) => { setAvailability(e.target.value); clearError('availability'); }}
+                        {...fieldProps('availability')}
                       >
                         {availabilityOptions.map((opt) => (
                           <option key={opt} value={opt}>{opt}</option>
                         ))}
                       </select>
+                      <FieldError id="availability-error" message={errors.availability} />
                     </div>
                   </div>
 
@@ -665,12 +754,14 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                     <p className="app-field-hint">One complete web address per line.</p>
                     <textarea
                       id="portfolioLinks"
-                      className="app-textarea"
+                      className={`app-textarea ${errors.portfolioLinks ? 'has-error' : ''}`}
                       rows={3}
-                      placeholder="https://github.com/yourhandle&#10;https://yourportfolio.com"
+                      placeholder={'https://github.com/yourhandle\nhttps://yourportfolio.com'}
                       value={portfolioLinks}
-                      onChange={(e) => setPortfolioLinks(e.target.value)}
+                      onChange={(e) => { setPortfolioLinks(e.target.value); clearError('portfolioLinks'); }}
+                      {...fieldProps('portfolioLinks')}
                     />
+                    <FieldError id="portfolioLinks-error" message={errors.portfolioLinks} />
                   </div>
                 </fieldset>
               )}
@@ -684,43 +775,46 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                     <label htmlFor="communityName">Community or organization name *</label>
                     <input
                       id="communityName"
-                      className="app-input"
+                      className={`app-input ${errors.communityName ? 'has-error' : ''}`}
                       type="text"
                       maxLength={160}
                       value={communityName}
-                      onChange={(e) => setCommunityName(e.target.value)}
+                      onChange={(e) => { setCommunityName(e.target.value); clearError('communityName'); }}
                       placeholder="e.g. Lagos Founders Circle, HealthTech Alliance"
+                      {...fieldProps('communityName')}
                     />
+                    <FieldError id="communityName-error" message={errors.communityName} />
                   </div>
 
                   <div className="app-field-group">
                     <label htmlFor="communityCategory">What do you bring? *</label>
                     <select
                       id="communityCategory"
-                      className="app-input"
+                      className={`app-input ${errors.category ? 'has-error' : ''}`}
                       value={communityCategory}
-                      onChange={(e) => setCommunityCategory(e.target.value)}
+                      onChange={(e) => { setCommunityCategory(e.target.value); clearError('category'); }}
+                      {...fieldProps('category')}
                     >
-                      <option value="operations">Operational & advisory network</option>
-                      <option value="distribution">Distribution & commercial access</option>
-                      <option value="talent">Builder & engineering talent</option>
-                      <option value="sector expertise">Industry domain expertise</option>
-                      <option value="capital / network">Strategic investor network</option>
-                      <option value="Other">Other</option>
+                      {COMMUNITY_CATEGORIES.map((option) => (
+                        <option key={option.value} value={option.value}>{option.label}</option>
+                      ))}
                     </select>
+                    <FieldError id="category-error" message={errors.category} />
                   </div>
 
                   <div className="app-field-group">
                     <label htmlFor="communityDescription">Detailed description *</label>
                     <textarea
                       id="communityDescription"
-                      className="app-textarea"
+                      className={`app-textarea ${errors.communityDescription ? 'has-error' : ''}`}
                       rows={4}
                       maxLength={2000}
-                      placeholder="Describe your community, organization, and how we could partner effectively."
+                      placeholder="Describe your community or organisation, what you could contribute, and how we could work together."
                       value={communityDescription}
-                      onChange={(e) => setCommunityDescription(e.target.value)}
+                      onChange={(e) => { setCommunityDescription(e.target.value); clearError('communityDescription'); }}
+                      {...fieldProps('communityDescription')}
                     />
+                    <FieldError id="communityDescription-error" message={errors.communityDescription} />
                   </div>
                 </fieldset>
               )}
@@ -739,10 +833,11 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                       autoComplete="name"
                       maxLength={120}
                       value={fullName}
-                      onChange={(e) => { setFullName(e.target.value); setErrors(prev => ({ ...prev, fullName: undefined })); }}
+                      onChange={(e) => { setFullName(e.target.value); clearError('fullName'); }}
                       required
+                      {...fieldProps('fullName')}
                     />
-                    {errors.fullName && <p className="app-error-msg">{errors.fullName}</p>}
+                    <FieldError id="fullName-error" message={errors.fullName} />
                   </div>
 
                   <div className="app-field-group">
@@ -754,10 +849,11 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                       autoComplete="email"
                       maxLength={254}
                       value={email}
-                      onChange={(e) => { setEmail(e.target.value); setErrors(prev => ({ ...prev, email: undefined })); }}
+                      onChange={(e) => { setEmail(e.target.value); clearError('email'); }}
                       required
+                      {...fieldProps('email')}
                     />
-                    {errors.email && <p className="app-error-msg">{errors.email}</p>}
+                    <FieldError id="email-error" message={errors.email} />
                   </div>
                 </div>
 
@@ -784,24 +880,26 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                       type="text"
                       placeholder="https://..."
                       value={links}
-                      onChange={(e) => { setLinks(e.target.value); setErrors(prev => ({ ...prev, links: undefined })); }}
+                      onChange={(e) => { setLinks(e.target.value); clearError('links'); }}
+                      {...fieldProps('links')}
                     />
-                    {errors.links && <p className="app-error-msg">{errors.links}</p>}
+                    <FieldError id="links-error" message={errors.links} />
                   </div>
                 </div>
 
                 {/* Attachment */}
                 <div className="app-field-group">
                   <label htmlFor="attachment">Supporting deck or notes (optional)</label>
-                  <p className="app-field-hint">PDF, DOC, DOCX, PNG, or JPG. Maximum 10 MB.</p>
+                  <p className="app-field-hint">{ATTACHMENT_HINT}</p>
                   <input
                     id="attachment"
-                    className="app-input"
+                    className={`app-input ${errors.attachment ? 'has-error' : ''}`}
                     type="file"
-                    accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/png,image/jpeg,image/webp"
-                    onChange={(e) => { setAttachment(e.target.files?.[0] || null); setErrors(prev => ({ ...prev, attachment: undefined })); }}
+                    accept={ATTACHMENT_ACCEPT}
+                    onChange={(e) => { setAttachment(e.target.files?.[0] || null); clearError('attachment'); }}
+                    {...fieldProps('attachment')}
                   />
-                  {errors.attachment && <p className="app-error-msg">{errors.attachment}</p>}
+                  <FieldError id="attachment-error" message={errors.attachment} />
                 </div>
 
                 {/* Consent */}
@@ -809,14 +907,15 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                   <input
                     type="checkbox"
                     checked={consentToContact}
-                    onChange={(e) => { setConsentToContact(e.target.checked); setErrors(prev => ({ ...prev, consentToContact: undefined })); }}
+                    onChange={(e) => { setConsentToContact(e.target.checked); clearError('consentToContact'); }}
                     required
+                    {...fieldProps('consentToContact')}
                   />
                   <span>
                     I consent to Ighodalo Labs contacting me about this application. I have read the <Link href="/privacy">privacy policy</Link>.
                   </span>
                 </label>
-                {errors.consentToContact && <p className="app-error-msg">{errors.consentToContact}</p>}
+                <FieldError id="consentToContact-error" message={errors.consentToContact} />
 
                 {/* Honeypot hidden input */}
                 <div className="honeypot" aria-hidden="true">
@@ -845,7 +944,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
               </fieldset>
 
               {status.message && (
-                <div className={`app-status-box ${status.state}`}>
+                <div className={`app-status-box ${status.state}`} role={status.state === 'error' ? 'alert' : 'status'}>
                   {status.message}
                 </div>
               )}

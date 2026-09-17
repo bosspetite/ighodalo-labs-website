@@ -96,7 +96,7 @@ export default function Header() {
           </Link>
           <Link
             className="button button-small"
-            href="/apply/start?path=founder"
+            href="/apply"
             onClick={() => setOpen(false)}
           >
             Apply

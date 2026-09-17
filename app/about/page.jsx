@@ -307,7 +307,7 @@ export default function About() {
           title="We build and strengthen companies."
         >
           <p>
-            Ighodalo Labs is an AI-native, builders-first Venture Studio. We bring founders, builders, capital, specialists, and execution together around what a particular company needs.
+            Ighodalo Labs is an AI-native, builders-first Venture Studio. We bring founders, builders, infrastructure, specialists, and execution together around what a particular company needs. Capital can be one pathway for a venture where the evidence supports it, not something every venture is promised.
           </p>
         </PageIntro>
 
@@ -397,7 +397,7 @@ export default function About() {
                 <span className="about-pillar-kicker">Studio Progression</span>
                 <h3 className="about-pillar-title">Build. Ship. Scale.</h3>
                 <p className="about-pillar-text">
-                  We create or strengthen the company, move it into a tested and operationally credible state, then help it graduate toward independent growth or the next appropriate pathway.
+                  We create or strengthen the company, move it into a tested and operationally credible state, then help it graduate toward independent growth or the next appropriate pathway. At every stage, evidence decides whether a venture continues, changes course or stops.
                 </p>
               </article>
             </div>

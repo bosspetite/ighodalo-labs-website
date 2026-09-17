@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PageIntro from '../components/PageIntro';
+import ContactForm from './ContactForm';
 import { pageMetadata } from '../../lib/site.mjs';
 
 export const metadata = pageMetadata({
@@ -9,7 +10,7 @@ export const metadata = pageMetadata({
 });
 
 export default function Contact() {
-  const contactEmail = 'hello@ighodalolabs.com';
+  const contactEmail = process.env.CONTACT_EMAIL || 'hello@ighodalolabs.com';
 
   return (
     <main id="main">
@@ -75,6 +76,11 @@ export default function Contact() {
             display: flex;
             flex-direction: column;
             gap: 14px;
+          }
+
+          .contact-direct-block {
+            padding-top: 40px;
+            border-top: 1px solid var(--line, #E2E0DA);
           }
 
           .contact-kicker {
@@ -182,9 +188,12 @@ export default function Contact() {
 
         <div className="contact-shell">
           <div className="contact-main-frame">
+            {/* Enquiry Form */}
+            <ContactForm turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''} />
+
             {/* Direct Email Hub */}
-            <div className="contact-primary-block">
-              <span className="contact-kicker">Direct Reach</span>
+            <div className="contact-primary-block contact-direct-block">
+              <span className="contact-kicker">Or email us directly</span>
               <a className="contact-email-link" href={`mailto:${contactEmail}`}>
                 <span>{contactEmail}</span>
                 <span className="contact-email-arrow" aria-hidden="true">↗</span>
@@ -209,7 +218,7 @@ export default function Contact() {
               <div className="contact-path-item">
                 <h2 className="contact-path-title">Contributing as a Builder?</h2>
                 <p className="contact-path-text">
-                  If you are a senior engineer, interface designer, product lead, or commercial operator looking to build with us, let us know.
+                  If you are an engineer, designer, product lead, or commercial operator who wants to contribute to ventures, apply to join our Builder Pool.
                 </p>
                 <Link className="contact-action-link" href="/apply/start?path=builder">
                   Apply as a builder →

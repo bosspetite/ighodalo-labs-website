@@ -1,33 +1,54 @@
-# ighodalo-labs-website
+# Ighodalo Labs website
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
+Public website for Ighodalo Labs, an AI-native, builders-first Venture Studio. Next.js 16 (App Router, JSX), deployed on Vercel.
 
-## Built with v0
-
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
-
-[Continue working on v0 →](https://v0.app/chat/projects/prj_GiP4Zn4CEPh6cwfcgHdQ1Q4f7f6t)
-
-## Getting Started
-
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # unit and route tests (node --test)
+npm run typecheck  # next typegen
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without a `.env.local`, pages render but submissions return "temporarily unavailable" because Supabase and email are not configured. Copy `.env.example` to `.env.local` and point it at a **Preview** Supabase project to test intake locally. Under `next dev` only, Turnstile and rate limiting may be left unconfigured. Any production runtime (`next start`, Vercel) refuses submissions without them.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Intake (Milestone 2)
 
-## Learn More
+| Route | Purpose |
+|---|---|
+| `/apply` | Choose Founder, Builder or Community / Partner |
+| `/apply/start?path=...` | Application form (`POST /api/applications`) |
+| `/contact` | Enquiry form (`POST /api/contact`) plus direct email |
 
-To learn more, take a look at the following resources:
+Both endpoints share one pipeline:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+1. Origin check, idempotency key, honeypot, rate limit
+2. Validation with the same rules as the browser
+3. Turnstile check
+4. Persist to Supabase `public.applications`, which assigns the reference
+5. Upload any attachment to the private bucket
+6. Email the Labs team
+7. Email the applicant an acknowledgement
+
+Email failures are recorded on the row and never undo a stored submission.
+
+Key files:
+- `lib/intake-schema.mjs`: shared options, validation and next steps (browser and server)
+- `lib/intake-request.mjs`: request guards and response handling for both routes
+- `lib/submission-flow.mjs`: persist, attach, notify, acknowledge
+- `lib/integrations.mjs`: Supabase REST, Storage, Resend, Turnstile, Upstash
+- `lib/email-templates.mjs`: internal notification and acknowledgement copy
+- `app/components/useIntakeSubmission.js`: shared browser submission behaviour
+
+## Operations and launch
+
+- `docs/INTAKE-OPERATIONS.md`: how the team sees and reviews submissions in Supabase
+- `LAUNCH-RUNBOOK.md`: production configuration and verification steps
+- `IMPLEMENTATION.md`: current status, decisions and known gaps
+- `supabase/`: migrations, the canonical fresh install script, and `VERIFY_SCHEMA.sql`
+
+## Copy rules
+
+See `CLAUDE.md`. No dashes in copy. Ventures are described anonymously unless a venture has approved being named.
