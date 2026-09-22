@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(git -C C:/Users/pc/Desktop/ighodalo-labs-website-main rev-parse --absolute-git-dir)",
+      "Bash(git -C C:/Users/pc/Desktop/ighodalo-labs-website-main remote -v)",
+      "Bash(git -C C:/Users/pc/Desktop/ighodalo-labs-website-main branch --show-current)",
+      "Bash(git -C C:/Users/pc/Desktop/ighodalo-labs-website-main log --oneline -3)",
+      "Bash(git config *)",
+      "Bash(git -C \"C:/Users/pc/Desktop/ighodalo-labs-website-main\" config --get user.name)",
+      "Bash(git -C \"C:/Users/pc/Desktop/ighodalo-labs-website-main\" config --get user.email)",
+      "Bash(git -C \"C:/Users/pc/Desktop/ighodalo-labs-website-repo\" ls-remote origin refs/heads/main)"
+    ]
+  }
+}

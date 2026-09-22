@@ -10,11 +10,13 @@ import Link from 'next/link';
 const ventures = [
   {
     id: 'fintech-risk',
-    tab: 'Fintech risk tool',
-    name: 'A fintech risk-management tool',
+    tab: 'Risk technology',
+    name: 'A risk-management technology company',
     category: 'Financial Technology',
-    headline: 'Automated discipline and systematic drawdown protection for active traders.',
-    summary: 'Traders frequently understand their rules but struggle to maintain discipline under market pressure. We architected automated risk rule enforcement and real-time execution controls, currently in pre-launch build with a pilot integration on an established trading platform.',
+    headline: 'Helping traders put their own risk rules into practice.',
+    summary: 'The work focuses on translating trading rules into product requirements and technical systems for more consistent execution.',
+    stage: 'Build',
+    contribution: 'Product architecture, engineering and risk systems',
     href: '/apply/start?path=founder',
     linkLabel: 'Explore founder partnership',
     image: '/images/realwork-fintech-risk.jpg',
@@ -22,11 +24,13 @@ const ventures = [
   },
   {
     id: 'services-operations',
-    tab: 'Cleaning services',
-    name: 'A professional cleaning services company',
+    tab: 'Home services',
+    name: 'An on-demand home-services company',
     category: 'Services & Operations',
-    headline: 'Building a more reliable professional cleaning service around trained supply, consistent delivery and repeatable operations.',
-    summary: 'Residential and commercial cleaning in Nigeria suffers from unvetted supply, variable quality standards, and unreliable scheduling. The current work is testing paid demand, service quality, unit economics and a scalable cleaner operating model in a first city.',
+    headline: 'Making everyday service delivery more reliable.',
+    summary: 'The work brings service design and operating processes together, with a focus on coordinating supply, scheduling and consistent delivery.',
+    stage: 'Build',
+    contribution: 'Operating model, service design and quality workflows',
     href: '/apply/start?path=builder',
     linkLabel: 'Explore builder collaboration',
     image: '/images/realwork-services-operations.jpg',
@@ -76,7 +80,7 @@ export default function RealWorkShowcase() {
           font: 500 12px/1.2 'Space Grotesk', sans-serif;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
           margin: 0 0 12px;
         }
 
@@ -168,7 +172,7 @@ export default function RealWorkShowcase() {
           font: 600 11px/1 'Space Grotesk', sans-serif;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
           margin: 0;
         }
 
@@ -194,6 +198,47 @@ export default function RealWorkShowcase() {
           margin: 0 0 8px;
         }
 
+        .rws-meta {
+          display: grid;
+            grid-template-columns: 0.6fr 1.8fr;
+          gap: 18px 24px;
+          margin: 4px 0 12px;
+          padding: 18px 0;
+          border-top: 1px solid var(--line, #E2E0DA);
+          border-bottom: 1px solid var(--line, #E2E0DA);
+        }
+
+        @media (max-width: 560px) {
+          .rws-meta {
+            grid-template-columns: 1fr;
+            gap: 14px;
+          }
+        }
+
+        .rws-meta dt {
+          font: 600 11px/1.2 'Space Grotesk', sans-serif;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: var(--gold-ink, #8A6A22);
+          margin: 0 0 6px;
+        }
+
+        .rws-meta dd {
+          margin: 0;
+          font-size: 14.5px;
+          line-height: 1.45;
+          font-weight: 600;
+          color: var(--forest, #183A37);
+        }
+
+        .rws-note {
+          margin: 14px 0 0;
+          font-size: 15px;
+          line-height: 1.55;
+          color: var(--graphite, #3B3F46);
+          max-width: 560px;
+        }
+
         .rws-link {
           font: 600 14px/1.2 'Space Grotesk', sans-serif;
           color: var(--forest, #183A37);
@@ -208,7 +253,7 @@ export default function RealWorkShowcase() {
         }
 
         .rws-link:hover {
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
           transform: translateX(2px);
         }
 
@@ -246,9 +291,10 @@ export default function RealWorkShowcase() {
       `}</style>
 
       <div className="rws-shell">
-        <div className="rws-header">
+        <div className="rws-header" data-reveal>
           <p className="rws-eyebrow">In Practice</p>
           <h2 className="rws-title">Real work. Real ventures.</h2>
+          <p className="rws-note">A view into the work, with ventures described anonymously.</p>
         </div>
 
         {/* Minimal Selector Tabs */}
@@ -259,7 +305,15 @@ export default function RealWorkShowcase() {
               role="tab"
               id={`rws-tab-${v.id}`}
               aria-selected={activeIdx === i}
-              aria-controls={`rws-panel-${v.id}`}
+              aria-controls="rws-panel"
+              tabIndex={activeIdx === i ? 0 : -1}
+              onKeyDown={(event) => {
+                const next = event.key === 'ArrowRight' ? (i + 1) % ventures.length : event.key === 'ArrowLeft' ? (i + ventures.length - 1) % ventures.length : event.key === 'Home' ? 0 : event.key === 'End' ? ventures.length - 1 : null;
+                if (next === null) return;
+                event.preventDefault();
+                setActiveIdx(next);
+                document.getElementById(`rws-tab-${ventures[next].id}`)?.focus();
+              }}
               className={`rws-tab ${activeIdx === i ? 'active' : ''}`}
               onClick={() => setActiveIdx(i)}
             >
@@ -271,8 +325,9 @@ export default function RealWorkShowcase() {
         {/* 2-Column Case Breakdown */}
         <div 
           className="rws-stage"
-          id={`rws-panel-${current.id}`}
+          id="rws-panel"
           role="tabpanel"
+          tabIndex={0}
           aria-labelledby={`rws-tab-${current.id}`}
         >
           <div className="rws-narrative">
@@ -280,6 +335,17 @@ export default function RealWorkShowcase() {
             <h3 className="rws-name">{current.name}</h3>
             <p className="rws-tagline">{current.headline}</p>
             <p className="rws-summary">{current.summary}</p>
+
+            <dl className="rws-meta">
+              <div>
+                <dt>Labs stage</dt>
+                <dd>{current.stage}</dd>
+              </div>
+              <div>
+                <dt>Studio contribution</dt>
+                <dd>{current.contribution}</dd>
+              </div>
+            </dl>
 
             <Link className="rws-link" href={current.href}>
               {current.linkLabel} <span aria-hidden="true">→</span>
@@ -292,14 +358,13 @@ export default function RealWorkShowcase() {
               src={current.image}
               alt={current.imageAlt}
               fill
-              priority
               className="rws-img"
               sizes="(max-width: 900px) 100vw, 55vw"
             />
           </div>
         </div>
+        <p className="rws-note rws-photo-note">Photography illustrates the sectors. It does not depict the ventures or their teams.</p>
       </div>
     </section>
   );
 }
-

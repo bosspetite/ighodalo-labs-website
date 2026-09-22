@@ -30,7 +30,7 @@ export default function HowItWorksCTA() {
           font: 500 12px/1.2 'Space Grotesk', sans-serif;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
           margin: 0;
         }
 
@@ -89,7 +89,7 @@ export default function HowItWorksCTA() {
         }
 
         .hiw-cta-link:hover {
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
         }
 
         @media (max-width: 600px) {

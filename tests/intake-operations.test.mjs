@@ -48,6 +48,27 @@ function routeDeps(options = {}) {
 
 const silence = async fn => { const info = console.info; console.info = () => {}; try { return await fn(); } finally { console.info = info; } };
 
+// Blank optional fields must pass the shared browser schema and the full server
+// route, including persistence and both email steps. No external services used.
+for (const [name, fields, kind] of [
+  ['Founder', { ...founder, location: '', links: '', operatingContext: '', evidence: '' }, 'application'],
+  ['Builder', { ...builder, location: '', links: '', portfolioLinks: '' }, 'application'],
+  ['Community', { ...community, location: '', links: '' }, 'application'],
+  ['Contact', { ...contact, organisation: '' }, 'contact']
+]) {
+  test(`${name} accepts every optional field blank without an attachment`, async () => {
+    assert.equal(validateIntake(fields).success, true);
+    const setup = routeDeps();
+    const response = await silence(() => handleIntakeRequest(intakeRequest(fields), { kind, deps: setup.deps }));
+    assert.equal(response.status, 201);
+    assert.equal((await response.json()).stored, true);
+    assert.equal(setup.calls.inserts, 1);
+    assert.equal(setup.calls.uploads, 0);
+    assert.equal(setup.calls.notifications, 1);
+    assert.equal(setup.calls.acknowledgements, 1);
+  });
+}
+
 // Validation: no invented values, no forced consent
 
 test('consent false is rejected and never stored as true', async () => {

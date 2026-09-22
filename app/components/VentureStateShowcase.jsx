@@ -33,7 +33,7 @@ const states = [
     id: 'product',
     label: 'Product',
     title: 'Product',
-    summary: 'Live software operating in real user workflows with recurring adoption.',
+    summary: 'A product or service in real use, with early and recurring adoption.',
     image: '/images/lagos-builders.jpg',
     alt: 'Multidisciplinary builder team collaborating around active product release'
   },
@@ -49,7 +49,7 @@ const states = [
     id: 'existing-business',
     label: 'Existing business',
     title: 'Existing business',
-    summary: 'Commercial operations ready to build modern digital products and channels.',
+    summary: 'An operating business ready to strengthen its products, systems and channels.',
     image: '/images/nigeria-carousel-02.jpg',
     alt: 'Business leaders reviewing operational performance in Lagos'
   },
@@ -201,7 +201,7 @@ export default function VentureStateShowcase() {
         }
 
         .vss-motion-separator {
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
           font-size: 14px;
         }
 
@@ -240,7 +240,7 @@ export default function VentureStateShowcase() {
           font: 500 12px/1.2 'Space Grotesk', sans-serif;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
           margin: 0 0 12px;
         }
 
@@ -265,7 +265,7 @@ export default function VentureStateShowcase() {
         }
 
         .vss-header-action:hover {
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
           transform: translateX(2px);
         }
 
@@ -470,7 +470,7 @@ export default function VentureStateShowcase() {
         }
 
         .vss-cta-link:hover {
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
           transform: translateX(2px);
         }
 

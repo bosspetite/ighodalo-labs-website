@@ -3,11 +3,12 @@ import EntryConvergence from '../components/EntryConvergence';
 import StudioProgression from '../components/StudioProgression';
 import RealWorkShowcase from '../components/RealWorkShowcase';
 import HowItWorksCTA from '../components/HowItWorksCTA';
+import ExecutionInfrastructure from '../components/ExecutionInfrastructure';
 import { pageMetadata } from '../../lib/site.mjs';
 
 export const metadata = pageMetadata({
   title: 'How it works',
-  description: 'How Ighodalo Labs helps African companies build, ship, and scale.',
+  description: 'Build, Ship, Scale. How Ighodalo Labs assembles Builders, expertise and shared infrastructure around founder-led ventures at different starting points.',
   path: '/how-it-works'
 });
 
@@ -19,20 +20,22 @@ export default function HowItWorks() {
         title="We build from where the company actually is."
       >
         <p>
-          We assemble the people and capabilities a venture needs around the work.
+          You lead the venture. We assemble the people, systems and capabilities it needs around you, starting from where the company actually is.
         </p>
       </PageIntro>
 
       {/* 01 Entry States */}
       <EntryConvergence />
 
-      {/* 02 Studio Progression: Build. Ship. Scale. */}
+      {/* Public lifecycle, distinct from entry maturity. */}
       <StudioProgression />
 
-      {/* 03 Real Work / Evidence */}
+      <ExecutionInfrastructure />
+
+      {/* 04 Real Work / Evidence */}
       <RealWorkShowcase />
 
-      {/* 04 Final CTA */}
+      {/* 05 Final CTA */}
       <HowItWorksCTA />
     </main>
   );

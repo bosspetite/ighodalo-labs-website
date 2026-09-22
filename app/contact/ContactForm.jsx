@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import Script from 'next/script';
+import TurnstileWidget from '../components/TurnstileWidget';
 import { useEffect, useRef, useState } from 'react';
 import useIntakeSubmission from '../components/useIntakeSubmission';
 import { CONTACT_TOPICS, NEXT_STEPS } from '../../lib/intake-schema.mjs';
@@ -17,7 +17,7 @@ export default function ContactForm({ turnstileSiteKey = '' }) {
   const [consentToContact, setConsentToContact] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const successRef = useRef(null);
-  const { status, errors, result, clearError, submit } = useIntakeSubmission({ endpoint: '/api/contact', allowedPaths: ['contact'], turnstileSiteKey });
+  const { status, errors, result, clearError, submit, setTurnstileToken, turnstileResetKey } = useIntakeSubmission({ endpoint: '/api/contact', allowedPaths: ['contact'], turnstileSiteKey });
 
   const isSuccess = status.state === 'success' && result;
   useEffect(() => {
@@ -303,10 +303,7 @@ export default function ContactForm({ turnstileSiteKey = '' }) {
             </div>
 
             {turnstileSiteKey ? (
-              <>
-                <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
-                <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-callback="onIghodaloTurnstile" data-expired-callback="onIghodaloTurnstileExpired" />
-              </>
+              <TurnstileWidget siteKey={turnstileSiteKey} onToken={setTurnstileToken} resetKey={turnstileResetKey} />
             ) : null}
 
             {status.message && status.state !== 'success' && (

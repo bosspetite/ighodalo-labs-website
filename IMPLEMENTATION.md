@@ -23,7 +23,9 @@ Implemented and tested locally. **Not yet verified against the production Supaba
 ### Copy and institutional consistency
 - The public showcase anonymises both ventures. Image files were renamed to neutral names.
 - Capital is no longer presented as a core Labs input. The OG line is "Founders. Builders. Infrastructure. Execution."
-- Build, Ship, Scale is kept, with an added statement that evidence decides whether a venture continues, changes course or stops. No venture review software was built.
+- Lifecycle copy follows the Institutional Definition & Messaging Standard: explanatory copy uses Explore, Build, Ship, Scale, Ship means graduation from intensive Studio support, and every active venture is reviewed at least every three months. No venture review software was built.
+- Founder value: the home page and How it works state the founder-led model (the founder brings the venture, Labs builds the execution around them) and list what founders gain, in `app/components/FounderSupport.jsx`. Every capability listed must stay traceable to the Standard.
+- The internal image licence ledger moved from `public/images/README.md` (publicly served) to `docs/IMAGE-LICENSES.md`.
 - The Builder copy explains the Builder Pool, states that applying is not employment, and says Pods are built around the venture.
 - The header Apply button goes to the `/apply` chooser.
 - The privacy page describes the implemented system.

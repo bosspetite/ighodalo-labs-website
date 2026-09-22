@@ -48,7 +48,7 @@ export default function About() {
           font: 500 12px/1.2 'Space Grotesk', sans-serif;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
           margin: 0 0 32px;
         }
 
@@ -68,7 +68,7 @@ export default function About() {
         }
 
         .about-credo-line.accent {
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
         }
 
         /* Economic Dignity Detail */
@@ -145,7 +145,7 @@ export default function About() {
           font: 500 12px/1.2 'Space Grotesk', sans-serif;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
           margin: 0 0 14px;
         }
 
@@ -187,7 +187,7 @@ export default function About() {
 
         .about-builder-idx {
           font: 700 13px/1 'Space Grotesk', sans-serif;
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
         }
 
         .about-builder-label {
@@ -227,7 +227,7 @@ export default function About() {
           font: 600 11px/1 'Space Grotesk', sans-serif;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
         }
 
         .about-pillar-title {
@@ -307,7 +307,7 @@ export default function About() {
           title="We build and strengthen companies."
         >
           <p>
-            Ighodalo Labs is an AI-native, builders-first Venture Studio. We bring founders, builders, infrastructure, specialists, and execution together around what a particular company needs. Capital can be one pathway for a venture where the evidence supports it, not something every venture is promised.
+            Ighodalo Labs is a founder-led, AI-native, builders-first Venture Studio. Founders bring their ventures, ideas, products or businesses. We assemble the Builders, expertise and shared infrastructure to build alongside them. The combination depends on what each venture needs.
           </p>
         </PageIntro>
 
@@ -324,11 +324,11 @@ export default function About() {
 
             <div className="about-dignity-block">
               <div>
-                <h3 className="about-dignity-title">Economic dignity means meaningful economic choice.</h3>
+                <h3 className="about-dignity-title">Economic Dignity means meaningful participation.</h3>
               </div>
               <div>
                 <p className="about-dignity-text">
-                  Productive companies can create places to work, learn, and build. They can create supplier demand, careers, ownership pathways, future founders, investment opportunities, and meaningful economic alternatives. No single institution creates all of that alone, but stronger companies can widen what is possible.
+                  Building a company can create meaningful work, develop capability and open opportunities to participate in creating and owning economic value. Founders lead ventures. Builders contribute to the work. Experienced professionals bring judgment and expertise. Economic Dignity is the purpose behind bringing those contributions together.
                 </p>
               </div>
             </div>
@@ -381,7 +381,7 @@ export default function About() {
                 <span className="about-pillar-kicker">AI-Native</span>
                 <h3 className="about-pillar-title">An operating layer, not an eligibility test.</h3>
                 <p className="about-pillar-text">
-                  AI increases leverage across research, diagnosis, strategy, company design, product and service work, operations, finance, data, sales, marketing, documentation, governance support, monitoring, decisions, and institutional learning. Human judgment and accountability remain essential.
+                  AI is part of how we approach research, product development, engineering, analysis and operations. Its purpose is to increase the execution capacity of people building companies. Human judgment and accountability remain essential.
                 </p>
               </article>
 
@@ -389,7 +389,7 @@ export default function About() {
                 <span className="about-pillar-kicker">Venture Pods</span>
                 <h3 className="about-pillar-title">Capability shaped around the company.</h3>
                 <p className="about-pillar-text">
-                  Venture Pods are multidisciplinary execution units. Their composition changes with the work, bringing together only the capabilities a company needs at that time.
+                  Venture Pods bring Builders together around the venture. Their composition changes with the work. Venture Architects can add experienced judgment and domain expertise where useful, supported by the Studio’s shared systems and capabilities.
                 </p>
               </article>
 
@@ -397,7 +397,7 @@ export default function About() {
                 <span className="about-pillar-kicker">Studio Progression</span>
                 <h3 className="about-pillar-title">Build. Ship. Scale.</h3>
                 <p className="about-pillar-text">
-                  We create or strengthen the company, move it into a tested and operationally credible state, then help it graduate toward independent growth or the next appropriate pathway. At every stage, evidence decides whether a venture continues, changes course or stops.
+                  We build or strengthen the company, put its product or service into real operation, and help it grow with stronger systems, leadership and distribution. As the venture matures, more capability moves into its own team. Independence is a positive outcome.
                 </p>
               </article>
             </div>

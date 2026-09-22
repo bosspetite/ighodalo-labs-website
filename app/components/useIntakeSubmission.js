@@ -1,13 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { checkAttachmentBasics, validateIntake } from '../../lib/intake-schema.mjs';
 
 const newKey = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}_${Math.random().toString(36).slice(2)}_${Math.random().toString(36).slice(2)}`;
-
-const resetTurnstile = () => {
-  try { window.turnstile?.reset(); } catch {}
-};
 
 /**
  * Shared submission behaviour for every intake form.
@@ -22,17 +18,14 @@ export default function useIntakeSubmission({ endpoint, allowedPaths, turnstileS
   const [errors, setErrors] = useState({});
   const [result, setResult] = useState(null);
   const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const keyRef = useRef(null);
   const signatureRef = useRef(null);
 
-  useEffect(() => {
-    window.onIghodaloTurnstile = token => setTurnstileToken(token);
-    window.onIghodaloTurnstileExpired = () => setTurnstileToken('');
-    return () => {
-      delete window.onIghodaloTurnstile;
-      delete window.onIghodaloTurnstileExpired;
-    };
-  }, []);
+  const resetTurnstile = () => {
+    setTurnstileToken('');
+    setTurnstileResetKey(key => key + 1);
+  };
 
   const clearError = useCallback(name => setErrors(previous => (previous[name] ? { ...previous, [name]: undefined } : previous)), []);
 
@@ -106,5 +99,5 @@ export default function useIntakeSubmission({ endpoint, allowedPaths, turnstileS
     }
   }
 
-  return { status, errors, result, clearError, submit, turnstileToken };
+  return { status, errors, result, clearError, submit, turnstileToken, setTurnstileToken, turnstileResetKey };
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import Script from 'next/script';
+import TurnstileWidget from '../../components/TurnstileWidget';
 import { useEffect, useRef, useState } from 'react';
 import useIntakeSubmission from '../../components/useIntakeSubmission';
 import {
@@ -76,7 +76,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
   const [attachment, setAttachment] = useState(null);
   const [honeypot, setHoneypot] = useState('');
   const successRef = useRef(null);
-  const { status, errors, result, clearError, submit } = useIntakeSubmission({ endpoint: '/api/applications', allowedPaths: APPLICATION_PATHS, turnstileSiteKey });
+  const { status, errors, result, clearError, submit, setTurnstileToken, turnstileResetKey } = useIntakeSubmission({ endpoint: '/api/applications', allowedPaths: APPLICATION_PATHS, turnstileSiteKey });
 
   useEffect(() => {
     setActivePath(initialPath);
@@ -143,7 +143,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
           font: 600 11px/1 'Space Grotesk', sans-serif;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
         }
 
         .app-path-switch-link {
@@ -157,7 +157,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
         }
 
         .app-path-switch-link:hover {
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
         }
 
         /* Main Form Frame */
@@ -507,7 +507,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
           font: 600 11px/1 'Space Grotesk', sans-serif;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-ink, #8A6A22);
         }
 
         .app-reference strong {
@@ -931,15 +931,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
 
                 {/* Turnstile */}
                 {turnstileSiteKey ? (
-                  <>
-                    <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
-                    <div
-                      className="cf-turnstile"
-                      data-sitekey={turnstileSiteKey}
-                      data-callback="onIghodaloTurnstile"
-                      data-expired-callback="onIghodaloTurnstileExpired"
-                    />
-                  </>
+                  <TurnstileWidget key={activePath} siteKey={turnstileSiteKey} onToken={setTurnstileToken} resetKey={turnstileResetKey} />
                 ) : null}
               </fieldset>
 

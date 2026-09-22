@@ -60,7 +60,7 @@ export default function Footer() {
 
         .footer-email-link {
           font: 600 14px/1.2 'Space Grotesk', sans-serif;
-          color: var(--gold, #B8933F);
+          color: var(--gold-soft, #D8C89C);
           text-decoration: none;
           display: inline-flex;
           align-items: center;
@@ -84,7 +84,7 @@ export default function Footer() {
           font: 600 11px/1 'Space Grotesk', sans-serif;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-soft, #D8C89C);
           margin: 0 0 4px;
         }
 
@@ -157,7 +157,7 @@ export default function Footer() {
               />
             </Link>
             <p className="footer-positioning">
-              An AI-native, builders-first Venture Studio bringing founders, builders, and execution together.
+              A founder-led, AI-native Venture Studio. Build. Ship. Scale.
             </p>
             <a href="mailto:hello@ighodalolabs.com" className="footer-email-link">
               hello@ighodalolabs.com
