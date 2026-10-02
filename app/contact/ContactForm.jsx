@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Script from 'next/script';
+import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import useIntakeSubmission from '../components/useIntakeSubmission';
 import { CONTACT_TOPICS, NEXT_STEPS } from '../../lib/intake-schema.mjs';
@@ -9,15 +10,28 @@ import { CONTACT_TOPICS, NEXT_STEPS } from '../../lib/intake-schema.mjs';
 const FieldError = ({ id, message }) => (message ? <p className="cf-error" id={id} role="alert">{message}</p> : null);
 
 export default function ContactForm({ turnstileSiteKey = '' }) {
+  const searchParams = useSearchParams();
+  const topicParam = searchParams?.get('topic');
+
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [organisation, setOrganisation] = useState('');
-  const [topic, setTopic] = useState('general');
+  const [topic, setTopic] = useState(topicParam === 'partner' ? 'partner' : 'general');
   const [message, setMessage] = useState('');
   const [consentToContact, setConsentToContact] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const successRef = useRef(null);
-  const { status, errors, result, clearError, submit } = useIntakeSubmission({ endpoint: '/api/contact', allowedPaths: ['contact'], turnstileSiteKey });
+  const { status, errors, result, clearError, submit } = useIntakeSubmission({
+    endpoint: '/api/contact',
+    allowedPaths: ['contact'],
+    turnstileSiteKey
+  });
+
+  useEffect(() => {
+    if (topicParam === 'partner') {
+      setTopic('partner');
+    }
+  }, [topicParam]);
 
   const isSuccess = status.state === 'success' && result;
   useEffect(() => {
@@ -294,7 +308,7 @@ export default function ContactForm({ turnstileSiteKey = '' }) {
 
             <label className="cf-consent">
               <input type="checkbox" checked={consentToContact} onChange={(e) => { setConsentToContact(e.target.checked); clearError('consentToContact'); }} {...fieldProps('consentToContact')} />
-              <span>I consent to Ighodalo Labs contacting me about this enquiry. I have read the <Link href="/privacy">privacy policy</Link>.</span>
+              <span>I consent to Ighodalo Labs contacting me about this submission. I have read the <Link href="/privacy">privacy policy</Link>.</span>
             </label>
             <FieldError id="contact-consentToContact-error" message={errors.consentToContact} />
 

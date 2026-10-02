@@ -1,13 +1,12 @@
 import PageIntro from '../components/PageIntro';
 import EntryConvergence from '../components/EntryConvergence';
 import StudioProgression from '../components/StudioProgression';
-import RealWorkShowcase from '../components/RealWorkShowcase';
 import HowItWorksCTA from '../components/HowItWorksCTA';
 import { pageMetadata } from '../../lib/site.mjs';
 
 export const metadata = pageMetadata({
   title: 'How it works',
-  description: 'How Ighodalo Labs helps African companies build, ship, and scale.',
+  description: 'Prospect, Explore, Build, Scale. How Ighodalo Labs assembles builders, expertise and shared infrastructure around ventures at different starting points.',
   path: '/how-it-works'
 });
 
@@ -26,13 +25,10 @@ export default function HowItWorks() {
       {/* 01 Entry States */}
       <EntryConvergence />
 
-      {/* 02 Studio Progression: Build. Ship. Scale. */}
+      {/* 02 Studio Progression: Prospect. Explore. Build. Scale. */}
       <StudioProgression />
 
-      {/* 03 Real Work / Evidence */}
-      <RealWorkShowcase />
-
-      {/* 04 Final CTA */}
+      {/* 03 Final CTA */}
       <HowItWorksCTA />
     </main>
   );

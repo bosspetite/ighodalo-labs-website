@@ -2,45 +2,55 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
+import { getIntakeMode, INTAKE_MODE_COPY } from '../../lib/intake-mode.mjs';
 
 const progressionStages = [
   {
     num: '01',
-    name: 'Build',
-    tagline: 'Work to capability',
-    desc: 'Assemble what is needed and create the company or product.',
+    name: 'Prospect',
+    tagline: 'Meet the company.',
+    desc: 'We get to know founders, ideas, products and businesses that could join the Studio.',
+    outcome: 'A shared picture.',
     activities: [
-      'Product and MVP architecture',
-      'Core software and technical systems',
-      'Company and operating foundations',
-      'Design and interface systems',
-      'Founder-led commercial testing'
+      'Founding team and opportunity discovery',
+      'Thesis formulation and customer problem sizing',
+      'Early fit and capability alignment'
     ]
   },
   {
     num: '02',
-    name: 'Ship',
-    tagline: 'Capability to reality',
-    desc: 'Put the work into real operation and customer use.',
+    name: 'Explore',
+    tagline: 'Find the biggest uncertainty.',
+    desc: 'A short diagnosis of the customer, the evidence so far and what the venture needs. It ends with a decision to build or to stop.',
+    outcome: 'A decision to build.',
     activities: [
-      'Production deployment and infrastructure',
-      'Real customer onboarding',
-      'Founder-led sales execution',
-      'Reliability and security validation',
-      'Operational feedback systems'
+      'Customer and market validation diagnosis',
+      'Bounded experiment design',
+      'Build admission or stop decision'
     ]
   },
   {
     num: '03',
-    name: 'Scale',
-    tagline: 'Evidence to endurance',
-    desc: 'Use evidence to strengthen and grow what works.',
+    name: 'Build',
+    tagline: 'Turn the constraint into the work.',
+    desc: 'Assemble the people, product and systems the venture needs, and run experiments that produce evidence.',
+    outcome: 'Evidence.',
     activities: [
-      'Repeatable distribution channels',
-      'Unit economics and commercial viability',
-      'Operating governance and compliance',
-      'Sustainable growth systems',
-      'Strategic partnerships and expansion capital'
+      'Adaptive Pod assembly and deployment',
+      'Product systems and technical architecture',
+      'Customer experiments and commercial evidence'
+    ]
+  },
+  {
+    num: '04',
+    name: 'Scale',
+    tagline: 'Grow what is working.',
+    desc: 'The venture graduates and grows under its own team, through the route that fits.',
+    outcome: 'A more independent company.',
+    activities: [
+      'Graduation to venture team operation',
+      'Sustainable distribution and operational telemetry',
+      'Capital syndication and strategic expansion'
     ]
   }
 ];
@@ -671,11 +681,11 @@ export default function StudioProgression() {
         {/* Intro Header */}
         <div className="sp-header">
           <div>
-            <p className="sp-eyebrow">BUILD. SHIP. SCALE.</p>
-            <h2 className="sp-title">A disciplined path from work to evidence.</h2>
+            <p className="sp-eyebrow">HOW WE BUILD · 02 / FORWARD</p>
+            <h2 className="sp-title">Prospect. Explore. Build. Scale.</h2>
           </div>
           <p className="sp-lead">
-            Every stage produces stronger evidence, stronger execution, and a clearer next move. We review that evidence to decide whether a venture continues, changes course or stops.
+            The starting point can change. The direction is forward.
           </p>
         </div>
 
@@ -807,13 +817,26 @@ export default function StudioProgression() {
           </div>
         </div>
 
+        {/* Review Strip */}
+        <div style={{ marginTop: '48px', padding: '24px 28px', background: '#FFFFFF', border: '1px solid #E2E0DA', borderLeft: '4px solid #B8933F', borderRadius: '3px' }}>
+          <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#B8933F', margin: '0 0 10px' }}>
+            Evidence Review Strip
+          </h4>
+          <p style={{ fontSize: '15px', lineHeight: 1.6, color: '#3B3F46', margin: 0 }}>
+            Every active venture gets an evidence review at least every 90 days. The review decides one of three things: ship it to Scale, iterate with a new target, or stop active support for that thesis. Stopping applies to the thesis, not the founder.
+          </p>
+          <p style={{ fontSize: '14px', fontWeight: 600, color: '#183A37', margin: '14px 0 0' }}>
+            You lead throughout. We help build the company&apos;s capacity to stand on its own.
+          </p>
+        </div>
+
         {/* Section Action Row */}
         <div className="sp-action-row">
           <p className="sp-action-note">
             Each company moves through the model at the pace its evidence demands.
           </p>
           <Link className="button" href="/apply">
-            Apply to build with us
+            {INTAKE_MODE_COPY[getIntakeMode()]?.headerButton === 'Apply' ? 'Apply to build with us' : 'Register interest'}
           </Link>
         </div>
       </div>

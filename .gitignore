@@ -16,3 +16,6 @@ uploads/
 *.log
 
 .vercel
+__pycache__/
+*.pyc
+.agents/

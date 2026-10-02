@@ -3,11 +3,17 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { getIntakeMode, isPrelaunch, INTAKE_MODE_COPY } from '../../lib/intake-mode.mjs';
 
 export default function Header() {
   const pathname = usePathname();
   const onHome = pathname === '/';
+  const intakeMode = getIntakeMode();
+  const isPre = isPrelaunch();
+  const headerBtnText = INTAKE_MODE_COPY[intakeMode]?.headerButton || 'Register interest';
+
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
   const firstLinkRef = useRef(null);
@@ -17,7 +23,15 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    document.body.classList.toggle('nav-open', open);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
     if (open) firstLinkRef.current?.focus();
     const onKeyDown = (event) => {
       if (event.key === 'Escape' && open) {
@@ -33,75 +47,358 @@ export default function Header() {
     document.addEventListener('keydown', onKeyDown);
     document.addEventListener('pointerdown', onClickOutside);
     return () => {
-      document.body.classList.remove('nav-open');
       document.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('pointerdown', onClickOutside);
     };
   }, [open]);
 
   const isActive = (href) => pathname === href || (href !== '/' && pathname.startsWith(href));
+  const isLightNav = !onHome || scrolled;
 
   return (
-    <header ref={headerRef} className={onHome ? 'site-header site-header-dark' : 'site-header'}>
+    <header
+      ref={headerRef}
+      className={`site-header ${scrolled ? 'is-scrolled' : ''}`}
+    >
+      <style>{`
+        .site-header {
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+          width: 100%;
+          background-color: #F5F4F1;
+          border-bottom: 1px solid rgba(24, 58, 55, 0.08);
+          transition: height 320ms cubic-bezier(0.16, 1, 0.3, 1),
+                      box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .site-header.is-scrolled {
+          box-shadow: 0 2px 16px rgba(24, 58, 55, 0.05);
+        }
+
+        .nav-wrap {
+          max-width: var(--shell, 1280px);
+          margin: 0 auto;
+          padding: 0 clamp(20px, 4vw, 40px);
+          height: 76px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          transition: height 320ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .site-header.is-scrolled .nav-wrap {
+          height: 64px;
+        }
+
+        .brand-link {
+          display: inline-flex;
+          align-items: center;
+          text-decoration: none;
+        }
+
+        .brand-logo {
+          height: 28px;
+          width: auto;
+          display: block;
+        }
+
+        .nav-center-group {
+          display: flex;
+          align-items: center;
+          gap: 32px;
+        }
+
+        .nav-links-desktop {
+          display: flex;
+          align-items: center;
+          gap: 28px;
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        }
+
+        .nav-links-desktop a {
+          font-family: 'Space Grotesk', monospace, sans-serif;
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          text-decoration: none;
+          color: #183A37;
+          transition: color 200ms ease;
+          position: relative;
+          padding: 6px 0;
+        }
+
+        .nav-links-desktop a:hover,
+        .nav-links-desktop a.active {
+          color: #B8933F !important;
+        }
+
+        /* Mobile Hamburger - Always Visible & High Contrast on Warm White */
+        .header-toggle-btn {
+          display: none;
+          background: transparent;
+          border: 1px solid rgba(24, 58, 55, 0.22);
+          border-radius: 4px;
+          padding: 8px;
+          cursor: pointer;
+          color: #183A37;
+          flex-direction: column;
+          gap: 5px;
+          justify-content: center;
+          align-items: center;
+          width: 42px;
+          height: 42px;
+          transition: border-color 200ms ease, background-color 200ms ease;
+        }
+
+        .header-toggle-btn:hover,
+        .header-toggle-btn:focus-visible {
+          border-color: #B8933F;
+          background-color: rgba(184, 147, 63, 0.08);
+          outline: none;
+        }
+
+        .header-toggle-btn span {
+          display: block;
+          width: 22px;
+          height: 2px;
+          background-color: #183A37;
+          border-radius: 1px;
+          transition: transform 0.22s ease, opacity 0.2s ease, background-color 200ms ease;
+        }
+
+        .header-toggle-btn:hover span {
+          background-color: #B8933F;
+        }
+
+        .header-toggle-btn.is-open span:first-child {
+          transform: translateY(3.5px) rotate(45deg);
+        }
+
+        .header-toggle-btn.is-open span:last-child {
+          transform: translateY(-3.5px) rotate(-45deg);
+        }
+
+        /* Mobile Navigation Drawer */
+        .mobile-nav-drawer {
+          display: none;
+        }
+
+        @media (max-width: 900px) {
+          .nav-links-desktop {
+            display: none;
+          }
+
+          .header-status-pill {
+            display: none;
+          }
+
+          .header-toggle-btn {
+            display: flex;
+          }
+
+          .mobile-nav-drawer {
+            display: block;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: #F5F4F1;
+            border-bottom: 1px solid rgba(24, 58, 55, 0.12);
+            box-shadow: 0 16px 36px rgba(24, 58, 55, 0.08);
+            padding: 20px clamp(20px, 4vw, 40px) 28px;
+            box-sizing: border-box;
+            transform: translateY(-8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+            z-index: 1001;
+          }
+
+          .mobile-nav-drawer.is-open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+          }
+
+          .mobile-nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+          }
+
+          .mobile-nav-list a {
+            font-family: 'Space Grotesk', monospace, sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #183A37;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(24, 58, 55, 0.08);
+            transition: color 180ms ease, border-bottom-color 180ms ease, padding-left 180ms ease;
+          }
+
+          .mobile-nav-list a:hover,
+          .mobile-nav-list a.active {
+            color: #B8933F;
+            border-bottom-color: #B8933F;
+            padding-left: 6px;
+          }
+        }
+
+        @media (max-width: 600px) {
+          .nav-wrap {
+            padding: 0 16px;
+            height: 64px;
+          }
+
+          .brand-logo {
+            height: 23px;
+          }
+
+          .header-actions {
+            gap: 8px;
+          }
+
+          .header-cta-btn {
+            padding: 8px 12px;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+          }
+
+          .header-toggle-btn {
+            width: 36px;
+            height: 36px;
+            padding: 6px 8px;
+          }
+        }
+
+        @media (max-width: 360px) {
+          .nav-wrap {
+            padding: 0 12px;
+          }
+
+          .brand-logo {
+            height: 21px;
+          }
+
+          .header-actions {
+            gap: 6px;
+          }
+
+          .header-cta-btn {
+            padding: 7px 9px;
+            font-size: 10.5px;
+            letter-spacing: 0.04em;
+          }
+        }
+      `}</style>
+
       <div className="nav-wrap">
-        <Link className="brand" href="/" aria-label="Ighodalo Labs home" onClick={() => setOpen(false)}>
-          <img src={onHome ? '/logo-warmwhite.png' : '/logo-forest.png'} alt="Ighodalo Labs" />
+        <Link className="brand-link" href="/" aria-label="Ighodalo Labs home" onClick={() => setOpen(false)}>
+          <img
+            src="/logo-forest.png"
+            alt="Ighodalo Labs"
+            className="brand-logo"
+            width="168"
+            height="28"
+          />
         </Link>
+
+        <nav className="nav-center-group" aria-label="Primary navigation">
+          <ul className="nav-links-desktop">
+            <li>
+              <Link href="/" className={pathname === '/' ? 'active' : ''}>
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link href="/how-it-works" className={isActive('/how-it-works') ? 'active' : ''}>
+                How it works
+              </Link>
+            </li>
+            <li>
+              <Link href="/about" className={isActive('/about') ? 'active' : ''}>
+                About
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className={isActive('/contact') ? 'active' : ''}>
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
         <button
           ref={toggleRef}
-          className={open ? 'menu-button is-open' : 'menu-button'}
+          className={`header-toggle-btn ${open ? 'is-open' : ''}`}
           type="button"
           aria-expanded={open}
-          aria-controls="primary-nav"
-          aria-label={open ? 'Close navigation' : 'Open navigation'}
-          onClick={() => setOpen((current) => !current)}
+          aria-controls="mobile-nav-drawer"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((prev) => !prev)}
         >
-          <span className="sr-only">Toggle navigation</span>
-          <span />
-          <span />
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
         </button>
-        <nav
-          id="primary-nav"
-          className={open ? 'nav-links is-open' : 'nav-links'}
-          aria-label="Primary navigation"
-        >
-          <Link
-            ref={firstLinkRef}
-            href="/"
-            className={pathname === '/' ? 'active' : ''}
-            onClick={() => setOpen(false)}
-          >
-            Home
-          </Link>
-          <Link
-            href="/how-it-works"
-            className={isActive('/how-it-works') ? 'active' : ''}
-            onClick={() => setOpen(false)}
-          >
-            How it works
-          </Link>
-          <Link
-            href="/about"
-            className={isActive('/about') ? 'active' : ''}
-            onClick={() => setOpen(false)}
-          >
-            About
-          </Link>
-          <Link
-            href="/contact"
-            className={isActive('/contact') ? 'active' : ''}
-            onClick={() => setOpen(false)}
-          >
-            Contact
-          </Link>
-          <Link
-            className="button button-small"
-            href="/apply"
-            onClick={() => setOpen(false)}
-          >
-            Apply
-          </Link>
-        </nav>
+      </div>
+
+      <div
+        id="mobile-nav-drawer"
+        className={`mobile-nav-drawer ${open ? 'is-open' : ''}`}
+        aria-hidden={!open}
+      >
+        <ul className="mobile-nav-list">
+          <li>
+            <Link
+              ref={firstLinkRef}
+              href="/"
+              className={pathname === '/' ? 'active' : ''}
+              onClick={() => setOpen(false)}
+            >
+              Home
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/how-it-works"
+              className={isActive('/how-it-works') ? 'active' : ''}
+              onClick={() => setOpen(false)}
+            >
+              How it works
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/about"
+              className={isActive('/about') ? 'active' : ''}
+              onClick={() => setOpen(false)}
+            >
+              About
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/contact"
+              className={isActive('/contact') ? 'active' : ''}
+              onClick={() => setOpen(false)}
+            >
+              Contact
+            </Link>
+          </li>
+        </ul>
       </div>
     </header>
   );

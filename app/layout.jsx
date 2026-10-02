@@ -15,11 +15,11 @@ export const metadata = {
   title: { default: 'Ighodalo Labs | We build companies', template: '%s | Ighodalo Labs' },
   description: SITE_DESCRIPTION,
   alternates: { canonical: siteUrl() },
-  icons: { icon: [{ url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }], apple: '/favicon-192.png' },
+  icons: { icon: [{ url: '/favicon.ico' }, { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }], apple: '/favicon-192.png' },
   manifest: '/site.webmanifest',
   openGraph: {
     title: 'Ighodalo Labs | We build companies',
-    description: 'Founders. Builders. Infrastructure. Execution.',
+    description: 'We build companies.',
     images: ['/og.png']
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] }

@@ -10,44 +10,18 @@ import {
   ATTACHMENT_HINT,
   AVAILABILITY_OPTIONS as availabilityOptions,
   BUILDER_CAPABILITIES as builderCapabilities,
-  COMMUNITY_CATEGORIES,
   ENTRY_STATES as entryStates,
   EXPERIENCE_LEVELS as experienceLevels,
   NEXT_STEPS,
   PATHWAY_LABELS
 } from '../../../lib/intake-schema.mjs';
-
-const ROUTE_BRIEFS = {
-  founder: {
-    title: 'Working with the Studio',
-    points: [
-      ['What it means', 'We work alongside you with builders, shared infrastructure and hands-on execution shaped around what your venture needs. This is not a funding application. Capital is one possible pathway later, where the evidence supports it.'],
-      ['What we expect', 'Honest context, real commitment to the venture, and a willingness to test it against customer evidence. Evidence decides whether a venture continues, changes course or stops.'],
-      ['After you apply', 'We review every application ourselves and email you if there may be a fit.']
-    ]
-  },
-  builder: {
-    title: 'How the Builder Pool works',
-    points: [
-      ['The Builder Pool', 'Applying adds your capability, experience and availability to the pool we review when ventures need hands-on contributors.'],
-      ['Not employment', 'Applying is not an application for employment with Ighodalo Labs, and joining the pool does not guarantee work.'],
-      ['Venture Pods', 'When a venture needs what you bring, we may invite you into that venture’s Pod. A Pod is built around the venture, and any role, terms and time commitment are agreed for that venture.']
-    ]
-  },
-  community: {
-    title: 'Who this route is for',
-    points: [
-      ['For', 'Communities, organisations, specialist networks and distribution partners who want to strengthen ventures built with the Studio.'],
-      ['Meaningful contributions', 'Builder talent, sector expertise, customer or distribution access, operational support, venture opportunities, and connections to capital or programmes where they fit a venture.'],
-      ['After you submit', 'We review what you bring and contact you if there is a practical way to work together.']
-    ]
-  }
-};
+import { getIntakeMode, isPrelaunch, INTAKE_MODE_COPY } from '../../../lib/intake-mode.mjs';
 
 const FieldError = ({ id, message }) => (message ? <p className="app-error-msg" id={id} role="alert">{message}</p> : null);
 
 export default function ApplicationForm({ initialPath = 'founder', turnstileSiteKey = '' }) {
-  const [activePath, setActivePath] = useState(initialPath);
+  const validatedPath = initialPath === 'builder' ? 'builder' : 'founder';
+  const [activePath, setActivePath] = useState(validatedPath);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [location, setLocation] = useState('');
@@ -57,7 +31,6 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
   // Founder specific
   const [description, setDescription] = useState('');
   const [selectedEntryState, setSelectedEntryState] = useState('Idea');
-  const [customEntryState, setCustomEntryState] = useState('');
   const [operatingContext, setOperatingContext] = useState('');
   const [evidence, setEvidence] = useState('');
 
@@ -67,19 +40,43 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
   const [availability, setAvailability] = useState('Part-time, 6 to 15 hours / week');
   const [portfolioLinks, setPortfolioLinks] = useState('');
 
-  // Community specific
-  const [communityName, setCommunityName] = useState('');
-  const [communityCategory, setCommunityCategory] = useState('operations');
-  const [communityDescription, setCommunityDescription] = useState('');
-
   // General form states
   const [attachment, setAttachment] = useState(null);
   const [honeypot, setHoneypot] = useState('');
   const successRef = useRef(null);
-  const { status, errors, result, clearError, submit } = useIntakeSubmission({ endpoint: '/api/applications', allowedPaths: APPLICATION_PATHS, turnstileSiteKey });
+  const { status, errors, result, clearError, submit } = useIntakeSubmission({
+    endpoint: '/api/applications',
+    allowedPaths: APPLICATION_PATHS,
+    turnstileSiteKey
+  });
+
+  const intakeMode = getIntakeMode();
+  const isPre = isPrelaunch();
+  const intakeCopy = INTAKE_MODE_COPY[intakeMode];
+
+  const ROUTE_BRIEFS = {
+    founder: {
+      title: 'Working with the Studio',
+      points: [
+        ['What it means', 'We work alongside you with builders, shared infrastructure and hands-on execution shaped around what your venture needs. This is not a funding application. Capital is one possible pathway later, where the evidence supports it.'],
+        ['What we expect', 'Honest context, real commitment to the venture, and a willingness to test it against customer evidence. Evidence decides whether a venture continues, changes course or stops. We encourage every venture to keep a builder equity pool, so the people who help build the company share in its value.'],
+        [isPre ? 'After you register' : 'After you apply', intakeCopy.founderAfterApply]
+      ]
+    },
+    builder: {
+      title: 'How the Builders Network works',
+      points: [
+        ['The Builders Network', 'Joining adds your capability, experience and availability to our Builders Network for review when ventures need hands-on contributors.'],
+        ['Earn a stake', 'Ventures are encouraged to keep a builder equity pool. Meaningful contribution to a venture can earn you equity in it. Any equity is agreed in writing with that venture and depends on your contribution.'],
+        ['Not employment', 'Joining the Builders Network is not an application for employment with Ighodalo Labs, and does not guarantee work.'],
+        ['Venture Pods', 'When a venture needs what you bring, we may invite you into that venture’s Pod. A Pod is built around the venture, and any role, terms and time commitment are agreed for that venture.'],
+        ['Venture Architects', 'Experienced members may be invited by Ighodalo Labs to guide ventures as Venture Architects.']
+      ]
+    }
+  };
 
   useEffect(() => {
-    setActivePath(initialPath);
+    setActivePath(initialPath === 'builder' ? 'builder' : 'founder');
   }, [initialPath]);
 
   const isSuccess = status.state === 'success' && result;
@@ -92,14 +89,9 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
     event.preventDefault();
     const values = { path: activePath, fullName, email, location, links, consentToContact };
     if (activePath === 'founder') {
-      const entryState = selectedEntryState === 'Other'
-        ? (customEntryState.trim() ? `Other: ${customEntryState.trim().slice(0, 32)}` : 'Other')
-        : selectedEntryState;
-      Object.assign(values, { description, entryState, operatingContext, evidence });
+      Object.assign(values, { description, entryState: selectedEntryState, operatingContext, evidence });
     } else if (activePath === 'builder') {
       Object.assign(values, { primaryCapability, experience, availability, portfolioLinks });
-    } else if (activePath === 'community') {
-      Object.assign(values, { communityName, category: communityCategory, communityDescription });
     }
     submit({ values, attachment, honeypot });
   }
@@ -110,7 +102,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
     'aria-describedby': errors[name] ? `${name}-error` : undefined
   });
   const brief = ROUTE_BRIEFS[activePath];
-  const pathLabel = PATHWAY_LABELS[activePath];
+  const pathLabel = PATHWAY_LABELS[activePath] || (activePath === 'builder' ? 'Builders Network' : 'Founder');
 
   return (
     <section className="app-flow-section" aria-label="Application form">
@@ -230,7 +222,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
           width: 100%;
         }
 
-        /* Custom Entry State Selector (Custom Radio Chips) */
+        /* Entry State Selector */
         .app-entry-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
@@ -294,21 +286,6 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
         .app-chip-label {
           font: 600 13px/1.2 'Space Grotesk', sans-serif;
           letter-spacing: 0.01em;
-        }
-
-        /* Animated Custom Entry Input */
-        .app-custom-entry-box {
-          margin-top: 12px;
-          padding: 16px;
-          background: #FAF9F6;
-          border-left: 3px solid var(--gold, #B8933F);
-          border-radius: 0 3px 3px 0;
-          animation: appFadeIn 0.25s ease;
-        }
-
-        @keyframes appFadeIn {
-          from { opacity: 0; transform: translateY(-4px); }
-          to { opacity: 1; transform: translateY(0); }
         }
 
         /* Form Fields */
@@ -449,7 +426,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
           display: none;
         }
 
-        /* Route Brief (Milestone 2) */
+        /* Route Brief */
         .app-route-brief {
           margin: 0 0 36px;
           padding: 18px 20px;
@@ -487,7 +464,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
           margin-right: 6px;
         }
 
-        /* Confirmation (Milestone 2) */
+        /* Confirmation */
         .app-success-box:focus {
           outline: none;
         }
@@ -547,11 +524,12 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
       `}</style>
 
       <div className="app-flow-shell">
-        {/* Main Form or Submission Result */}
         <div className="app-form-card">
           <div className="app-path-header-row">
             <span className="app-path-badge-text">
-              {activePath === 'founder' ? 'Founder Application' : activePath === 'builder' ? 'Builder Application' : 'Community & Partnership'}
+              {activePath === 'founder'
+                ? (isPre ? 'Founder Interest Registration' : 'Founder Application')
+                : 'Builders Network Registration'}
             </span>
             <Link href="/apply" className="app-path-switch-link">
               View all pathways <span aria-hidden="true">↗</span>
@@ -560,9 +538,13 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
           {isSuccess ? (
             <div className="app-success-box" role="status" aria-live="polite" tabIndex={-1} ref={successRef}>
               <div className="app-success-icon" aria-hidden="true">✓</div>
-              <h2 className="app-success-title">Application received.</h2>
+              <h2 className="app-success-title">
+                {activePath === 'founder' ? intakeCopy.founderSuccessTitle : 'Registration received.'}
+              </h2>
               <p className="app-success-msg">
-                Thank you{fullName.trim() ? `, ${fullName.trim().split(' ')[0]}` : ''}. Your {pathLabel} application is safely with the Ighodalo Labs team.
+                {activePath === 'founder'
+                  ? intakeCopy.founderSuccessMessage
+                  : `Thank you${fullName.trim() ? `, ${fullName.trim().split(' ')[0]}` : ''}. Your registration for the Builders Network is safely with the Ighodalo Labs team.`}
               </p>
               {result.reference && (
                 <div className="app-reference">
@@ -573,12 +555,12 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
               <div className="app-next-steps">
                 <h3>What happens next</h3>
                 <ol>
-                  {NEXT_STEPS[activePath].map((step) => <li key={step}>{step}</li>)}
+                  {(NEXT_STEPS[activePath] || []).map((step) => <li key={step}>{step}</li>)}
                 </ol>
               </div>
               <p className="app-success-msg">
                 {result.acknowledgementPending
-                  ? 'We could not send your confirmation email just now, but your application is stored. Keep this reference and quote it if you write to hello@ighodalolabs.com.'
+                  ? 'We could not send your confirmation email just now, but your submission is stored. Keep this reference and quote it if you write to hello@ighodalolabs.com.'
                   : `A confirmation email with this reference is on its way to ${email.trim()}. If it does not arrive, check your spam folder or write to hello@ighodalolabs.com quoting your reference.`}
               </p>
               <Link className="button button-primary" href="/">Return to homepage ↗</Link>
@@ -623,21 +605,6 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                         );
                       })}
                     </div>
-
-                    {selectedEntryState === 'Other' && (
-                      <div className="app-custom-entry-box">
-                        <label htmlFor="customEntryInput">Tell us where you are:</label>
-                        <input
-                          id="customEntryInput"
-                          className="app-input"
-                          type="text"
-                          maxLength={32}
-                          placeholder="e.g. Stealth pre-seed, corporate spinout, joint venture..."
-                          value={customEntryState}
-                          onChange={(e) => { setCustomEntryState(e.target.value); clearError('entryState'); }}
-                        />
-                      </div>
-                    )}
                     <FieldError id="entryState-error" message={errors.entryState} />
                   </div>
 
@@ -766,59 +733,6 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                 </fieldset>
               )}
 
-              {/* Community Section */}
-              {activePath === 'community' && (
-                <fieldset className="app-fieldset">
-                  <legend className="app-legend">Your community or team</legend>
-
-                  <div className="app-field-group">
-                    <label htmlFor="communityName">Community or organization name *</label>
-                    <input
-                      id="communityName"
-                      className={`app-input ${errors.communityName ? 'has-error' : ''}`}
-                      type="text"
-                      maxLength={160}
-                      value={communityName}
-                      onChange={(e) => { setCommunityName(e.target.value); clearError('communityName'); }}
-                      placeholder="e.g. Lagos Founders Circle, HealthTech Alliance"
-                      {...fieldProps('communityName')}
-                    />
-                    <FieldError id="communityName-error" message={errors.communityName} />
-                  </div>
-
-                  <div className="app-field-group">
-                    <label htmlFor="communityCategory">What do you bring? *</label>
-                    <select
-                      id="communityCategory"
-                      className={`app-input ${errors.category ? 'has-error' : ''}`}
-                      value={communityCategory}
-                      onChange={(e) => { setCommunityCategory(e.target.value); clearError('category'); }}
-                      {...fieldProps('category')}
-                    >
-                      {COMMUNITY_CATEGORIES.map((option) => (
-                        <option key={option.value} value={option.value}>{option.label}</option>
-                      ))}
-                    </select>
-                    <FieldError id="category-error" message={errors.category} />
-                  </div>
-
-                  <div className="app-field-group">
-                    <label htmlFor="communityDescription">Detailed description *</label>
-                    <textarea
-                      id="communityDescription"
-                      className={`app-textarea ${errors.communityDescription ? 'has-error' : ''}`}
-                      rows={4}
-                      maxLength={2000}
-                      placeholder="Describe your community or organisation, what you could contribute, and how we could work together."
-                      value={communityDescription}
-                      onChange={(e) => { setCommunityDescription(e.target.value); clearError('communityDescription'); }}
-                      {...fieldProps('communityDescription')}
-                    />
-                    <FieldError id="communityDescription-error" message={errors.communityDescription} />
-                  </div>
-                </fieldset>
-              )}
-
               {/* Shared Contact Details */}
               <fieldset className="app-fieldset">
                 <legend className="app-legend">Your details</legend>
@@ -912,7 +826,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                     {...fieldProps('consentToContact')}
                   />
                   <span>
-                    I consent to Ighodalo Labs contacting me about this application. I have read the <Link href="/privacy">privacy policy</Link>.
+                    I consent to Ighodalo Labs contacting me about this submission. I have read the <Link href="/privacy">privacy policy</Link>.
                   </span>
                 </label>
                 <FieldError id="consentToContact-error" message={errors.consentToContact} />
@@ -954,7 +868,13 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                 className="app-submit-btn"
                 disabled={status.state === 'submitting'}
               >
-                {status.state === 'submitting' ? 'Submitting Application...' : `Submit ${activePath === 'founder' ? 'Founder' : activePath === 'builder' ? 'Builder' : 'Community'} Application`}
+                {status.state === 'submitting'
+                  ? (activePath === 'founder'
+                    ? (isPre ? 'Registering interest...' : 'Submitting application...')
+                    : 'Joining Builders Network...')
+                  : (activePath === 'founder'
+                    ? intakeCopy.founderSubmitButton
+                    : 'Join the Builders Network')}
               </button>
             </form>
           )}

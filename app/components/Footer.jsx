@@ -6,165 +6,149 @@ export default function Footer() {
     <footer className="footer-container" id="site-footer" aria-label="Site footer">
       <style>{`
         .footer-container {
-          background-color: var(--forest, #183A37);
-          color: var(--warm, #F5F4F1);
-          padding: 80px 0 36px;
-          border-top: 1px solid rgba(226, 224, 218, 0.12);
+          background-color: #102D2A;
+          color: #F5F4F1;
+          padding: clamp(72px, 8vw, 100px) 0 48px;
+          border-top: 1px solid rgba(184, 147, 63, 0.25);
+          position: relative;
         }
 
         .footer-shell {
-          max-width: var(--shell, 1200px);
+          max-width: var(--shell, 1280px);
           margin: 0 auto;
-          padding: 0 24px;
+          padding: 0 clamp(24px, 4vw, 48px);
           box-sizing: border-box;
         }
 
-        /* 3-Column Top Grid */
+        /* Unified 4-Column Composition */
         .footer-grid {
           display: grid;
-          grid-template-columns: 2fr 1fr 1fr;
-          gap: 64px;
-          padding-bottom: 64px;
-          border-bottom: 1px solid rgba(226, 224, 218, 0.1);
+          grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+          gap: clamp(36px, 5vw, 64px);
+          align-items: start;
         }
 
-        @media (max-width: 800px) {
+        @media (max-width: 960px) {
           .footer-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: 1fr 1fr;
             gap: 40px;
-            padding-bottom: 48px;
           }
         }
 
-        /* Brand Column (Left) */
+        @media (max-width: 560px) {
+          .footer-grid {
+            grid-template-columns: 1fr;
+            gap: 36px;
+          }
+        }
+
+        /* Identity Column (Left) */
         .footer-brand-col {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
-          gap: 18px;
-          max-width: 380px;
+          gap: 16px;
+          max-width: 360px;
         }
 
         .footer-logo-img {
-          width: 200px;
+          width: 190px;
           height: auto;
           display: block;
         }
 
         .footer-positioning {
+          font-family: 'Hanken Grotesk', Arial, -apple-system, sans-serif;
           font-size: 14.5px;
           line-height: 1.6;
-          color: rgba(245, 244, 241, 0.7);
+          color: rgba(245, 244, 241, 0.78);
           margin: 0;
         }
 
         .footer-email-link {
-          font: 600 14px/1.2 'Space Grotesk', sans-serif;
-          color: var(--gold, #B8933F);
+          font-family: 'Space Grotesk', monospace, sans-serif;
+          font-size: 13.5px;
+          font-weight: 600;
+          color: #B8933F;
           text-decoration: none;
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          transition: color 0.2s ease, transform 0.15s ease;
+          transition: color 250ms ease;
         }
 
         .footer-email-link:hover {
-          color: #d4ab53;
-          transform: translateX(2px);
+          color: #D4AB53;
         }
 
-        /* Navigation Columns (Middle & Right) */
+        /* Navigation Columns */
         .footer-nav-col {
           display: flex;
           flex-direction: column;
-          gap: 14px;
+          gap: 12px;
         }
 
         .footer-nav-heading {
-          font: 600 11px/1 'Space Grotesk', sans-serif;
-          letter-spacing: 0.16em;
+          font-family: 'Space Grotesk', monospace, sans-serif;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
-          margin: 0 0 4px;
+          color: #B8933F;
+          margin: 0 0 6px;
         }
 
         .footer-nav-link {
+          font-family: 'Hanken Grotesk', Arial, -apple-system, sans-serif;
           font-size: 14px;
-          color: rgba(245, 244, 241, 0.75);
+          color: rgba(245, 244, 241, 0.78);
           text-decoration: none;
-          transition: color 0.2s ease;
+          transition: color 200ms ease;
         }
 
         .footer-nav-link:hover {
           color: #FFFFFF;
         }
 
-        /* Bottom Row */
-        .footer-bottom-row {
+        /* Legal & Registration Block (Integrated into hierarchy) */
+        .footer-legal-col {
           display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding-top: 28px;
-          gap: 20px;
-          flex-wrap: wrap;
-        }
-
-        @media (max-width: 600px) {
-          .footer-bottom-row {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 12px;
-          }
+          flex-direction: column;
+          gap: 12px;
         }
 
         .footer-legal-copy {
-          font-size: 12px;
-          line-height: 1.5;
-          color: rgba(245, 244, 241, 0.45);
-          margin: 0;
-        }
-
-        .footer-legal-links {
-          display: flex;
-          align-items: center;
-          gap: 20px;
-        }
-
-        .footer-legal-item {
-          font-size: 12px;
+          font-family: 'Hanken Grotesk', Arial, -apple-system, sans-serif;
+          font-size: 13px;
+          line-height: 1.55;
           color: rgba(245, 244, 241, 0.55);
-          text-decoration: none;
-          transition: color 0.2s ease;
-        }
-
-        .footer-legal-item:hover {
-          color: var(--warm, #F5F4F1);
+          margin: 6px 0 0;
         }
       `}</style>
 
       <div className="footer-shell">
         <div className="footer-grid">
-          {/* LEFT: Brand & Contact */}
+          {/* Column 1: Identity & Contact */}
           <div className="footer-brand-col">
             <Link href="/" aria-label="Ighodalo Labs Home">
               <Image 
                 src="/logo-warmwhite.png" 
                 alt="Ighodalo Labs" 
-                width={200} 
-                height={63} 
+                width={190} 
+                height={60} 
                 priority
                 className="footer-logo-img"
               />
             </Link>
             <p className="footer-positioning">
-              An AI-native, builders-first Venture Studio bringing founders, builders, and execution together.
+              An AI-native, builders-first venture studio.
             </p>
             <a href="mailto:hello@ighodalolabs.com" className="footer-email-link">
-              hello@ighodalolabs.com
+              hello@ighodalolabs.com <span>↗</span>
             </a>
           </div>
 
-          {/* MIDDLE: Studio Links */}
+          {/* Column 2: Studio Navigation */}
           <nav className="footer-nav-col" aria-label="Studio links">
             <span className="footer-nav-heading">Studio</span>
             <Link className="footer-nav-link" href="/how-it-works">How it works</Link>
@@ -172,23 +156,23 @@ export default function Footer() {
             <Link className="footer-nav-link" href="/contact">Contact</Link>
           </nav>
 
-          {/* RIGHT: Apply Links */}
+          {/* Column 3: Apply Navigation */}
           <nav className="footer-nav-col" aria-label="Application links">
             <span className="footer-nav-heading">Apply</span>
-            <Link className="footer-nav-link" href="/apply/start?path=founder">Founder</Link>
-            <Link className="footer-nav-link" href="/apply/start?path=builder">Builder</Link>
-            <Link className="footer-nav-link" href="/apply/start?path=community">Community & Partners</Link>
+            <Link className="footer-nav-link" href="/apply/start?path=founder">Founders</Link>
+            <Link className="footer-nav-link" href="/apply/start?path=builder">Builders Network</Link>
+            <Link className="footer-nav-link" href="/contact?topic=partner">Partner with us</Link>
           </nav>
-        </div>
 
-        {/* BOTTOM ROW: Legal & Jurisdiction */}
-        <div className="footer-bottom-row">
-          <p className="footer-legal-copy">
-            © 2026 Ighodalo Labs Ltd. RC 9713283. Nigeria.
-          </p>
-          <div className="footer-legal-links">
-            <Link className="footer-legal-item" href="/privacy">Privacy</Link>
-            <Link className="footer-legal-item" href="/terms">Terms</Link>
+          {/* Column 4: Legal & Entity Registration */}
+          <div className="footer-legal-col">
+            <span className="footer-nav-heading">Legal</span>
+            <Link className="footer-nav-link" href="/privacy">Privacy</Link>
+            <Link className="footer-nav-link" href="/terms">Terms</Link>
+            <p className="footer-legal-copy">
+              © 2026 Ighodalo Labs Ltd.<br />
+              RC 9713283. Nigeria.
+            </p>
           </div>
         </div>
       </div>

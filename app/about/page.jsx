@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import PageIntro from '../components/PageIntro';
 import { pageMetadata } from '../../lib/site.mjs';
+import { isPrelaunch } from '../../lib/intake-mode.mjs';
 
 export const metadata = pageMetadata({
   title: 'About',
@@ -19,6 +20,8 @@ const builderDisciplines = [
 ];
 
 export default function About() {
+  const isPre = isPrelaunch();
+
   return (
     <main id="main">
       <style>{`
@@ -130,7 +133,7 @@ export default function About() {
           display: grid;
           grid-template-columns: 1fr 1.3fr;
           gap: 64px;
-          align-items: flex-end;
+          align-items: flex-start;
           margin-bottom: 64px;
         }
 
@@ -307,7 +310,7 @@ export default function About() {
           title="We build and strengthen companies."
         >
           <p>
-            Ighodalo Labs is an AI-native, builders-first Venture Studio. We bring founders, builders, infrastructure, specialists, and execution together around what a particular company needs. Capital can be one pathway for a venture where the evidence supports it, not something every venture is promised.
+            Ighodalo Labs is an AI-native, builders-first venture studio. We work with founders and venture leads; we do not replace them. We bring founders, builders, infrastructure, specialists, and execution together around what a particular company needs. Capital can be one pathway for a venture where the evidence supports it, not something every venture is promised.
           </p>
         </PageIntro>
 
@@ -335,7 +338,7 @@ export default function About() {
           </div>
         </section>
 
-        {/* Cinematic Photographic Spread: Real Builders in Lagos */}
+        {/* Photographic Spread */}
         <figure className="about-photo-spread">
           <Image
             src="/images/nigeria-carousel-03.jpg"
@@ -355,9 +358,12 @@ export default function About() {
                 <p className="about-builders-eyebrow">Builders-First</p>
                 <h2 className="about-builders-title">Builders stay close to the work.</h2>
               </div>
-              <div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <p className="about-builders-desc">
                   A Builder is anyone who materially contributes hands-on to creating, strengthening, operating, advancing, or commercialising a venture. The term is wider than software development.
+                </p>
+                <p className="about-builders-desc">
+                  Value creators share in the value they help create. Ventures built with Ighodalo Labs are encouraged to keep a builder equity pool, much like an employee share option pool. Builders who make a meaningful contribution to a venture can earn equity from it. When we build a company together, we all have a reason to make it more valuable.
                 </p>
               </div>
             </div>
@@ -394,10 +400,10 @@ export default function About() {
               </article>
 
               <article className="about-pillar">
-                <span className="about-pillar-kicker">Studio Progression</span>
-                <h3 className="about-pillar-title">Build. Ship. Scale.</h3>
+                <span className="about-pillar-kicker">How Ventures Progress</span>
+                <h3 className="about-pillar-title">Prospect. Explore. Build. Scale.</h3>
                 <p className="about-pillar-text">
-                  We create or strengthen the company, move it into a tested and operationally credible state, then help it graduate toward independent growth or the next appropriate pathway. At every stage, evidence decides whether a venture continues, changes course or stops.
+                  We explore whether a venture deserves a bounded experiment, build the evidence, and review every active venture at least every 90 days. When the evidence is strong, the venture graduates to Scale and more capability moves into its own team. Independence is a positive outcome.
                 </p>
               </article>
             </div>
@@ -414,7 +420,7 @@ export default function About() {
 
             <div className="about-cta-row">
               <Link className="about-cta-btn" href="/apply/start?path=founder">
-                Build with us →
+                {isPre ? 'Register interest →' : 'Apply →'}
               </Link>
             </div>
           </div>

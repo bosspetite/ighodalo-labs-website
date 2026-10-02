@@ -44,12 +44,6 @@ const entryStates = [
     name: 'Operating company',
     desc: 'An established company pursuing a new product, market or strategic opportunity.',
     side: 'right'
-  },
-  {
-    num: '08',
-    name: 'Customers or revenue',
-    desc: 'Commercial traction requiring stronger systems, operations or scale.',
-    side: 'right'
   }
 ];
 
@@ -756,7 +750,7 @@ export default function EntryConvergence() {
               <div className="ec-panel-header">
                 <p className="ec-panel-eyebrow">Start Here</p>
                 <span className="ec-panel-counter">
-                  {currentState.num} / 08
+                  {currentState.num} / 07
                 </span>
               </div>
 
@@ -891,7 +885,7 @@ export default function EntryConvergence() {
               <div className="ec-panel-header">
                 <p className="ec-panel-eyebrow">Start Here</p>
                 <span className="ec-panel-counter">
-                  {currentState.num} / 08
+                  {currentState.num} / 07
                 </span>
               </div>
 

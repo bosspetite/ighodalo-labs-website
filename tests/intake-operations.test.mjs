@@ -7,6 +7,7 @@ import { checkRateLimit, internalRecipient, verifyTurnstile } from '../lib/integ
 import { NEXT_STEPS, validateIntake } from '../lib/intake-schema.mjs';
 import { applicationRow, persistAndNotify } from '../lib/submission-flow.mjs';
 import { builder, community, founder, memoryDeps } from './fixtures.mjs';
+import { getIntakeMode, isPrelaunch, INTAKE_MODE_COPY } from '../lib/intake-mode.mjs';
 
 const contact = { path: 'contact', fullName: 'Grace Enquirer', email: 'grace@example.com', organisation: 'Example Org', topic: 'partnership', message: 'We would like to explore a partnership with the Studio.', consentToContact: 'true' };
 const DASHES = /[—–]| - /;
@@ -85,7 +86,8 @@ test('values outside the published option lists are rejected', () => {
   assert.ok(validateIntake({ ...builder, primaryCapability: 'Frontend' }).errors.primaryCapability);
   assert.ok(validateIntake({ ...community, category: 'bribery' }).errors.category);
   assert.ok(validateIntake({ ...founder, entryState: 'Unicorn' }).errors.entryState);
-  assert.equal(validateIntake({ ...founder, entryState: 'Other: Corporate spinout' }).success, true);
+  assert.ok(validateIntake({ ...founder, entryState: 'Other: Corporate spinout' }).errors.entryState);
+  assert.equal(validateIntake({ ...founder, entryState: 'Prototype' }).success, true);
   assert.ok(validateIntake({ ...contact, topic: 'spam' }).errors.topic);
 });
 
@@ -315,7 +317,7 @@ test('acknowledgement includes reference and pathway next steps for every pathwa
   }
 });
 
-test('builder acknowledgement states that the Builder Pool is not employment', () => {
+test('builder acknowledgement states that the Builders Network is not employment', () => {
   assert.match(formatAcknowledgement(sampleRow('builder')).text, /not employment with Ighodalo Labs/);
 });
 
@@ -330,7 +332,7 @@ test('email copy contains no em dashes, en dashes or spaced hyphens', () => {
 test('internal notification explains how to review the record', () => {
   const { subject, text } = formatInternalNotification(sampleRow('contact'), { reviewUrl: 'https://supabase.com/dashboard/project/x/editor' });
   assert.equal(subject, 'New Contact enquiry message ILB-000042 from Ada <b>Builder</b>');
-  assert.ok(text.includes('Topic:\nPartnership or collaboration'));
+  assert.ok(text.includes('Topic:\nPartnering with Ighodalo Labs'));
   assert.ok(text.includes('Direct link: https://supabase.com/dashboard/project/x/editor'));
   assert.ok(text.includes('intake_inbox'));
 });
@@ -343,5 +345,50 @@ test('notifications default to hello@ighodalolabs.com and remain configurable', 
   withEnv({ APPLICATION_NOTIFICATION_EMAIL: 'apps@ighodalolabs.com', CONTACT_NOTIFICATION_EMAIL: 'enquiries@ighodalolabs.com' }, () => {
     assert.equal(internalRecipient('builder'), 'apps@ighodalolabs.com');
     assert.equal(internalRecipient('contact'), 'enquiries@ighodalolabs.com');
+  });
+});
+
+test('INTAKE_MODE drives founder copy and falls back safely', () => {
+  withEnv({ INTAKE_MODE: undefined, NEXT_PUBLIC_INTAKE_MODE: undefined }, () => {
+    assert.equal(getIntakeMode(), 'prelaunch');
+    assert.equal(isPrelaunch(), true);
+    assert.equal(INTAKE_MODE_COPY.prelaunch.headerButton, 'Register interest');
+    assert.equal(INTAKE_MODE_COPY.prelaunch.founderCTA, 'Register as a founder');
+    assert.equal(INTAKE_MODE_COPY.prelaunch.founderStatusLabel, 'Opens January 2027');
+    assert.equal(INTAKE_MODE_COPY.prelaunch.heroEyebrow, 'Venture intake opens January 2027');
+  });
+
+  withEnv({ INTAKE_MODE: 'open' }, () => {
+    assert.equal(getIntakeMode(), 'open');
+    assert.equal(isPrelaunch(), false);
+    assert.equal(INTAKE_MODE_COPY.open.headerButton, 'Apply');
+    assert.equal(INTAKE_MODE_COPY.open.founderCTA, 'Apply as a founder');
+    assert.equal(INTAKE_MODE_COPY.open.founderStatusLabel, 'Open for applications');
+    assert.equal(INTAKE_MODE_COPY.open.heroEyebrow, 'Open for applications');
+  });
+
+  withEnv({ INTAKE_MODE: 'unexpected_value' }, () => {
+    assert.equal(getIntakeMode(), 'prelaunch');
+    assert.equal(isPrelaunch(), true);
+  });
+});
+
+test('founder submission row includes intake_mode matching environment', () => {
+  withEnv({ INTAKE_MODE: 'prelaunch' }, () => {
+    const parsed = validateIntake(founder);
+    const row = applicationRow({ idempotencyKey: 'k_pre', data: parsed.data, attachment: null, now: () => 'now' });
+    assert.equal(row.intake_mode, 'prelaunch');
+  });
+
+  withEnv({ INTAKE_MODE: 'open' }, () => {
+    const parsed = validateIntake(founder);
+    const row = applicationRow({ idempotencyKey: 'k_open', data: parsed.data, attachment: null, now: () => 'now' });
+    assert.equal(row.intake_mode, 'open');
+  });
+
+  withEnv({ INTAKE_MODE: 'open' }, () => {
+    const parsed = validateIntake(builder);
+    const row = applicationRow({ idempotencyKey: 'k_bld', data: parsed.data, attachment: null, now: () => 'now' });
+    assert.equal(row.intake_mode, null);
   });
 });

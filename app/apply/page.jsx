@@ -1,38 +1,51 @@
 import Link from 'next/link';
 import PageIntro from '../components/PageIntro';
 import { pageMetadata } from '../../lib/site.mjs';
+import { getIntakeMode, INTAKE_MODE_COPY } from '../../lib/intake-mode.mjs';
 
 export const metadata = pageMetadata({
   title: 'Apply',
-  description: 'Choose the Founder, Builder, or Community path to build with Ighodalo Labs.',
+  description: 'Register as a founder, join the Builders Network, or partner with Ighodalo Labs.',
   path: '/apply'
 });
 
-const applicationPaths = [
-  {
-    num: '01',
-    slug: 'founder',
-    title: 'Founder & Venture Lead',
-    summary: 'For founders, venture leads, and operating business owners building or scaling an African company.',
-    highlight: 'A Pod shaped around your venture where there is a fit'
-  },
-  {
-    num: '02',
-    slug: 'builder',
-    title: 'Hands-on Builder & Operator',
-    summary: 'For engineers, interface designers, product architects, data leads, and commercial operators who want to join our Builder Pool and contribute to ventures.',
-    highlight: 'Matched to venture Pods where your capability fits. Not an employment application.'
-  },
-  {
-    num: '03',
-    slug: 'community',
-    title: 'Community & Ecosystem Partner',
-    summary: 'For talent ecosystems, domain specialist networks, and distribution partners who want to strengthen ventures built with the Studio.',
-    highlight: 'Practical collaboration with the Studio and its ventures'
-  }
-];
-
 export default function Apply() {
+  const intakeMode = getIntakeMode();
+  const modeCopy = INTAKE_MODE_COPY[intakeMode];
+
+  const applicationPaths = [
+    {
+      num: '01',
+      eyebrow: '01 / FOR FOUNDERS',
+      title: 'Founder & Venture Lead',
+      summary: 'For founders, venture leads, and operating business owners building or scaling an African company.',
+      highlight: 'A Pod shaped around your venture where there is a fit.',
+      status: modeCopy?.founderStatusLabel || 'Opens January 2027',
+      action: modeCopy?.founderCTA || 'Register as a founder',
+      href: '/apply/start?path=founder'
+    },
+    {
+      num: '02',
+      eyebrow: '02 / FOR BUILDERS',
+      title: 'Join the Builders Network.',
+      summary: 'Bring hands-on capability in product, engineering, design, AI, data, growth, operations, finance, legal, research or sales. When a venture needs what you bring, we may invite you into its Venture Pod. Experienced builders may be invited to serve as Venture Architects. Builders who make a meaningful contribution can earn equity in the ventures they help build.',
+      highlight: 'Contribute to Venture Pods where your capability fits. Experienced builders may be invited to serve as Venture Architects. Builders who make a meaningful contribution can earn equity in the ventures they help build. Not an employment application.',
+      status: 'Rolling Intake',
+      action: 'Join the Builders Network',
+      href: '/apply/start?path=builder'
+    },
+    {
+      num: '03',
+      eyebrow: '03 / FOR INSTITUTIONS',
+      title: 'Partner with Ighodalo Labs.',
+      summary: 'Banks, companies, foundations and ecosystem organisations can partner with us through an annual sponsorship of the Studio. It strengthens our capacity to build companies. It is not an equity investment and does not buy venture outcomes.',
+      highlight: 'Tell us about your organisation and we will share how partnering with us works.',
+      status: 'Annual Sponsorship',
+      action: 'Partner with us',
+      href: '/contact?topic=partner'
+    }
+  ];
+
   return (
     <main id="main">
       <PageIntro
@@ -96,6 +109,15 @@ export default function Apply() {
             font-size: 14.5px;
             line-height: 1.6;
             color: var(--graphite, #3B3F46);
+            margin: 0 0 12px;
+          }
+          .apply-path-highlight {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--forest, #183A37);
+            background: #FAF9F6;
+            border-left: 2px solid var(--gold, #B8933F);
+            padding: 8px 12px;
             margin: 0;
           }
           .apply-path-footer {
@@ -111,17 +133,18 @@ export default function Apply() {
         <div className="apply-paths-grid">
           {applicationPaths.map((item) => (
             <Link
-              key={item.slug}
-              href={`/apply/start?path=${item.slug}`}
+              key={item.href}
+              href={item.href}
               className="apply-path-card"
             >
               <div>
-                <span className="apply-path-idx">{item.num} / PATH</span>
+                <span className="apply-path-idx">{item.eyebrow}</span>
                 <h2 className="apply-path-title">{item.title}</h2>
                 <p className="apply-path-summary">{item.summary}</p>
+                <p className="apply-path-highlight">{item.highlight}</p>
               </div>
               <div className="apply-path-footer">
-                <span>Start application</span>
+                <span>{item.action}</span>
                 <span>→</span>
               </div>
             </Link>

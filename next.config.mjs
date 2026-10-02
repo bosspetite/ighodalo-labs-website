@@ -19,6 +19,28 @@ const nextConfig = {
   },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];
+  },
+  async redirects() {
+    return [
+      {
+        source: '/apply/start',
+        has: [{ type: 'query', key: 'path', value: 'community' }],
+        destination: '/contact?topic=partner',
+        permanent: true
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.ighodalolabs.com' }],
+        destination: 'https://ighodalolabs.com/:path*',
+        permanent: true
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'ighodalo-labs.vercel.app' }],
+        destination: 'https://ighodalolabs.com/:path*',
+        permanent: true
+      }
+    ];
   }
 };
 

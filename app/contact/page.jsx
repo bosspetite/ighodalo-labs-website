@@ -1,7 +1,9 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import PageIntro from '../components/PageIntro';
 import ContactForm from './ContactForm';
 import { pageMetadata } from '../../lib/site.mjs';
+import { isPrelaunch } from '../../lib/intake-mode.mjs';
 
 export const metadata = pageMetadata({
   title: 'Contact',
@@ -11,6 +13,7 @@ export const metadata = pageMetadata({
 
 export default function Contact() {
   const contactEmail = process.env.CONTACT_EMAIL || 'hello@ighodalolabs.com';
+  const isPre = isPrelaunch();
 
   return (
     <main id="main">
@@ -19,7 +22,7 @@ export default function Contact() {
         title="Whatever you're thinking about, we'd love to hear from you."
       >
         <p>
-          Whether you are building a company, exploring an early idea, thinking about a partnership, bringing an opportunity, or simply believe there is something we should know about, reach out.
+          Whether you are building a company, exploring an early idea, looking to partner with us, bringing an opportunity, or simply believe there is something we should know about, reach out.
         </p>
       </PageIntro>
 
@@ -136,13 +139,13 @@ export default function Contact() {
           /* Secondary Pathway Rail */
           .contact-secondary-rail {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
             padding-top: 40px;
             border-top: 1px solid var(--line, #E2E0DA);
           }
 
-          @media (max-width: 680px) {
+          @media (max-width: 820px) {
             .contact-secondary-rail {
               grid-template-columns: 1fr;
               gap: 24px;
@@ -188,8 +191,10 @@ export default function Contact() {
 
         <div className="contact-shell">
           <div className="contact-main-frame">
-            {/* Enquiry Form */}
-            <ContactForm turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''} />
+            {/* Enquiry Form with Suspense for useSearchParams */}
+            <Suspense fallback={<div>Loading form...</div>}>
+              <ContactForm turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''} />
+            </Suspense>
 
             {/* Direct Email Hub */}
             <div className="contact-primary-block contact-direct-block">
@@ -208,20 +213,30 @@ export default function Contact() {
               <div className="contact-path-item">
                 <h2 className="contact-path-title">Building a Company?</h2>
                 <p className="contact-path-text">
-                  If you have a venture, prototype, or active operating business and want to explore building together, start an application.
+                  If you have a venture, prototype, or active operating business and want to explore building together, share your context with us.
                 </p>
                 <Link className="contact-action-link" href="/apply/start?path=founder">
-                  Apply as a founder →
+                  {isPre ? 'Register as a founder →' : 'Apply as a founder →'}
                 </Link>
               </div>
 
               <div className="contact-path-item">
                 <h2 className="contact-path-title">Contributing as a Builder?</h2>
                 <p className="contact-path-text">
-                  If you are an engineer, designer, product lead, or commercial operator who wants to contribute to ventures, apply to join our Builder Pool.
+                  If you are an engineer, designer, product lead, or commercial operator who wants to contribute to ventures, join our Builders Network.
                 </p>
                 <Link className="contact-action-link" href="/apply/start?path=builder">
-                  Apply as a builder →
+                  Join the Builders Network →
+                </Link>
+              </div>
+
+              <div className="contact-path-item">
+                <h2 className="contact-path-title">Want to partner with us?</h2>
+                <p className="contact-path-text">
+                  Institutions can back the Studio through an annual sponsorship.
+                </p>
+                <Link className="contact-action-link" href="/contact?topic=partner">
+                  Partner with us →
                 </Link>
               </div>
             </div>
