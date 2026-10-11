@@ -12,8 +12,7 @@
 /scraps/
 /styles.css
 /thumbnail.html
-# /tokens/ is NOT ignored: app/globals.css imports the token layer
-# from it, so the build needs these files in the upload.
+/tokens/
 /ui_kits/
 /visual-direction.html
 /visual-direction/

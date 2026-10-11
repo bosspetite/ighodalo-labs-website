@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 export default function Footer() {
   return (
-    <footer className="footer-container has-pattern has-pattern-dark-soft" id="site-footer" aria-label="Site footer">
+    <footer className="footer-container" id="site-footer" aria-label="Site footer">
       <style>{`
         .footer-container {
           background-color: #102D2A;
@@ -72,7 +72,6 @@ export default function Footer() {
           color: #B8933F;
           text-decoration: none;
           display: inline-flex;
-          min-height: 44px;
           align-items: center;
           gap: 6px;
           transition: color 250ms ease;
@@ -104,15 +103,7 @@ export default function Footer() {
           font-size: 14px;
           color: rgba(245, 244, 241, 0.78);
           text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          /* a comfortable target for a thumb, without changing the rhythm */
-          min-height: 44px;
-          transition: color 200ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        @media (hover: hover) {
-          .footer-nav-link:hover { transform: translateX(3px); }
+          transition: color 200ms ease;
         }
 
         .footer-nav-link:hover {
@@ -147,7 +138,6 @@ export default function Footer() {
                 height={60} 
                 priority
                 className="footer-logo-img"
-                style={{ height: 'auto' }}
               />
             </Link>
             <p className="footer-positioning">

@@ -94,7 +94,6 @@ export default function Header() {
         .brand-link {
           display: inline-flex;
           align-items: center;
-          min-height: 44px;
           text-decoration: none;
         }
 
@@ -135,39 +134,6 @@ export default function Header() {
         .nav-links-desktop a:hover,
         .nav-links-desktop a.active {
           color: #B8933F !important;
-        }
-
-        .header-actions {
-          display: flex;
-          align-items: center;
-          gap: 14px;
-        }
-
-        .header-cta-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          background-color: #B8933F;
-          color: #1C1C1C;
-          font-family: 'Space Grotesk', monospace, sans-serif;
-          font-size: 12px;
-          font-weight: 600;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          text-decoration: none;
-          padding: 11px 18px;
-          border-radius: 2px;
-          white-space: nowrap;
-          transition: background-color 200ms ease, gap 200ms ease;
-        }
-
-        .header-cta-btn:hover {
-          background-color: #cfa94c;
-          gap: 12px;
-        }
-
-        .mobile-cta-btn {
-          display: none;
         }
 
         /* Mobile Hamburger - Always Visible & High Contrast on Warm White */
@@ -234,19 +200,6 @@ export default function Header() {
             display: flex;
           }
 
-          .header-actions .header-cta-btn {
-            display: none;
-          }
-
-          .mobile-cta-btn {
-            display: inline-flex;
-            width: 100%;
-            justify-content: space-between;
-            min-height: 48px;
-            align-items: center;
-            margin-top: 20px;
-          }
-
           .mobile-nav-drawer {
             display: block;
             position: absolute;
@@ -281,7 +234,6 @@ export default function Header() {
           }
 
           .mobile-nav-list a {
-            min-height: 48px;
             font-family: 'Space Grotesk', monospace, sans-serif;
             font-size: 15px;
             font-weight: 600;
@@ -326,9 +278,9 @@ export default function Header() {
           }
 
           .header-toggle-btn {
-            width: 44px;
-            height: 44px;
-            padding: 8px 10px;
+            width: 36px;
+            height: 36px;
+            padding: 6px 8px;
           }
         }
 
@@ -389,17 +341,7 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="header-actions">
-          <Link
-            href={isPre ? '/apply/start?path=founder' : '/apply/start'}
-            className="header-cta-btn"
-            onClick={() => setOpen(false)}
-          >
-            <span>{headerBtnText}</span>
-            <span aria-hidden="true">&rarr;</span>
-          </Link>
-
-          <button
+        <button
           ref={toggleRef}
           className={`header-toggle-btn ${open ? 'is-open' : ''}`}
           type="button"
@@ -410,8 +352,7 @@ export default function Header() {
         >
           <span aria-hidden="true" />
           <span aria-hidden="true" />
-          </button>
-        </div>
+        </button>
       </div>
 
       <div
@@ -458,15 +399,6 @@ export default function Header() {
             </Link>
           </li>
         </ul>
-
-        <Link
-          href={isPre ? '/apply/start?path=founder' : '/apply/start'}
-          className="header-cta-btn mobile-cta-btn"
-          onClick={() => setOpen(false)}
-        >
-          <span>{headerBtnText}</span>
-          <span aria-hidden="true">&rarr;</span>
-        </Link>
       </div>
     </header>
   );

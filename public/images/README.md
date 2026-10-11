@@ -86,3 +86,32 @@ Both are cut from section 05 of the Brand Identity artboard. The source artwork 
 2. **Endorsement Safeguards**: Copy never implies that individuals pictured are employees, clients, or specific founders of Ighodalo Labs.
 3. **Punctuation Standards**: Documentation and all associated web copy strictly enforce the brand standard of zero dashes (no em dashes, en dashes, or spaced hyphens).
 4. **Uniqueness**: Every photographic asset is used exactly once across the digital estate. Zero duplicate images exist.
+
+## Photography replaced 11 October 2026
+
+Six of the eight photographs on the live pages showed white or Asian teams,
+against the Brand Alignment Handoff's requirement for real African and
+African American subjects. They were replaced in place: same filenames, same
+aspect ratios, so no component or stylesheet changed.
+
+Licence: Pexels Licence, free for commercial use, no attribution required
+(https://www.pexels.com/license/). Each file is a crop and light grade of the
+Pexels original; the forest tint is 5 per cent, so the photograph keeps its
+own light.
+
+| File | Replaces | Pexels original | Subject |
+|---|---|---|---|
+| `ai-telemetry-analytics.jpg` | white team at a dashboard | pexels.com/photo/12903294 | Woman reading code on a monitor |
+| `commercial-unit-economics.jpg` | Asian boardroom | pexels.com/photo/9301193 | Team working session |
+| `engineering-workstation-pair.jpg` | Asian women at monitors | pexels.com/photo/9301250 | Two builders at a laptop |
+| `industrial-prototyping-session.jpg` | white team at a whiteboard | pexels.com/photo/7710088 | Builder at a sticky-note wall |
+| `governance-boardroom-session.jpg` | white boardroom | pexels.com/photo/3727474 | Founder at a laptop |
+| `studio-whiteboard-strategy.jpg` | white and Asian pair | pexels.com/photo/12899162 | Two people over a laptop, code on screen |
+| `next-company-tech-team.jpg` | previous set | pexels.com/photo/7446590 | Founder with a tablet in the studio |
+
+Kept as they were: `nigeria-carousel-03.jpg` (two Nigerian women, already
+correct) and `product-interface-design.jpg` (a screen, no people).
+
+Removed: the seven AI generated files listed under Retired above, plus
+`next-company-tech-team.jpg`'s predecessor. They were unreferenced by any
+page, and the handoff bars synthetic people from the site.
