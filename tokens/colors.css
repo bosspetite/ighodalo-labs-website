@@ -45,4 +45,36 @@
 --action-secondary-text:var(--color-ink);
 --action-subtle-bg:var(--color-tint);
 --action-subtle-text:var(--color-primary);
+
+/* ---- Website surfaces. Deep Forest is one colour with three levels so
+   consecutive dark chapters read as movement, not repetition. ---- */
+--surface-forest:#183A37;
+--surface-forest-deep:#102D2A;
+--surface-forest-lift:#1E4542;
+--surface-warm:#F5F4F1;
+--surface-warm-sunken:#EDEBE6;
+
+/* ---- Rule system. Four weights per ground and nothing else.
+   Every rule is 1px. Gold at 2px is the single exception and
+   it means one thing: this item is active. ---- */
+--rule-hair-dark:rgba(245,244,241,0.10);
+--rule-mid-dark:rgba(245,244,241,0.18);
+--rule-strong-dark:rgba(245,244,241,0.32);
+--rule-hair-warm:rgba(24,58,55,0.08);
+--rule-mid-warm:rgba(24,58,55,0.16);
+--rule-strong-warm:rgba(24,58,55,0.28);
+--rule-gold:#B8933F;
+
+/* ---- Text on a Deep Forest ground. Replaces 11 ad hoc rgba values. ---- */
+--text-on-dark-strong:#F5F4F1;
+--text-on-dark-body:rgba(245,244,241,0.78);
+--text-on-dark-muted:rgba(245,244,241,0.58);
+
+/* ---- Gold on Warm White. #B8933F fails AA on a light ground,
+   so body and label gold uses the darker step. ---- */
+--gold-on-warm:#8E6F26;
+
+/* ---- Brand pattern, guideline section 05. Line art, never solid. ---- */
+--pattern-dark:url('/brand/pattern-warm.svg');
+--pattern-warm:url('/brand/pattern-forest.svg');
 }

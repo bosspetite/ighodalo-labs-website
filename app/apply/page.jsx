@@ -17,8 +17,8 @@ export default function Apply() {
     {
       num: '01',
       eyebrow: '01 / FOR FOUNDERS',
-      title: 'Founder & Venture Lead',
-      summary: 'For founders, venture leads, and operating business owners building or scaling an African company.',
+      title: 'Founder',
+      summary: 'For founders and operating business owners building or scaling an African company.',
       highlight: 'A Pod shaped around your venture where there is a fit.',
       status: modeCopy?.founderStatusLabel || 'Opens January 2027',
       action: modeCopy?.founderCTA || 'Register as a founder',

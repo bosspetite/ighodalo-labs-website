@@ -1,6 +1,6 @@
 # Ighodalo Labs Website: Image Inventory and License Ledger
 
-Every photograph in the Ighodalo Labs digital estate is catalogued below with its editorial role, proven source, licensing basis, and cropping behavior. All images depict real, authentic environments and individuals; no AI-generated stock or synthetic people are used. Every photograph is unique and used exactly once across the site.
+Every photograph in the Ighodalo Labs digital estate is catalogued below with its editorial role, proven source, licensing basis, and cropping behavior. All images listed under Current homepage assignment depict real, authentic environments and individuals. No AI generated or synthetic people are used on the live site. Seven AI generated files were found in this folder in October 2026 and are listed under Retired. Every photograph is unique and used exactly once across the site.
 
 ## Comprehensive Image Inventory
 
@@ -24,6 +24,61 @@ Every photograph in the Ighodalo Labs digital estate is catalogued below with it
 | **Capabilities: Commercial** | `lagos-product.jpg` | Commercial lead engaging directly on customer feedback and delivery (1800x1200) | Pexels (Ninthgrid, #30678873) | Pexels License | 4:3 / 16:10 | Centered |
 | **Capabilities: Evidence** | `design-studio.jpg` | Systems architects and designers testing interface evidence (1800x1013) | Pexels (Vitaly Gariev, #36765667) | Pexels License | 4:3 / 16:10 | Centered |
 | **About Page Photographic Spread** | `nigeria-carousel-03.jpg` | Collaborative session of African business operators and founders in Lagos (1920x1553) | Pexels / Verified Documentary | Free Commercial License | 16:10 editorial | 4:3 centered |
+
+## Retired, October 2026
+
+The following were removed from the site. They are kept here as a record so the same mistakes are not repeated.
+
+**AI generated.** Seven files, all exactly 1376x768, all added in October 2026. None may be used.
+
+| File | Reason |
+| --- | --- |
+| `venture-pod-cobuild-session.jpg` | AI generated. Garbled lettering on the plans. |
+| `african-economic-dignity-commerce.jpg` | AI generated. Distorted hands and objects. |
+| `engineering-workstation-hd.jpg` | AI generated. Invented wall signage. |
+| `founder-vision-telemetry.jpg` | AI generated. Floating holographic panel of nonsense text. |
+| `commercial-strategy-hd.jpg` | AI generated. Invented chart screen. |
+| `dignity-governance-hd.jpg` | AI generated. |
+| `ai-operating-layer-hd.jpg` | AI generated. Holographic interface. |
+
+**Wrong subjects.** The Brand Alignment Handoff requires real African and African American founders, engineers, designers and operators. These do not show them.
+
+| File | Reason |
+| --- | --- |
+| `engineering-workstation-pair.jpg` | East Asian subjects. Also only 1024px wide. |
+| `commercial-unit-economics.jpg` | East Asian subjects. Also only 1024px wide. |
+| `ai-telemetry-analytics.jpg` | European subjects. Also only 1024px wide. |
+| `industrial-prototyping-session.jpg` | European subjects. Also only 1024px wide. |
+| `studio-whiteboard-strategy.jpg` | European subjects. Also only 612x408, far below the quality bar. |
+| `governance-boardroom-session.jpg` | European subjects. Also only 512x512, far below the quality bar. |
+| `design-studio.jpg` | European subjects. |
+| `realwork-fintech-risk.jpg` | European subject. |
+
+## Current homepage assignment
+
+Every image is used exactly once.
+
+| Placement | File | Size |
+| --- | --- | --- |
+| Hero | `hero-duotone.jpg`, derived from `studio-builders-workspace.jpg` | 2000x900 |
+| How We Build 01, Product and Engineering | `next-company-technology.jpg` | 2400x1600 |
+| How We Build 02, Strategy and Commercial Design | `lagos-strategy-final.jpg` | 2400x1600 |
+| How We Build 03, AI Systems and Automation | `build-ship-scale-lagos.jpg` | 2400x1600 |
+| How We Build 04, Operations and Governance | `project-table.jpg` | 1800x1200 |
+| How We Build 05, Distribution and Traction | `lagos-team.jpg` | 1800x1200 |
+| People and Leverage | `nigeria-carousel-03.jpg` | 1920x1553 |
+| Institutional Purpose | `nigeria-carousel-02.jpg` | 1920x1280 |
+
+Note: `nigeria-carousel-02.jpg`, `nigeria-carousel-04.jpg` and `lagos-strategy.jpg` are three frames of the same session. Only one may appear on the site at a time.
+
+## Brand assets
+
+| File | Use |
+| --- | --- |
+| `/brand/pattern-tile.png` | Brand pattern, Warm White lines, for Deep Forest grounds. 939x903, seamless. |
+| `/brand/pattern-tile-forest.png` | Brand pattern, Deep Forest lines, for Warm White grounds. 939x903, seamless. |
+
+Both are cut from section 05 of the Brand Identity artboard. The source artwork carries a 14px shear across its vertical repeat, which was corrected before the tile was cut.
 
 ## Usage and Compliance Notice
 

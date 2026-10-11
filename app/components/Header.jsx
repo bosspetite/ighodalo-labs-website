@@ -136,6 +136,39 @@ export default function Header() {
           color: #B8933F !important;
         }
 
+        .header-actions {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+
+        .header-cta-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background-color: #B8933F;
+          color: #1C1C1C;
+          font-family: 'Space Grotesk', monospace, sans-serif;
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          text-decoration: none;
+          padding: 11px 18px;
+          border-radius: 2px;
+          white-space: nowrap;
+          transition: background-color 200ms ease, gap 200ms ease;
+        }
+
+        .header-cta-btn:hover {
+          background-color: #cfa94c;
+          gap: 12px;
+        }
+
+        .mobile-cta-btn {
+          display: none;
+        }
+
         /* Mobile Hamburger - Always Visible & High Contrast on Warm White */
         .header-toggle-btn {
           display: none;
@@ -198,6 +231,17 @@ export default function Header() {
 
           .header-toggle-btn {
             display: flex;
+          }
+
+          .header-actions .header-cta-btn {
+            display: none;
+          }
+
+          .mobile-cta-btn {
+            display: inline-flex;
+            width: 100%;
+            justify-content: space-between;
+            margin-top: 20px;
           }
 
           .mobile-nav-drawer {
@@ -341,7 +385,17 @@ export default function Header() {
           </ul>
         </nav>
 
-        <button
+        <div className="header-actions">
+          <Link
+            href={isPre ? '/apply/start?path=founder' : '/apply/start'}
+            className="header-cta-btn"
+            onClick={() => setOpen(false)}
+          >
+            <span>{headerBtnText}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </Link>
+
+          <button
           ref={toggleRef}
           className={`header-toggle-btn ${open ? 'is-open' : ''}`}
           type="button"
@@ -352,7 +406,8 @@ export default function Header() {
         >
           <span aria-hidden="true" />
           <span aria-hidden="true" />
-        </button>
+          </button>
+        </div>
       </div>
 
       <div
@@ -399,6 +454,15 @@ export default function Header() {
             </Link>
           </li>
         </ul>
+
+        <Link
+          href={isPre ? '/apply/start?path=founder' : '/apply/start'}
+          className="header-cta-btn mobile-cta-btn"
+          onClick={() => setOpen(false)}
+        >
+          <span>{headerBtnText}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </Link>
       </div>
     </header>
   );

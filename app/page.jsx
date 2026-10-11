@@ -1,51 +1,32 @@
 import { pageMetadata } from '../lib/site.mjs';
-import HeroChapter from './components/HeroChapter';
-import WhatWeDoChapter from './components/WhatWeDoChapter';
-import HowWeBuildChapter from './components/HowWeBuildChapter';
-import LifecycleChapter from './components/LifecycleChapter';
-import PeopleAndAIChapter from './components/PeopleAndAIChapter';
-import EconomicDignityChapter from './components/EconomicDignityChapter';
-import ParticipationChapter from './components/ParticipationChapter';
+import StudioHero from './components/StudioHero';
+import Motion from './components/Motion';
+import {
+  WhatWeDo,
+  HowWeBuild,
+  People,
+  Dignity,
+  Participate
+} from './components/StudioSections';
 
 export const metadata = pageMetadata({
   title: 'We build companies',
-  description: 'Bring your venture. Ighodalo Labs works with founders and venture leads, assembling the builders, expertise and infrastructure each company needs.',
+  description:
+    'Bring your venture. Ighodalo Labs works with founders, assembling the builders, expertise and infrastructure each company needs. Venture intake opens January 2027.',
   path: '/'
 });
 
 export default function Home() {
   return (
-    <main id="main" className="homepage-flowing-experience">
-      <style>{`
-        .homepage-flowing-experience {
-          background-color: #183A37;
-          color: #F5F4F1;
-          overflow-x: hidden;
-          width: 100%;
-          min-height: 100vh;
-        }
-      `}</style>
-
-      {/* Chapter 01: Hero (We Build Companies & Evolved Architectural Assembly Visual) */}
-      <HeroChapter />
-
-      {/* Chapter 02: What We Do (Warm White Editorial Introduction) */}
-      <WhatWeDoChapter />
-
-      {/* Chapter 03: How We Build (Capability Assembly & Multidisciplinary Pods) */}
-      <HowWeBuildChapter />
-
-      {/* Chapter 04: Lifecycle (Prospect -> Explore -> Build -> Scale & 90-Day Evidence Decisions) */}
-      <LifecycleChapter />
-
-      {/* Chapter 05: People & AI (Human Builders, Builder Equity Pool & AI Operating Layer) */}
-      <PeopleAndAIChapter />
-
-      {/* Chapter 06: Economic Dignity (Slow Tempo, Credo & African Production Economy) */}
-      <EconomicDignityChapter />
-
-      {/* Chapter 07: Participation (Three Doorways & Resolution to Footer) */}
-      <ParticipationChapter />
+    <main id="main">
+      <Motion />
+      <span className="ig-spine" aria-hidden="true" data-spine />
+      <StudioHero />
+      <WhatWeDo />
+      <HowWeBuild />
+      <People />
+      <Dignity />
+      <Participate />
     </main>
   );
 }

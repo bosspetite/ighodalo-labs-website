@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 export default function Footer() {
   return (
-    <footer className="footer-container" id="site-footer" aria-label="Site footer">
+    <footer className="footer-container has-pattern has-pattern-dark-soft" id="site-footer" aria-label="Site footer">
       <style>{`
         .footer-container {
           background-color: #102D2A;
@@ -138,6 +138,7 @@ export default function Footer() {
                 height={60} 
                 priority
                 className="footer-logo-img"
+                style={{ height: 'auto' }}
               />
             </Link>
             <p className="footer-positioning">
