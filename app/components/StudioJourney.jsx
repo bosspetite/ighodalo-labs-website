@@ -33,12 +33,12 @@ function Wide() {
   const entryX = 250;
   const entryYs = [70, 130, 190, 250, 310, 370, 430];
   const junction = 470;
-  const stationXs = [580, 720, 860, 1000];
+  const stationXs = [582, 738, 894, 1050];
 
   return (
     <svg
       className="jr-wide"
-      viewBox="0 0 1120 462"
+      viewBox="0 0 1168 462"
       fill="none"
       stroke="currentColor"
       strokeWidth="1"
@@ -66,8 +66,8 @@ function Wide() {
       <circle className="il-core" cx={junction} cy={cy} r="7" />
       <text className="jr-cap jr-cap-gold" x={junction} y={cy - 36} textAnchor="middle">The Studio</text>
 
-      <line className="il-track" x1={junction + 26} y1={cy} x2="1062" y2={cy} opacity=".5" />
-      <path className="jr-head" d={`M 1054 ${cy - 7} L 1066 ${cy} L 1054 ${cy + 7}`} opacity=".75" />
+      <line className="il-track" x1={junction + 26} y1={cy} x2="1112" y2={cy} opacity=".5" />
+      <path className="jr-head" d={`M 1104 ${cy - 7} L 1116 ${cy} L 1104 ${cy + 7}`} opacity=".75" />
 
       {STATIONS.map(([name, caption], i) => {
         const x = stationXs[i];
@@ -101,14 +101,14 @@ function Wide() {
 /* ---------------------------------------------------------- narrow */
 function Tall() {
   const cx = 206;
-  const entryYs = [62, 106, 150, 194, 238, 282, 326];
-  const junction = 430;
-  const stationYs = [522, 642, 762, 882];
+  const entryYs = [56, 96, 136, 176, 216, 256, 296];
+  const junction = 388;
+  const stationYs = [470, 574, 678, 782];
 
   return (
     <svg
       className="jr-tall"
-      viewBox="0 0 360 980"
+      viewBox="0 0 360 872"
       fill="none"
       stroke="currentColor"
       strokeWidth="1"
@@ -136,8 +136,8 @@ function Tall() {
       <circle className="il-core" cx={cx} cy={junction} r="6.5" />
       <text className="jr-cap jr-cap-gold" x={cx + 32} y={junction + 4}>The Studio</text>
 
-      <line className="il-track" x1={cx} y1={junction + 22} x2={cx} y2="946" opacity=".5" />
-      <path className="jr-head" d={`M ${cx - 7} 938 L ${cx} 950 L ${cx + 7} 938`} opacity=".75" />
+      <line className="il-track" x1={cx} y1={junction + 22} x2={cx} y2="840" opacity=".5" />
+      <path className="jr-head" d={`M ${cx - 7} 832 L ${cx} 844 L ${cx + 7} 832`} opacity=".75" />
 
       {STATIONS.map(([name, caption], i) => {
         const y = stationYs[i];
@@ -154,12 +154,12 @@ function Tall() {
 
       <path
         className="il-loop"
-        d={`M ${cx - 22} ${stationYs[2]} C ${cx - 74} ${stationYs[2]}, ${cx - 74} ${stationYs[1]}, ${cx - 22} ${stationYs[1]}`}
+        d={`M ${cx - 22} ${stationYs[2]} C ${cx - 78} ${stationYs[2]}, ${cx - 78} ${stationYs[1]}, ${cx - 22} ${stationYs[1]}`}
         strokeDasharray="3 6"
         opacity=".7"
       />
       <path className="jr-head" d={`M ${cx - 32} ${stationYs[1] + 6} L ${cx - 20} ${stationYs[1]} L ${cx - 32} ${stationYs[1] - 6}`} opacity=".7" />
-      <text className="jr-note jr-note-v" x="24" y={(stationYs[1] + stationYs[2]) / 2}>
+      <text className="jr-note jr-note-v" x="30" y={(stationYs[1] + stationYs[2]) / 2}>
         Reviewed every 90 days
       </text>
     </svg>

@@ -1,4 +1,5 @@
-import PageIntro from '../components/PageIntro';
+import PageHero from '../components/PageHero';
+import Motion from '../components/Motion';
 import { pageMetadata } from '../../lib/site.mjs';
 
 export const metadata = pageMetadata({
@@ -10,9 +11,27 @@ export const metadata = pageMetadata({
 export default function Terms() {
   return (
     <main id="main">
-      <PageIntro eyebrow="Legal" title="Terms of use." />
-      <section className="content-page">
-        <div className="shell prose">
+      <Motion />
+      <span className="ig-spine" aria-hidden="true" data-spine />
+
+      <PageHero
+        eyebrow="Legal"
+        title="Terms of use."
+        lead="The terms for using this site, the participation pathways and venture intake."
+      />
+
+      <section
+        className="ig ig-sec ig-on-warm pat pat-warm pat-foot bridge-from bridge-from-forest-deep"
+        aria-label="Terms of use"
+      >
+        <div className="ig-shell ig-grid">
+          <div className="ig-rail" data-anim="rise">
+            <span className="ig-num">01</span>
+            <span className="ig-label">Terms of use</span>
+            <span className="ig-rule" aria-hidden="true" />
+          </div>
+
+          <div className="sv-legal" data-anim="rise">
           <p><strong>Effective Date:</strong> 24 September 2026 · Version 2026-09</p>
 
           <h2>Using this site</h2>
@@ -39,6 +58,7 @@ export default function Terms() {
           <p>
             These terms are governed by the laws of the Federal Republic of Nigeria.
           </p>
+          </div>
         </div>
       </section>
     </main>

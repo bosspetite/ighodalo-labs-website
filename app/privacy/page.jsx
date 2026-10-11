@@ -1,4 +1,5 @@
-import PageIntro from '../components/PageIntro';
+import PageHero from '../components/PageHero';
+import Motion from '../components/Motion';
 import { pageMetadata } from '../../lib/site.mjs';
 
 export const metadata = pageMetadata({
@@ -10,9 +11,27 @@ export const metadata = pageMetadata({
 export default function Privacy() {
   return (
     <main id="main">
-      <PageIntro eyebrow="Legal" title="Privacy policy." />
-      <section className="content-page">
-        <div className="shell prose">
+      <Motion />
+      <span className="ig-spine" aria-hidden="true" data-spine />
+
+      <PageHero
+        eyebrow="Legal"
+        title="Privacy policy."
+        lead="How Ighodalo Labs handles the information you share through this site, its forms and its enquiries."
+      />
+
+      <section
+        className="ig ig-sec ig-on-warm pat pat-warm pat-foot bridge-from bridge-from-forest-deep"
+        aria-label="Privacy policy"
+      >
+        <div className="ig-shell ig-grid">
+          <div className="ig-rail" data-anim="rise">
+            <span className="ig-num">01</span>
+            <span className="ig-label">Privacy policy</span>
+            <span className="ig-rule" aria-hidden="true" />
+          </div>
+
+          <div className="sv-legal" data-anim="rise">
           <p><strong>Effective Date:</strong> 24 September 2026 · Version 2026-09</p>
 
           <h2>Data controller</h2>
@@ -82,6 +101,7 @@ export default function Privacy() {
           <p>
             Submissions are protected through encryption in transit, server-side validation, private attachment storage, access controls and abuse protection mechanisms.
           </p>
+          </div>
         </div>
       </section>
     </main>

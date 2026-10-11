@@ -7,6 +7,7 @@ import useIntakeSubmission from '../../components/useIntakeSubmission';
 import {
   APPLICATION_PATHS,
   ATTACHMENT_ACCEPT,
+  ATTACHMENT_FIELD,
   ATTACHMENT_HINT,
   AVAILABILITY_OPTIONS as availabilityOptions,
   BUILDER_CAPABILITIES as builderCapabilities,
@@ -24,7 +25,8 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
   const [activePath, setActivePath] = useState(validatedPath);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
-  const [location, setLocation] = useState('');
+  const [city, setCity] = useState('');
+  const [country, setCountry] = useState('');
   const [links, setLinks] = useState('');
   const [consentToContact, setConsentToContact] = useState(false);
 
@@ -87,6 +89,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
 
   function handleSubmit(event) {
     event.preventDefault();
+    const location = [city.trim(), country.trim()].filter(Boolean).join(', ');
     const values = { path: activePath, fullName, email, location, links, consentToContact };
     if (activePath === 'founder') {
       Object.assign(values, { description, entryState: selectedEntryState, operatingContext, evidence });
@@ -773,18 +776,35 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
 
                 <div className="app-grid-2">
                   <div className="app-field-group">
-                    <label htmlFor="location">Location (optional)</label>
+                    <label htmlFor="country">Country (optional)</label>
                     <input
-                      id="location"
+                      id="country"
                       className="app-input"
                       type="text"
                       autoComplete="country-name"
-                      maxLength={160}
-                      placeholder="e.g. Lagos, Nigeria / Nairobi, Kenya / Remote"
-                      value={location}
-                      onChange={(e) => setLocation(e.target.value)}
+                      maxLength={80}
+                      placeholder="e.g. Nigeria"
+                      value={country}
+                      onChange={(e) => setCountry(e.target.value)}
                     />
                   </div>
+
+                  <div className="app-field-group">
+                    <label htmlFor="city">City (optional)</label>
+                    <input
+                      id="city"
+                      className="app-input"
+                      type="text"
+                      autoComplete="address-level2"
+                      maxLength={80}
+                      placeholder="e.g. Lagos"
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div className="app-grid-2">
 
                   <div className="app-field-group">
                     <label htmlFor="links">Website or relevant links (optional)</label>
@@ -803,8 +823,12 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
 
                 {/* Attachment */}
                 <div className="app-field-group">
-                  <label htmlFor="attachment">Supporting deck or notes (optional)</label>
-                  <p className="app-field-hint">{ATTACHMENT_HINT}</p>
+                  <label htmlFor="attachment">
+                    {(ATTACHMENT_FIELD[activePath] || ATTACHMENT_FIELD.founder).label}
+                  </label>
+                  <p className="app-field-hint">
+                    {(ATTACHMENT_FIELD[activePath] || ATTACHMENT_FIELD.founder).help} {ATTACHMENT_HINT}
+                  </p>
                   <input
                     id="attachment"
                     className={`app-input ${errors.attachment ? 'has-error' : ''}`}

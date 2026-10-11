@@ -94,6 +94,7 @@ export default function Header() {
         .brand-link {
           display: inline-flex;
           align-items: center;
+          min-height: 44px;
           text-decoration: none;
         }
 
@@ -241,6 +242,8 @@ export default function Header() {
             display: inline-flex;
             width: 100%;
             justify-content: space-between;
+            min-height: 48px;
+            align-items: center;
             margin-top: 20px;
           }
 
@@ -278,6 +281,7 @@ export default function Header() {
           }
 
           .mobile-nav-list a {
+            min-height: 48px;
             font-family: 'Space Grotesk', monospace, sans-serif;
             font-size: 15px;
             font-weight: 600;
@@ -322,9 +326,9 @@ export default function Header() {
           }
 
           .header-toggle-btn {
-            width: 36px;
-            height: 36px;
-            padding: 6px 8px;
+            width: 44px;
+            height: 44px;
+            padding: 8px 10px;
           }
         }
 

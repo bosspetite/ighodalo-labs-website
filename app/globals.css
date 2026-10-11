@@ -642,13 +642,12 @@ body{overflow-x:hidden}
   padding: 15px 26px;
   border-radius: 2px;
 }
-.ig-btn:hover { background: #cfa94c; gap: 14px; }
+.ig-btn:hover { background: #cfa94c; }
 .ig-ghost {
   color: inherit;
-  padding: 13px 0;
-  border-bottom: 1px solid currentColor;
+  padding: 13px 0 12px;
 }
-.ig-ghost:hover { gap: 14px; color: var(--color-accent); }
+.ig-ghost:hover { color: var(--color-accent); }
 .ig-on-warm .ig-ghost:hover, .ig-on-warm-sunk .ig-ghost:hover { color: var(--gold-on-warm); }
 .ig-cta-row {
   display: flex;
@@ -879,12 +878,17 @@ body{overflow-x:hidden}
 }
 
 /* ----------------------------------------------------- stage cards */
+/* Four stations, so the grid is told to be four wide, then two, then one.
+   auto-fit was leaving three on one row and an orphan underneath. */
 .sv-stages {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(214px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 1.4vw, 18px);
   margin-block: clamp(26px, 3.4vw, 40px);
 }
+/* when the cards end the section, the section padding is enough on its own */
+.sv-stages:last-child { margin-bottom: 0; }
+.jr:last-child { margin-bottom: 0; }
 .sv-stage {
   position: relative;
   display: flex;
@@ -1034,7 +1038,7 @@ body{overflow-x:hidden}
 .ig-sec:last-of-type { padding-bottom: clamp(60px, 7vw, 104px); }
 .ig-paths {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 1.4vw, 18px);
 }
 .ig-path {
@@ -1054,7 +1058,14 @@ body{overflow-x:hidden}
   box-shadow: 0 1px 2px rgba(24, 58, 55, 0.03);
   transition: box-shadow .3s ease, transform .3s ease;
 }
-.ig-on-warm .ig-path:hover { box-shadow: 0 10px 28px rgba(24, 58, 55, 0.07); transform: translateY(-2px); }
+@media (hover: hover) {
+  .ig-on-warm .ig-path:hover {
+    box-shadow: 0 12px 30px rgba(24, 58, 55, 0.09);
+    border-color: var(--rule-mid-warm);
+  }
+  .ig-on-warm .ig-path:hover .pic { transform: translateY(-3px) scale(1.08); }
+}
+.ig-path .pic { transition: transform var(--t-mid) var(--ease-out); }
 .ig-on-warm .ig-path h3 { color: var(--color-ink); }
 .ig-on-warm .ig-path p { color: var(--color-graphite); }
 .ig-on-warm .ig-path .pstat,
@@ -1158,14 +1169,24 @@ html.js-motion [data-hero-media] { opacity: 0; transform: translateY(24px); }
 @media (prefers-reduced-motion: reduce) { .il-slow { animation: none; } }
 
 /* --------------------------------------------------------- responsive */
+/* Below this the content column can no longer hold four cards side by side. */
+@media (max-width: 1240px) {
+  .sv-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 1080px) {
   .ig-grid { grid-template-columns: 1fr; gap: 22px; }
+  .ig-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ig-rail { flex-direction: row; align-items: center; gap: 14px; padding-top: 0; }
   .ig-rail .ig-rule { flex: 1; }
   .sv-split, .sv-anchor-grid { grid-template-columns: 1fr; }
   .hr-grid { grid-template-columns: 1fr; gap: 34px; align-items: start; }
   .hr-media { width: 100%; min-height: min(62vw, 420px); }
   .hr-copy { max-width: none; }
+}
+
+@media (max-width: 900px) {
+  .ig-paths { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
@@ -1183,8 +1204,8 @@ html.js-motion [data-hero-media] { opacity: 0; transform: translateY(24px); }
   .hr-strip li:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--rule-hair-dark); }
   .hr::before, .pat::before { background-size: 220px auto; }
   .sv-stages { grid-template-columns: 1fr; gap: 10px; }
+  .ig-paths { grid-template-columns: 1fr; }
   .sv-stage { padding: 20px; }
-  .ig-paths { grid-template-columns: 1fr; gap: 10px; }
   .ig-row { grid-template-columns: 26px minmax(0, 1fr); }
   .rmeta { grid-column: 2; padding-top: 8px; }
   .sv-review { grid-template-columns: 1fr; gap: 12px; }
@@ -1279,7 +1300,7 @@ html.js-motion [data-hero-media] { opacity: 0; transform: translateY(24px); }
 
 /* the taller stage card, used on How it works where the body is included */
 .sv-stage-b { margin: 0; font-size: 0.89rem; line-height: 1.6; color: var(--text-on-dark-muted); }
-.sv-stages-tall { grid-template-columns: repeat(auto-fit, minmax(238px, 1fr)); }
+
 
 /* ------------------------------------------------------- the three outcomes */
 .sv-decisions {
@@ -1324,7 +1345,7 @@ html.js-motion [data-hero-media] { opacity: 0; transform: translateY(24px); }
 .sv-gradwrap .il-node { fill: var(--color-accent); stroke: none; }
 
 /* ------------------------------------------------------- three pathways */
-.ig-paths-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
 
 /* ------------------------------------------------------- the contact form */
 .sv-formwrap { max-width: 720px; }
@@ -1360,7 +1381,7 @@ html.js-motion [data-hero-media] { opacity: 0; transform: translateY(24px); }
   color: var(--color-primary);
 }
 .jr svg { width: 100%; height: auto; display: block; }
-.jr .jr-tall { display: none; }
+.jr .jr-tall { display: none; max-width: 430px; margin-inline: auto; }
 
 .jr .il-node { fill: var(--surface-warm); stroke: var(--color-primary); }
 .jr .il-core { fill: var(--gold-on-warm); stroke: none; }
@@ -1369,20 +1390,20 @@ html.js-motion [data-hero-media] { opacity: 0; transform: translateY(24px); }
 .jr text { fill: var(--color-graphite); stroke: none; }
 .jr .jr-entry {
   font-family: var(--font-primary, 'Hanken Grotesk', system-ui, sans-serif);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   fill: var(--color-ink);
 }
 .jr .jr-name {
   font-family: var(--font-primary, 'Hanken Grotesk', system-ui, sans-serif);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 600;
   fill: var(--color-ink);
 }
 .jr .jr-sub {
   font-family: var(--font-secondary, 'Space Grotesk', system-ui, sans-serif);
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
   fill: var(--color-graphite);
 }
 .jr .jr-cap {
@@ -1402,13 +1423,221 @@ html.js-motion [data-hero-media] { opacity: 0; transform: translateY(24px); }
 }
 .jr .jr-head { stroke-width: 1.4; }
 
-@media (max-width: 900px) {
+@media (max-width: 1280px) {
   .jr .jr-wide { display: none; }
   .jr .jr-tall { display: block; }
-  .jr { margin-inline: -4px; }
-  .jr .jr-entry { font-size: 13.5px; }
+  .jr .jr-entry { font-size: 14px; }
   .jr .jr-name { font-size: 17px; }
   .jr .jr-sub { font-size: 11.5px; }
   .jr .jr-cap, .jr .jr-note { font-size: 10px; letter-spacing: .14em; }
   .jr .jr-note-v { writing-mode: vertical-rl; text-anchor: middle; }
+}
+
+@media (max-width: 760px) {
+  .jr { margin-inline: -4px; }
+}
+
+/* =====================================================================
+   Interaction.
+
+   Every interactive thing answers back: a link, a card, a row, a station.
+   Pointer devices get hover; touch devices get the same change on press,
+   because :hover on a phone sticks after the tap. Transitions are eased
+   and short enough to feel like a response rather than an animation.
+   ===================================================================== */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+  --t-mid: 320ms;
+}
+
+/* ---- the underline that draws itself under a text link -------------- */
+.ig-ghost {
+  position: relative;
+  border-bottom-color: transparent;
+}
+.ig-ghost::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: .32;
+  transform-origin: left;
+  transition: opacity var(--t-fast) var(--ease-out), transform var(--t-mid) var(--ease-out);
+}
+.ig-ghost > span:last-child {
+  transition: transform var(--t-mid) var(--ease-out);
+}
+@media (hover: hover) {
+  .ig-ghost:hover::after { opacity: 1; transform: scaleX(1.04); }
+  .ig-ghost:hover > span:last-child { transform: translateX(4px); }
+}
+.ig-ghost:focus-visible::after,
+.ig-ghost:active::after { opacity: 1; }
+.ig-ghost:active > span:last-child { transform: translateX(4px); }
+
+/* ---- the gold button ------------------------------------------------ */
+.ig-btn {
+  position: relative;
+  overflow: hidden;
+  transition: background-color var(--t-fast) var(--ease-out),
+              transform var(--t-fast) var(--ease-out),
+              box-shadow var(--t-mid) var(--ease-out);
+}
+.ig-btn > span:last-child { transition: transform var(--t-mid) var(--ease-out); }
+@media (hover: hover) {
+  .ig-btn:hover { box-shadow: 0 8px 22px rgba(184, 147, 63, 0.26); }
+  .ig-btn:hover > span:last-child { transform: translateX(4px); }
+}
+.ig-btn:active { box-shadow: none; }
+.ig-btn:active > span:last-child { transform: translateX(4px); }
+
+/* ---- stage cards ---------------------------------------------------- */
+.sv-stage {
+  transition: transform var(--t-mid) var(--ease-out),
+              box-shadow var(--t-mid) var(--ease-out),
+              background-color var(--t-mid) var(--ease-out);
+}
+.sv-stage .sv-stage-ic { transition: transform var(--t-mid) var(--ease-out); }
+@media (hover: hover) {
+  .sv-stage:hover {
+    background: var(--surface-forest-lift);
+    box-shadow: 0 14px 34px rgba(16, 45, 42, 0.18);
+  }
+  .sv-stage:hover .sv-stage-ic { transform: translateY(-3px) scale(1.08); }
+  .sv-stage:hover .sv-stage-o { color: #d8b45f; }
+}
+.sv-stage:active { background: var(--surface-forest-lift); }
+.sv-stage:active::after { transform: scaleX(1); }
+.sv-stage-o { transition: color var(--t-mid) var(--ease-out); }
+
+/* ---- capability rows ------------------------------------------------ */
+.ig-row {
+  transition: background-color var(--t-mid) var(--ease-out),
+              padding-left var(--t-mid) var(--ease-out);
+}
+.ig-row .ric { transition: transform var(--t-mid) var(--ease-out); }
+@media (hover: hover) {
+  .ig-row:hover { background: rgba(255, 255, 255, 0.55); padding-left: 10px; }
+  .ig-row:hover .ric { transform: translateX(2px); }
+}
+.ig-row:active { background: rgba(255, 255, 255, 0.55); }
+
+/* ---- the hero stations strip ---------------------------------------- */
+.hr-strip li { transition: background-color var(--t-mid) var(--ease-out); }
+.hr-strip li svg { transition: transform var(--t-mid) var(--ease-out); }
+@media (hover: hover) {
+  .hr-strip li:hover { background: rgba(245, 244, 241, 0.045); }
+  .hr-strip li:hover svg { transform: translateY(-2px); }
+}
+
+/* ---- photographs lift a little under the cursor --------------------- */
+.ig-card-media .ig-figure img,
+.sv-anchor-media img,
+.hr-media img {
+  transition: transform 900ms var(--ease-out);
+}
+@media (hover: hover) {
+  .ig-card-media:hover .ig-figure img,
+  .sv-anchor-media:hover img { transform: scale(1.035); }
+}
+
+/* ---- keyboard focus, everywhere ------------------------------------- */
+.ig a:focus-visible,
+.ig button:focus-visible,
+.jr a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ig-ghost::after,
+  .ig-ghost > span:last-child,
+  .ig-btn,
+  .ig-btn > span:last-child,
+  .sv-stage,
+  .sv-stage .sv-stage-ic,
+  .ig-row,
+  .ig-row .ric,
+  .hr-strip li,
+  .hr-strip li svg,
+  .ig-card-media .ig-figure img,
+  .sv-anchor-media img,
+  .hr-media img { transition: none; }
+}
+
+/* ------------------------------------------------- legal and apply pages */
+.sv-legal { max-width: 70ch; }
+.sv-legal > p:first-child {
+  font-family: var(--font-secondary, 'Space Grotesk', system-ui, sans-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-on-warm);
+  padding-bottom: clamp(18px, 2.4vw, 26px);
+  border-bottom: 1px solid var(--rule-mid-warm);
+  margin: 0 0 clamp(26px, 3.4vw, 38px);
+}
+.sv-legal > p:first-child strong { font-weight: 500; }
+.sv-legal h2 {
+  font-family: var(--font-primary, 'Hanken Grotesk', system-ui, sans-serif);
+  font-size: clamp(1.14rem, 1.5vw, 1.36rem);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--color-ink);
+  margin: clamp(32px, 4vw, 46px) 0 10px;
+  padding-top: clamp(16px, 2vw, 22px);
+  border-top: 1px solid var(--rule-hair-warm);
+}
+.sv-legal h2:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+.sv-legal h3 {
+  font-family: var(--font-primary, 'Hanken Grotesk', system-ui, sans-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 22px 0 8px;
+}
+.sv-legal p,
+.sv-legal li {
+  font-size: 0.97rem;
+  line-height: 1.72;
+  color: var(--color-graphite);
+}
+.sv-legal p { margin: 0 0 14px; }
+.sv-legal ul, .sv-legal ol { margin: 0 0 16px; padding-left: 20px; }
+.sv-legal li { margin-bottom: 7px; }
+.sv-legal a { color: var(--gold-on-warm); text-decoration: underline; text-underline-offset: 3px; }
+.sv-legal a:hover { color: var(--color-ink); }
+.sv-legal strong { color: var(--color-ink); font-weight: 600; }
+
+/* the status chip on an apply card */
+.ig-path .pstatus {
+  font-family: var(--font-secondary, 'Space Grotesk', system-ui, sans-serif);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-on-warm);
+  padding: 6px 10px;
+  border: 1px solid var(--rule-hair-warm);
+  border-radius: 2px;
+  align-self: flex-start;
+}
+.ig-on-forest-lift .ig-path .pstatus,
+.ig-on-forest-deep .ig-path .pstatus {
+  color: var(--color-accent);
+  border-color: var(--rule-hair-dark);
+}
+.sv-inline-link {
+  color: var(--gold-on-warm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sv-inline-link:hover { color: var(--color-ink); }
+
+@media (max-width: 760px) {
+  .sv-legal { max-width: none; }
 }

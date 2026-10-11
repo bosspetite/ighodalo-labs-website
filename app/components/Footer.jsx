@@ -72,6 +72,7 @@ export default function Footer() {
           color: #B8933F;
           text-decoration: none;
           display: inline-flex;
+          min-height: 44px;
           align-items: center;
           gap: 6px;
           transition: color 250ms ease;
@@ -103,7 +104,15 @@ export default function Footer() {
           font-size: 14px;
           color: rgba(245, 244, 241, 0.78);
           text-decoration: none;
-          transition: color 200ms ease;
+          display: inline-flex;
+          align-items: center;
+          /* a comfortable target for a thumb, without changing the rhythm */
+          min-height: 44px;
+          transition: color 200ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (hover: hover) {
+          .footer-nav-link:hover { transform: translateX(3px); }
         }
 
         .footer-nav-link:hover {
