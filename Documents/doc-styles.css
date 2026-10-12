@@ -1,4 +1,4 @@
-/* Ighodalo Labs document system — wired to the real design system tokens */
+/* Ighodalo Labs document system, wired to the real design system tokens */
 @import '../styles.css';
 
 .il{font-family:var(--font-display);color:var(--color-ink);line-height:var(--leading-body);font-size:16px;-webkit-font-smoothing:antialiased}
@@ -128,7 +128,7 @@ hr.sec{border:none;border-top:1px solid var(--color-border);margin:52px 0}
 
 .end-note{font-family:var(--font-accent);font-size:12px;color:var(--color-secondary-text);margin-top:16px}
 
-/* ---------- MyPropGuard document components ---------- */
+/* ---------- Long form document components ---------- */
 
 /* Core-promise band */
 .promise{background:var(--color-primary);color:var(--text-on-brand);border-radius:var(--radius-lg);padding:26px 30px;margin:22px 0;break-inside:avoid}

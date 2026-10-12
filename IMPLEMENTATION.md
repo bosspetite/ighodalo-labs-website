@@ -43,6 +43,8 @@ The older Website Brief and UI kit describe a startup factory, an Apply to Match
 - Unused design exploration components (`EvidenceShowcase`, `VenturePod`, `VenturePodImmersive`, `WhatHappensNext`, `BuildSequence`, `BuildersFirst`, `CapabilitiesInMotion`) remain in `app/components` and are not rendered.
 - `lib/supabase/server.ts` and the `@supabase/supabase-js` dependency are currently unused.
 
-## Repository cleanup flagged for later
+## Repository cleanup
 
-**CONFIDENTIAL:** `Documents/MyPropGuard Creative Brief.html` and `Documents/MyPropGuard Working Document.html` name a venture and contain internal material. They are excluded from deployment by `.vercelignore` and are not served, but they are still in the repository. Remove them from the repository, and from its history if the repository is or becomes shared, once the owner approves.
+**Done.** Two internal venture documents used to sit in `Documents/`. They were removed from the working tree, and the Git history was rewritten with `git filter-repo` so they are not recoverable from any past commit. See `Documents/CONFIDENTIAL-CLEANUP-REQUIRED.md` for the record of what was run and what it means for anyone holding an older clone.
+
+**Rule going forward:** internal or client working material does not belong in this repository, even excluded from deployment. `.vercelignore` stops a file being served; it does not stop it being read by anyone with repository access.
