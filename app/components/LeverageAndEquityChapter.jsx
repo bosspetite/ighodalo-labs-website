@@ -24,16 +24,18 @@ const CAPABILITIES = [
 /*
   The two examples the Company Profile cites, with the founder behind each one.
 
-  `photo` stays null until a real portrait exists. The Company Profile deck has
-  no picture of either founder, so neither is invented or substituted. Drop a
-  file into public/images/people/ and set the path here, and the portrait
-  replaces the monogram with no other change. Same pattern as the team page.
+  Neither founder has a portrait. The Company Profile deck does not contain one
+  and none is available, so none is invented or substituted. With no photo the
+  card drops the image column entirely and lets the figure carry it, because two
+  initial-only squares side by side read as missing assets rather than design.
+
+  Set `photo` to a file in public/images/people/ and the portrait column returns,
+  at the same size and treatment as the team page.
 */
 const PROOF = [
   {
     venture: 'Venture Library',
     founder: 'Christian Sada',
-    initials: 'CS',
     photo: null,
     span: '3 days',
     what: 'One builder and an AI assistant built and tested a working AI memory system.'
@@ -41,7 +43,6 @@ const PROOF = [
   {
     venture: 'Qualify Africa',
     founder: 'Shalom Sunny',
-    initials: 'SS',
     photo: null,
     span: '3 days',
     what: 'Concept to a working site, now carrying over 2,000 free listings.'
@@ -394,7 +395,7 @@ export default function LeverageAndEquityChapter() {
         */
         .leverage-proof-item {
           display: grid;
-          grid-template-columns: 150px minmax(0, 1fr);
+          grid-template-columns: minmax(0, 1fr);
           gap: 20px;
           align-items: start;
           background: #F5F4F1;
@@ -404,8 +405,16 @@ export default function LeverageAndEquityChapter() {
           min-width: 0;
         }
 
+        /* the image column exists only when there is an image to put in it */
+        .leverage-proof-item:has(.leverage-proof-badge) {
+          grid-template-columns: 150px minmax(0, 1fr);
+        }
+
         @media (max-width: 860px) {
-          .leverage-proof-item { grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
+          .leverage-proof-item:has(.leverage-proof-badge) {
+            grid-template-columns: 110px minmax(0, 1fr);
+            gap: 16px;
+          }
           .leverage-proof-badge { width: 110px; height: 110px; }
         }
 
@@ -422,14 +431,6 @@ export default function LeverageAndEquityChapter() {
         img.leverage-proof-badge {
           object-fit: cover;
           object-position: center 22%;
-        }
-
-        span.leverage-proof-badge {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font: 700 40px/1 'Space Grotesk', monospace, sans-serif;
-          letter-spacing: 0.04em;
         }
 
         .leverage-proof-founder {
@@ -734,7 +735,7 @@ export default function LeverageAndEquityChapter() {
           <div className="leverage-proof-grid">
             {PROOF.map((pr) => (
               <div key={pr.venture} className="leverage-proof-item">
-                {pr.photo ? (
+                {pr.photo && (
                   <img
                     className="leverage-proof-badge"
                     src={pr.photo}
@@ -743,8 +744,6 @@ export default function LeverageAndEquityChapter() {
                     height="150"
                     loading="lazy"
                   />
-                ) : (
-                  <span className="leverage-proof-badge" aria-hidden="true">{pr.initials}</span>
                 )}
                 <div>
                   <span className="leverage-proof-span">{pr.span}</span>
