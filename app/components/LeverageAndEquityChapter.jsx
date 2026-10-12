@@ -21,14 +21,28 @@ const CAPABILITIES = [
   'Build with fewer resources'
 ];
 
+/*
+  The two examples the Company Profile cites, with the founder behind each one.
+
+  `photo` stays null until a real portrait exists. The Company Profile deck has
+  no picture of either founder, so neither is invented or substituted. Drop a
+  file into public/images/people/ and set the path here, and the portrait
+  replaces the monogram with no other change. Same pattern as the team page.
+*/
 const PROOF = [
   {
     venture: 'Venture Library',
+    founder: 'Christian Sada',
+    initials: 'CS',
+    photo: null,
     span: '3 days',
     what: 'One builder and an AI assistant built and tested a working AI memory system.'
   },
   {
     venture: 'Qualify Africa',
+    founder: 'Shalom Sunny',
+    initials: 'SS',
+    photo: null,
     span: '3 days',
     what: 'Concept to a working site, now carrying over 2,000 free listings.'
   }
@@ -40,161 +54,140 @@ const SIGNALS = [
     tag: 'The AI Operating Layer',
     statement: 'Human judgment leads. AI accelerates the work.',
     caption:
-      'A person frames the question and a person decides what the answer means. AI only shortens the distance between the two.'
+      'A person frames the question and a person decides what the answer means. AI only shortens the distance between the two. Accountability never moves to the machine.'
   },
   {
     id: 'equity',
     tag: 'Builder Equity Credo',
     statement: 'Value creators share in the value they help create.',
     caption:
-      'The founder sets aside part of their own equity as a builder pool. Builders earn from it by contribution, not by title.'
+      'The founder sets aside part of their own equity as a builder pool. Builders earn from it by contribution, so ownership follows the work rather than the job title.'
   }
 ];
 
 /*
-  The two signal cards used to carry stock photographs. A photograph of a person
-  at a laptop cannot show who decides what, so both are now drawn figures that
-  state the model directly, in the deck's own visual language.
+  The two signal cards are drawn figures, not photographs. A photograph of a
+  person at a laptop cannot show who decides what.
+
+  They are deliberately different shapes. The first is a loop, because judgment
+  returns to the front and asks again. The second is a split, because the
+  founder divides something they already own. Giving them the same shape made
+  them read as the same diagram printed twice.
+
+  Both sit directly on the section ground. Boxing them in dark panels made them
+  look like images dropped onto the page instead of part of it.
 */
 function JudgmentLoopFigure() {
   const STAGES = [
     { x: 10, role: 'HUMAN', l1: 'Frames the', l2: 'question' },
-    { x: 148, role: 'AI', l1: 'Runs the work', l2: 'at speed' },
-    { x: 286, role: 'HUMAN', l1: 'Decides what', l2: 'it means' }
+    { x: 150, role: 'AI', l1: 'Runs the work', l2: 'at speed' },
+    { x: 290, role: 'HUMAN', l1: 'Decides what', l2: 'it means' }
   ];
 
   return (
     <svg
       className="sig-figure"
-      viewBox="0 0 400 190"
+      viewBox="0 0 400 180"
       preserveAspectRatio="xMidYMid meet"
       role="img"
-      aria-label="A three stage loop. A person frames the question, AI runs the work at speed, then a person decides what it means. The loop returns to the person, who asks a sharper question next time. Accountability stays with the person."
+      aria-label="A loop. A person frames the question, AI runs the work at speed, then a person decides what it means. An arc returns from the end back to the start, where the next question is asked more sharply."
     >
       {STAGES.map((s, i) => {
-        const centre = s.x + 52;
+        const centre = s.x + 48;
         const gold = s.role === 'AI';
         return (
           <g key={i}>
-            <text className="sig-idx" x={s.x} y={20}>
+            <text className="sig-idx" x={s.x} y={12}>
               {String(i + 1).padStart(2, '0')}
             </text>
             <rect
               className={gold ? 'sig-box-gold' : 'sig-box'}
               x={s.x}
-              y={30}
-              width={104}
-              height={50}
+              y={22}
+              width={96}
+              height={46}
               rx={2}
             />
             <text
               className={gold ? 'sig-role-dark' : 'sig-role'}
               x={centre}
-              y={60}
+              y={50}
               textAnchor="middle"
             >
               {s.role}
             </text>
-            <text className="sig-note" x={centre} y={102} textAnchor="middle">
+            <text className="sig-note" x={centre} y={90} textAnchor="middle">
               {s.l1}
             </text>
-            <text className="sig-note" x={centre} y={116} textAnchor="middle">
+            <text className="sig-note" x={centre} y={103} textAnchor="middle">
               {s.l2}
             </text>
           </g>
         );
       })}
 
-      {/* forward connectors */}
-      <path className="sig-flow" d="M 112 55 H 142" />
-      <polygon className="sig-arrow" points="146,55 139,51.5 139,58.5" />
-      <path className="sig-flow" d="M 250 55 H 280" />
-      <polygon className="sig-arrow" points="284,55 277,51.5 277,58.5" />
+      <path className="sig-flow" d="M 112 45 H 142" />
+      <polygon className="sig-arrow" points="146,45 139,41.5 139,48.5" />
+      <path className="sig-flow" d="M 252 45 H 282" />
+      <polygon className="sig-arrow" points="286,45 279,41.5 279,48.5" />
 
-      {/* the return loop: judgment re-enters at the front */}
-      <path className="sig-flow-loop" d="M 338 130 V 152 H 62 V 136" />
-      <polygon className="sig-arrow-gold" points="62,130 58.5,137 65.5,137" />
-      <text className="sig-loop-label" x={200} y={168} textAnchor="middle">
-        the next question is a sharper one
-      </text>
-
-      <line className="sig-rule" x1="0" y1="178" x2="400" y2="178" />
-      <text className="sig-foot" x={0} y={192}>
-        Accountability never moves to the machine.
+      {/*
+        The return arc runs outside the label columns, not through them. Its
+        legs sit at x=6 and x=394, clear of the centred captions beneath each
+        box, and it dips below them before coming back up.
+      */}
+      <path className="sig-loop" d="M 394 70 C 394 148, 6 148, 6 70" />
+      <polygon className="sig-arrow-gold" points="6,62 2,70 10,70" />
+      <text className="sig-loop-label" x={200} y={170} textAnchor="middle">
+        and the next question is a sharper one
       </text>
     </svg>
   );
 }
 
 function BuilderPoolFigure() {
-  const STAGES = [
-    { x: 10, role: 'BUILDER', l1: 'Brings real', l2: 'capability' },
-    { x: 148, role: null, l1: 'Set aside by', l2: 'the founder' },
-    { x: 286, role: 'OWNERSHIP', l1: 'Vests with', l2: 'contribution' }
-  ];
-
   return (
     <svg
       className="sig-figure"
-      viewBox="0 0 400 190"
+      viewBox="0 0 400 150"
       preserveAspectRatio="xMidYMid meet"
       role="img"
-      aria-label="A three stage flow. A builder brings real capability. The founder sets aside part of their own equity as a builder pool. Ownership vests with contribution. The founder keeps control throughout, and ownership follows contribution rather than title."
+      aria-label="A split. The founder's own equity divides in two. The larger part stays with the founder, who keeps control. The other part becomes a builder pool, which builders earn from by contribution and receive through vesting."
     >
-      {STAGES.map((s, i) => {
-        const centre = s.x + 52;
-        const gold = s.role === null;
-        return (
-          <g key={i}>
-            <text className="sig-idx" x={s.x} y={20}>
-              {String(i + 1).padStart(2, '0')}
-            </text>
-            <rect
-              className={gold ? 'sig-box-gold' : 'sig-box'}
-              x={s.x}
-              y={30}
-              width={104}
-              height={50}
-              rx={2}
-            />
-            {gold ? (
-              <>
-                <text className="sig-role-dark" x={centre} y={51} textAnchor="middle">
-                  BUILDER
-                </text>
-                <text className="sig-role-dark" x={centre} y={66} textAnchor="middle">
-                  POOL
-                </text>
-              </>
-            ) : (
-              <text className="sig-role" x={centre} y={60} textAnchor="middle">
-                {s.role}
-              </text>
-            )}
-            <text className="sig-note" x={centre} y={102} textAnchor="middle">
-              {s.l1}
-            </text>
-            <text className="sig-note" x={centre} y={116} textAnchor="middle">
-              {s.l2}
-            </text>
-          </g>
-        );
-      })}
-
-      <path className="sig-flow" d="M 112 55 H 142" />
-      <polygon className="sig-arrow" points="146,55 139,51.5 139,58.5" />
-      <path className="sig-flow" d="M 250 55 H 280" />
-      <polygon className="sig-arrow" points="284,55 277,51.5 277,58.5" />
-
-      {/* control does not change hands at any stage */}
-      <path className="sig-flow-loop" d="M 62 136 V 148 H 338 V 136" />
-      <text className="sig-loop-label" x={200} y={168} textAnchor="middle">
-        the founder keeps control throughout
+      <text className="sig-idx" x={6} y={12}>
+        THE FOUNDER&rsquo;S OWN EQUITY
       </text>
 
-      <line className="sig-rule" x1="0" y1="178" x2="400" y2="178" />
-      <text className="sig-foot" x={0} y={192}>
-        Ownership follows contribution, not title.
+      {/* the stem divides once */}
+      <path className="sig-flow" d="M 12 26 V 118" />
+
+      <path className="sig-flow" d="M 12 46 H 42" />
+      <polygon className="sig-arrow" points="46,46 39,42.5 39,49.5" />
+      <text className="sig-role" x={56} y={44}>
+        KEPT
+      </text>
+      <text className="sig-note" x={56} y={62}>
+        The founder keeps control
+      </text>
+
+      <path className="sig-flow" d="M 12 118 H 42" />
+      <polygon className="sig-arrow" points="46,118 39,114.5 39,121.5" />
+
+      <rect className="sig-box-gold" x="56" y="96" width="112" height="44" rx={2} />
+      <text className="sig-role-dark" x={112} y={114} textAnchor="middle">
+        BUILDER
+      </text>
+      <text className="sig-role-dark" x={112} y={130} textAnchor="middle">
+        POOL
+      </text>
+
+      <path className="sig-flow" d="M 172 118 H 202" />
+      <polygon className="sig-arrow" points="206,118 199,114.5 199,121.5" />
+      <text className="sig-note" x={216} y={114}>
+        Earned by contribution
+      </text>
+      <text className="sig-note" x={216} y={128}>
+        Released by vesting
       </text>
     </svg>
   );
@@ -394,7 +387,61 @@ export default function LeverageAndEquityChapter() {
           .leverage-proof-grid { grid-template-columns: 1fr; gap: 26px; }
         }
 
+        /*
+          Same badge box as the builder cards on the team page: 150px, contained
+          in a padded card, so a face here reads at the same weight as a face
+          there. A founder without a portrait shows the monogram instead.
+        */
+        .leverage-proof-item {
+          display: grid;
+          grid-template-columns: 150px minmax(0, 1fr);
+          gap: 20px;
+          align-items: start;
+          background: #F5F4F1;
+          border: 1px solid rgba(24, 58, 55, 0.14);
+          border-radius: 2px;
+          padding: 20px;
+          min-width: 0;
+        }
+
+        @media (max-width: 860px) {
+          .leverage-proof-item { grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
+          .leverage-proof-badge { width: 110px; height: 110px; }
+        }
+
+        .leverage-proof-badge {
+          display: block;
+          width: 150px;
+          height: 150px;
+          border-radius: 2px;
+          background: #183A37;
+          color: #C9A54E;
+          flex-shrink: 0;
+        }
+
+        img.leverage-proof-badge {
+          object-fit: cover;
+          object-position: center 22%;
+        }
+
+        span.leverage-proof-badge {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font: 700 40px/1 'Space Grotesk', monospace, sans-serif;
+          letter-spacing: 0.04em;
+        }
+
+        .leverage-proof-founder {
+          display: block;
+          margin: 0 0 10px;
+          font-size: 14px;
+          line-height: 1.4;
+          color: #4A5052;
+        }
+
         .leverage-proof-span {
+          display: block;
           font-family: 'Hanken Grotesk', -apple-system, sans-serif;
           font-size: clamp(34px, 3.8vw, 48px);
           font-weight: 700;
@@ -530,18 +577,18 @@ export default function LeverageAndEquityChapter() {
         .leverage-card {
           display: flex;
           flex-direction: column;
-          gap: 20px;
+          gap: 22px;
         }
 
+        /*
+          No panel. The figure is drawn straight onto the section ground, the
+          way the deck does it. Boxing it in forest made two heavy slabs sit on
+          top of a light section instead of belonging to it.
+        */
         .leverage-figure {
-          position: relative;
           width: 100%;
-          max-width: 440px;
-          padding: 22px 20px 20px;
-          border-radius: 3px;
-          background: #183A37;
-          --gold-text: #C9A54E;
-          border: 1px solid rgba(24, 58, 55, 0.12);
+          padding-top: 20px;
+          border-top: 1px solid rgba(24, 58, 55, 0.16);
         }
 
         .sig-figure {
@@ -551,20 +598,24 @@ export default function LeverageAndEquityChapter() {
           overflow: visible;
         }
 
-        .sig-box { fill: none; stroke: rgba(245, 244, 241, 0.44); stroke-width: 1; }
-        .sig-box-gold { fill: #B8933F; stroke: none; }
-        .sig-flow { fill: none; stroke: rgba(245, 244, 241, 0.44); stroke-width: 1; }
-        .sig-flow-loop { fill: none; stroke: rgba(201, 165, 78, 0.62); stroke-width: 1; stroke-dasharray: 3 4; }
-        .sig-arrow { fill: rgba(245, 244, 241, 0.52); }
-        .sig-arrow-gold { fill: #C9A54E; }
-        .sig-rule { stroke: rgba(245, 244, 241, 0.16); stroke-width: 1; }
+        /*
+          Strokes carry meaning here, so they clear 3:1 against #EDEBE6.
+          Forest at 0.60 gives 3.47:1. Anything lighter failed.
+        */
+        .sig-box { fill: none; stroke: rgba(24, 58, 55, 0.6); stroke-width: 1; }
+        .sig-box-gold { fill: #B8933F; stroke: rgba(24, 58, 55, 0.6); stroke-width: 1; }
+        .sig-flow { fill: none; stroke: rgba(24, 58, 55, 0.6); stroke-width: 1; }
+        .sig-loop { fill: none; stroke: #7A5F1E; stroke-width: 1.25; stroke-dasharray: 4 4; }
+        .sig-arrow { fill: rgba(24, 58, 55, 0.78); }
+        .sig-arrow-gold { fill: #7A5F1E; }
+        .sig-rule { stroke: rgba(24, 58, 55, 0.16); stroke-width: 1; }
 
         .sig-idx {
           font-family: 'Space Grotesk', monospace, sans-serif;
           font-size: 9.5px;
           font-weight: 700;
           letter-spacing: 0.14em;
-          fill: #C9A54E;
+          fill: #7A5F1E;
         }
 
         .sig-role {
@@ -572,7 +623,7 @@ export default function LeverageAndEquityChapter() {
           font-size: 12px;
           font-weight: 700;
           letter-spacing: 0.1em;
-          fill: #F5F4F1;
+          fill: #183A37;
         }
 
         .sig-role-dark {
@@ -586,19 +637,19 @@ export default function LeverageAndEquityChapter() {
         .sig-note {
           font-family: 'Hanken Grotesk', Arial, sans-serif;
           font-size: 10.5px;
-          fill: rgba(245, 244, 241, 0.84);
+          fill: #4A5052;
         }
 
         .sig-loop-label {
           font-family: 'Hanken Grotesk', Arial, sans-serif;
-          font-size: 10px;
-          fill: #C9A54E;
+          font-size: 10.5px;
+          fill: #7A5F1E;
         }
 
         .sig-foot {
           font-family: 'Hanken Grotesk', Arial, sans-serif;
           font-size: 10px;
-          fill: rgba(245, 244, 241, 0.62);
+          fill: #4A5052;
         }
 
         .leverage-caption {
@@ -612,8 +663,8 @@ export default function LeverageAndEquityChapter() {
           display: flex;
           flex-direction: column;
           gap: 10px;
-          padding-top: 16px;
-          border-top: 1px solid rgba(24, 58, 55, 0.18);
+          padding-top: 18px;
+          border-top: 2px solid rgba(24, 58, 55, 0.28);
         }
 
         .leverage-signal-tag {
@@ -683,9 +734,24 @@ export default function LeverageAndEquityChapter() {
           <div className="leverage-proof-grid">
             {PROOF.map((pr) => (
               <div key={pr.venture} className="leverage-proof-item">
-                <span className="leverage-proof-span">{pr.span}</span>
-                <h3 className="leverage-proof-venture">{pr.venture}</h3>
-                <p className="leverage-proof-what">{pr.what}</p>
+                {pr.photo ? (
+                  <img
+                    className="leverage-proof-badge"
+                    src={pr.photo}
+                    alt={pr.founder}
+                    width="150"
+                    height="150"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span className="leverage-proof-badge" aria-hidden="true">{pr.initials}</span>
+                )}
+                <div>
+                  <span className="leverage-proof-span">{pr.span}</span>
+                  <h3 className="leverage-proof-venture">{pr.venture}</h3>
+                  <span className="leverage-proof-founder">{pr.founder}</span>
+                  <p className="leverage-proof-what">{pr.what}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -741,14 +807,14 @@ export default function LeverageAndEquityChapter() {
             const Figure = FIGURES[s.id];
             return (
               <article key={s.id} className="leverage-card">
-                <div className="leverage-figure">
-                  <Figure />
-                </div>
-
                 <div className="leverage-copy">
                   <span className="leverage-signal-tag">{s.tag}</span>
                   <h3 className="leverage-statement">{s.statement}</h3>
                   <p className="leverage-caption">{s.caption}</p>
+                </div>
+
+                <div className="leverage-figure">
+                  <Figure />
                 </div>
               </article>
             );

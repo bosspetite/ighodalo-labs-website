@@ -282,6 +282,132 @@ export default function About() {
           margin: 0;
         }
 
+        /*
+          From the Company Profile: the long-term north star and how the studio
+          is funded. Both were missing from the site entirely, which left the
+          About page describing how the studio works but not where it is going
+          or who pays for it.
+        */
+        .about-horizon {
+          display: grid;
+          grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+          gap: clamp(28px, 4vw, 56px);
+          align-items: start;
+          padding-top: 36px;
+          margin-bottom: 48px;
+          border-top: 2px solid rgba(245, 244, 241, 0.28);
+        }
+
+        @media (max-width: 860px) {
+          .about-horizon { grid-template-columns: 1fr; gap: 24px; }
+        }
+
+        .about-horizon-kicker {
+          display: block;
+          margin-bottom: 14px;
+          font: 700 11.5px/1 'Space Grotesk', monospace, sans-serif;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #C9A54E;
+        }
+
+        .about-horizon-figure {
+          font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+          font-size: clamp(52px, 6vw, 76px);
+          font-weight: 700;
+          line-height: 0.95;
+          letter-spacing: -0.045em;
+          color: #C9A54E;
+          font-variant-numeric: tabular-nums;
+        }
+
+        .about-horizon-lead {
+          margin: 14px 0 0;
+          font-size: clamp(17px, 1.5vw, 21px);
+          line-height: 1.45;
+          font-weight: 600;
+          letter-spacing: -0.015em;
+          color: #F5F4F1;
+        }
+
+        .about-horizon-caveat {
+          margin: 12px 0 0;
+          font-size: 15px;
+          line-height: 1.6;
+          color: rgba(245, 244, 241, 0.74);
+        }
+
+        .about-horizon-list {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1px;
+          background: rgba(245, 244, 241, 0.16);
+          border: 1px solid rgba(245, 244, 241, 0.16);
+        }
+
+        @media (max-width: 620px) {
+          .about-horizon-list { grid-template-columns: 1fr; }
+        }
+
+        .about-horizon-list li {
+          background: #183A37;
+          padding: 15px 18px;
+          font-size: 14.5px;
+          line-height: 1.5;
+          color: rgba(245, 244, 241, 0.88);
+          min-height: 56px;
+          display: flex;
+          align-items: center;
+        }
+
+        .about-funding {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1px;
+          background: rgba(245, 244, 241, 0.16);
+          border: 1px solid rgba(245, 244, 241, 0.16);
+          margin-bottom: 56px;
+        }
+
+        @media (max-width: 860px) {
+          .about-funding { grid-template-columns: 1fr; }
+        }
+
+        .about-funding-cell {
+          background: #183A37;
+          padding: 24px 22px 26px;
+          display: flex;
+          flex-direction: column;
+          gap: 9px;
+          min-width: 0;
+        }
+
+        .about-funding-label {
+          font: 700 10.5px/1 'Space Grotesk', monospace, sans-serif;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #C9A54E;
+        }
+
+        .about-funding-head {
+          font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+          font-size: 18px;
+          font-weight: 700;
+          line-height: 1.3;
+          letter-spacing: -0.02em;
+          color: #F5F4F1;
+        }
+
+        .about-funding-text {
+          margin: 0;
+          font-size: 14.5px;
+          line-height: 1.6;
+          color: rgba(245, 244, 241, 0.82);
+        }
+
         .about-cta-row {
           text-align: center;
         }
@@ -426,6 +552,58 @@ export default function About() {
               <p className="about-practice-text">
                 We are not a generic software agency, a charity programme, or an advisory-only incubator. We do not require every venture to be an AI company, and we do not promise that every venture succeeds. We bring structure and hands-on execution to the serious work of company building.
               </p>
+            </div>
+
+            <div className="about-horizon">
+              <div>
+                <span className="about-horizon-kicker">The long term north star</span>
+                <span className="about-horizon-figure">100,000</span>
+                <p className="about-horizon-lead">
+                  Infrastructure capable of giving 100,000 African ventures a fair chance to prove themselves
+                  at the same time.
+                </p>
+                <p className="about-horizon-caveat">
+                  Not 100,000 full time consulting engagements. That number is only reachable as infrastructure.
+                </p>
+              </div>
+
+              <ul className="about-horizon-list">
+                <li>Shared infrastructure is reused</li>
+                <li>Early venture assessment becomes repeatable</li>
+                <li>Builders move through real companies</li>
+                <li>Partners expand capacity</li>
+                <li>Human support goes where judgment matters most</li>
+                <li>Learning compounds across ventures</li>
+              </ul>
+            </div>
+
+            <div className="about-funding">
+              <div className="about-funding-cell">
+                <span className="about-funding-label">How the studio is funded</span>
+                <span className="about-funding-head">Bootstrapped so far.</span>
+                <p className="about-funding-text">
+                  Self funded to this point. Funding partners are the intended main source as the studio grows:
+                  governments, foundations, corporates and private capital partners.
+                </p>
+              </div>
+
+              <div className="about-funding-cell">
+                <span className="about-funding-label">How we are paid</span>
+                <span className="about-funding-head">We only win when the companies win.</span>
+                <p className="about-funding-text">
+                  No traditional consultant fees. Equity participation on selected engagements instead, with terms
+                  depending on the venture stage and the level of support.
+                </p>
+              </div>
+
+              <div className="about-funding-cell">
+                <span className="about-funding-label">What partners do not receive</span>
+                <span className="about-funding-head">The ventures stay independent.</span>
+                <p className="about-funding-text">
+                  No automatic ownership, no automatic investment rights, and no control over whether a venture
+                  ships, iterates or stops. Those decisions stay with the founder and the studio.
+                </p>
+              </div>
             </div>
 
             <div className="about-cta-row">

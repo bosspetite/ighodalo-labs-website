@@ -149,6 +149,30 @@ export default function EconomicDignityChapter() {
           margin: 0;
         }
 
+        /*
+          The Company Profile opens on a specific person before it makes the
+          argument. Without her the dignity claim is abstract, which is how this
+          section used to read. Her story is the deck's own, kept in its words.
+        */
+        .dignity-story {
+          margin: 0 0 24px;
+          padding: 2px 0 2px 20px;
+          border-left: 2px solid #C9A54E;
+        }
+
+        .dignity-story p {
+          margin: 0 0 10px;
+          font-family: 'Hanken Grotesk', Arial, -apple-system, sans-serif;
+          font-size: clamp(16px, 1.25vw, 19px);
+          line-height: 1.6;
+          color: #F5F4F1;
+        }
+
+        .dignity-story p:last-child {
+          margin-bottom: 0;
+          color: rgba(245, 244, 241, 0.86);
+        }
+
         .narrative-p {
           font-family: 'Hanken Grotesk', Arial, -apple-system, sans-serif;
           font-size: clamp(16px, 1.2vw, 18.5px);
@@ -275,6 +299,16 @@ export default function EconomicDignityChapter() {
         {/* Narrative & Real African Production/Commerce Photography */}
         <div className="dignity-grid">
           <div className="narrative-stack">
+            <div className="dignity-story">
+              <p>
+                In Ibadan, a young woman works at a restaurant seven days a week for 30,000 naira a month.
+                She wants to leave. Leaving means losing the little income she has.
+              </p>
+              <p>
+                Her deeper problem is that she believes she has nowhere else to go.
+              </p>
+            </div>
+
             <h3 className="dignity-subhead">
               Economic dignity means meaningful economic choice.
             </h3>
