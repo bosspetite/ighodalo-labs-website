@@ -1,0 +1,311 @@
+import Link from 'next/link';
+import PageIntro from '../components/PageIntro';
+import PageSection from '../components/PageSection';
+import ClosingCTA from '../components/ClosingCTA';
+import { pageMetadata } from '../../lib/site.mjs';
+import { CORE_TEAM, BUILDERS } from '../../lib/studio-content.mjs';
+
+const ORDERED_BUILDERS = [
+  ...BUILDERS.filter((b) => b.photo),
+  ...BUILDERS.filter((b) => !b.photo)
+];
+
+export const metadata = pageMetadata({
+  title: 'Team',
+  description:
+    'A lean core plus the Builders Network. Desmond Aghughu leads Ighodalo Labs as Studio Lead. Everyone else supports through the Builders Network, matched to what each venture needs.',
+  path: '/team'
+});
+
+export default function Team() {
+  return (
+    <main id="main">
+      <PageIntro eyebrow="Team" title="A lean core, plus the Builders Network.">
+        <p>
+          Today the core team is one person. Everyone else supports through the Builders Network, matched to
+          what each venture needs. We grow the core only as real capacity grows.
+        </p>
+      </PageIntro>
+
+      <PageSection
+        ground="milk"
+        eyebrow="The core"
+        title="Who runs the studio."
+        lead="The core owns standards, coordination, shared infrastructure, governance support and the venture reviews."
+      >
+        <style>{`
+          .tm-core {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: clamp(24px, 4vw, 48px);
+            align-items: start;
+            padding-top: 4px;
+          }
+
+          @media (max-width: 640px) {
+            .tm-core { grid-template-columns: 1fr; gap: 24px; }
+            .tm-avatar { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+          }
+
+          .tm-avatar-img {
+            object-fit: cover;
+            display: block;
+          }
+
+          .tm-avatar {
+            width: 260px;
+            height: 260px;
+            border-radius: 2px;
+            background: #183A37;
+            color: #C9A54E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font: 700 68px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.04em;
+          }
+
+          .tm-core-name {
+            margin: 0;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: clamp(26px, 2.8vw, 34px);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--pg-heading);
+          }
+
+          .tm-core-role {
+            margin: 8px 0 0;
+            font: 700 12px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+          }
+
+          .tm-core-bio {
+            margin: 18px 0 0;
+            max-width: 560px;
+            font-size: 16px;
+            line-height: 1.65;
+            color: var(--pg-body);
+          }
+
+          .tm-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(24px, 4vw, 48px);
+            margin-top: clamp(40px, 5vw, 60px);
+            padding-top: 28px;
+            border-top: 1px solid var(--pg-hair);
+          }
+
+          @media (max-width: 760px) {
+            .tm-split { grid-template-columns: 1fr; gap: 24px; }
+          }
+
+          .tm-split h3 {
+            margin: 0 0 10px;
+            font: 700 11.5px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+          }
+
+          .tm-split p {
+            margin: 0;
+            font-size: 15.5px;
+            line-height: 1.64;
+            color: var(--pg-body);
+          }
+        `}</style>
+
+        {CORE_TEAM.map((p) => (
+          <div key={p.name} className="tm-core">
+            {p.photo ? (
+                <img className="tm-avatar tm-avatar-img" src={p.photo} alt={p.name} width="260" height="260" loading="eager" />
+            ) : (
+              <div className="tm-avatar" aria-hidden="true">{p.initials}</div>
+            )}
+            <div>
+              <h3 className="tm-core-name">{p.name}</h3>
+              <p className="tm-core-role">{p.role}</p>
+              <p className="tm-core-bio">{p.bio}</p>
+            </div>
+          </div>
+        ))}
+
+        <div className="tm-split">
+          <div>
+            <h3>The core owns</h3>
+            <p>Standards, coordination, shared infrastructure, governance support and venture reviews.</p>
+          </div>
+          <div>
+            <h3>The Builders Network brings</h3>
+            <p>Specialist execution for each venture, matched to the constraint in front of it.</p>
+          </div>
+        </div>
+      </PageSection>
+
+      <PageSection
+        ground="warm"
+        eyebrow="Builders"
+        title="Some of the builders working with us."
+        lead="Real ventures are where builders develop real judgement. The network is open now."
+      >
+        <style>{`
+          .tm-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+          }
+
+          @media (max-width: 960px) {
+            .tm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+          }
+
+          @media (max-width: 680px) {
+            .tm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          }
+
+          @media (max-width: 420px) {
+            .tm-grid { grid-template-columns: 1fr; }
+          }
+
+          .tm-builder {
+            background: var(--pg-card);
+            border: 1px solid var(--pg-hair);
+            border-radius: 2px;
+            padding: 22px 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-width: 0;
+          }
+
+          .tm-badge-img {
+            object-fit: cover;
+            object-position: center 22%;
+          }
+
+          /* photo and monogram share one box so the grid stays even */
+          .tm-badge {
+            display: block;
+            width: 150px;
+            height: 150px;
+            border-radius: 2px;
+            background: #183A37;
+            color: #C9A54E;
+            flex-shrink: 0;
+          }
+
+          span.tm-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font: 700 40px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.04em;
+          }
+
+          .tm-builder-copy {
+            min-width: 0;
+          }
+
+          .tm-builder-name {
+            margin: 0;
+            min-height: 2.6em;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: 16.5px;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -0.015em;
+            color: var(--pg-heading);
+          }
+
+          .tm-builder-role {
+            margin: 5px 0 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--pg-body);
+          }
+
+          .tm-cta-row {
+            margin-top: 34px;
+            padding-top: 26px;
+            border-top: 1px solid var(--pg-hair);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+          }
+
+          .tm-cta-row p {
+            margin: 0;
+            font-size: 15.5px;
+            line-height: 1.6;
+            color: var(--pg-body);
+            max-width: 540px;
+          }
+
+          .tm-cta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 14px 26px;
+            background: #183A37;
+            color: #F5F4F1;
+            border: 1px solid #183A37;
+            border-radius: 2px;
+            font: 600 13px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background-color 250ms ease, color 250ms ease;
+          }
+
+          .tm-cta-link:hover {
+            background: #B8933F;
+            color: #102C2B;
+            border-color: #B8933F;
+          }
+        `}</style>
+
+        <div className="tm-grid">
+          {ORDERED_BUILDERS.map((b) => (
+            <article key={b.name} className="tm-builder">
+              {b.photo ? (
+                <img className="tm-badge tm-badge-img" src={b.photo} alt={b.name} width="150" height="150" loading="lazy" />
+              ) : (
+                <span className="tm-badge" aria-hidden="true">{b.initials}</span>
+              )}
+              <div className="tm-builder-copy">
+                <h3 className="tm-builder-name">{b.name}</h3>
+                <p className="tm-builder-role">{b.role}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="tm-cta-row">
+          <p>
+            Builders can join the network now. When a venture needs what you bring, we may invite you into
+            its Venture Pod.
+          </p>
+          <Link className="tm-cta-link" href="/builders">
+            <span>About the Builders Network</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </PageSection>
+
+      <ClosingCTA
+        eyebrow="Build with us"
+        title="Want to build real companies?"
+        body="The Builders Network is open today. Bring hands on capability and we will match you to the ventures that need it."
+        primaryHref="/apply/start?path=builder"
+        primaryLabel="Join the Builders Network"
+      />
+    </main>
+  );
+}

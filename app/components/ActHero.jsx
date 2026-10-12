@@ -753,7 +753,7 @@ export default function ActHero() {
           <div className="institutional-header-row">
             <p className="institutional-kicker">02 // The Studio</p>
             <h2 className="institutional-main-statement">
-              We work with founders to build companies. We do not replace them.
+              We work with founders to build companies.
             </h2>
           </div>
 

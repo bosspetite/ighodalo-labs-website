@@ -26,7 +26,7 @@ export default function About() {
     <main id="main">
       <style>{`
         .about-editorial-page {
-          background-color: #FFFFFF;
+          background-color: #F5F4F1;
           color: var(--black, #1C1C1C);
           width: 100%;
           overflow-x: hidden;
@@ -51,7 +51,7 @@ export default function About() {
           font: 500 12px/1.2 'Space Grotesk', sans-serif;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
           margin: 0 0 32px;
         }
 
@@ -71,7 +71,7 @@ export default function About() {
         }
 
         .about-credo-line.accent {
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
         }
 
         /* Economic Dignity Detail */
@@ -113,6 +113,7 @@ export default function About() {
           padding: 0;
           height: clamp(360px, 50vh, 580px);
           background: #183A37;
+          --gold-text: #C9A54E;
           overflow: hidden;
         }
 
@@ -125,7 +126,7 @@ export default function About() {
         /* Builders First Section */
         .about-builders-section {
           padding: 120px 0 130px;
-          background-color: #FFFFFF;
+          background-color: #EDEBE6;
           border-bottom: 1px solid var(--line, #E2E0DA);
         }
 
@@ -148,7 +149,7 @@ export default function About() {
           font: 500 12px/1.2 'Space Grotesk', sans-serif;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
           margin: 0 0 14px;
         }
 
@@ -180,7 +181,7 @@ export default function About() {
         }
 
         .about-builder-item {
-          background: #FAF9F6;
+          background: #F5F4F1;
           border-left: 3px solid var(--gold, #B8933F);
           padding: 20px 24px;
           display: flex;
@@ -190,7 +191,7 @@ export default function About() {
 
         .about-builder-idx {
           font: 700 13px/1 'Space Grotesk', sans-serif;
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
         }
 
         .about-builder-label {
@@ -200,7 +201,9 @@ export default function About() {
 
         /* Operating Principles (Unboxed Editorial Columns) */
         .about-system-section {
-          background-color: var(--warm, #F5F4F1);
+          background-color: #183A37;
+          --gold-text: #C9A54E;
+          color: #F5F4F1;
           padding: 130px 0 140px;
         }
 
@@ -222,7 +225,7 @@ export default function About() {
           display: flex;
           flex-direction: column;
           gap: 16px;
-          border-top: 2px solid var(--line, #E2E0DA);
+          border-top: 2px solid rgba(245, 244, 241, 0.32);
           padding-top: 28px;
         }
 
@@ -230,28 +233,28 @@ export default function About() {
           font: 600 11px/1 'Space Grotesk', sans-serif;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
         }
 
         .about-pillar-title {
           font: 700 22px/1.2 'Hanken Grotesk', sans-serif;
-          color: var(--forest, #183A37);
+          color: #F5F4F1;
           margin: 0;
         }
 
         .about-pillar-text {
           font-size: 15px;
           line-height: 1.65;
-          color: var(--graphite, #3B3F46);
+          color: rgba(245, 244, 241, 0.80);
           margin: 0;
         }
 
         /* What This Means in Practice (Editorial Close) */
         .about-practice-box {
-          background: #FFFFFF;
+          background: #F5F4F1;
           border-radius: 4px;
           padding: 48px;
-          box-shadow: 0 4px 24px rgba(24, 58, 55, 0.04);
+          border: 1px solid rgba(245, 244, 241, 0.16);
           display: grid;
           grid-template-columns: 240px 1fr;
           gap: 48px;
@@ -288,18 +291,22 @@ export default function About() {
           align-items: center;
           justify-content: center;
           padding: 18px 36px;
-          background: var(--forest, #183A37);
-          color: #FFFFFF;
+          background: #B8933F;
+          color: #102C2B;
+          border: 1px solid #B8933F;
           font: 600 14px/1 'Space Grotesk', sans-serif;
           letter-spacing: 0.08em;
           text-transform: uppercase;
           text-decoration: none;
           border-radius: 3px;
-          transition: background 0.2s ease, transform 0.15s ease;
+          transition: background 0.2s ease, color 0.2s ease,
+                      border-color 0.2s ease, transform 0.15s ease;
         }
 
         .about-cta-btn:hover {
-          background: #244d48;
+          background: #F5F4F1;
+          color: #183A37;
+          border-color: #F5F4F1;
           transform: translateY(-1px);
         }
       `}</style>
@@ -310,7 +317,10 @@ export default function About() {
           title="We build and strengthen companies."
         >
           <p>
-            Ighodalo Labs is an AI-native, builders-first venture studio. We work with founders; we do not replace them. We bring founders, builders, infrastructure, specialists, and execution together around what a particular company needs. Capital can be one pathway for a venture where the evidence supports it, not something every venture is promised.
+            Ighodalo Labs is an AI-native, builders-first venture studio based in Ibadan, Nigeria. It works with
+            founders to build and strengthen real companies, bringing builders, expertise, shared infrastructure
+            and execution around whatever a particular company needs. Capital is one pathway where the evidence
+            supports it, not a promise to every venture.
           </p>
         </PageIntro>
 
@@ -341,7 +351,7 @@ export default function About() {
         {/* Photographic Spread */}
         <figure className="about-photo-spread">
           <Image
-            src="/images/nigeria-carousel-03.jpg"
+            src="/images/about-studio-session.jpg"
             alt="Collaborative session of African business operators and founders working in Lagos"
             fill
             priority

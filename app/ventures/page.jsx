@@ -1,0 +1,431 @@
+import PageIntro from '../components/PageIntro';
+import PageSection from '../components/PageSection';
+import ClosingCTA from '../components/ClosingCTA';
+import { pageMetadata } from '../../lib/site.mjs';
+import { VENTURES, POD_SKILLS, POD_EXAMPLES } from '../../lib/studio-content.mjs';
+
+export const metadata = pageMetadata({
+  title: 'Ventures',
+  description:
+    'Nine ventures currently in Build with Ighodalo Labs, from premium home cleaning in Ibadan to an AI memory for companies. Founders lead. The studio builds around them.',
+  path: '/ventures'
+});
+
+export default function Ventures() {
+  return (
+    <main id="main">
+      <PageIntro eyebrow="Ventures" title="Nine companies, in Build.">
+        <p>
+          We are testing the system on real ventures before opening the doors wider. Founders lead their
+          companies. Ighodalo Labs builds the capability around them.
+        </p>
+      </PageIntro>
+
+      <PageSection
+        ground="milk"
+        eyebrow="The portfolio"
+        title="Proof before scale."
+        lead="Every venture below is in Build: capability assembled, evidence being gathered. Each one is reviewed at least every 90 days."
+      >
+        <style>{`
+          .vg-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1px;
+            background: var(--pg-hair);
+            border-top: 1px solid var(--pg-hair);
+            border-left: 1px solid var(--pg-hair);
+          }
+
+          @media (max-width: 1000px) {
+            .vg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          }
+
+          @media (max-width: 640px) {
+            .vg-grid { grid-template-columns: 1fr; }
+          }
+
+          .vg-card {
+            background: var(--pg-card);
+            padding: 30px 28px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+          }
+
+          .vg-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 14px;
+          }
+
+          .vg-name {
+            margin: 0;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--pg-heading);
+            min-width: 0;
+          }
+
+          .vg-stage {
+            flex-shrink: 0;
+            font: 700 10px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+            border: 1px solid rgba(184, 147, 63, 0.5);
+            border-radius: 2px;
+            padding: 5px 8px;
+          }
+
+          .vg-founder-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+          }
+
+          .vg-founder-photo {
+            width: 34px;
+            height: 34px;
+            border-radius: 2px;
+            object-fit: cover;
+            display: block;
+            flex-shrink: 0;
+          }
+
+          .vg-founder {
+            margin: 0;
+            font: 600 11.5px/1.3 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: rgba(24, 58, 55, 0.72);
+          }
+
+          .vg-tagline {
+            margin: 4px 0 0;
+            font-family: 'Hanken Grotesk', Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--pg-heading);
+          }
+
+          .vg-summary {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--pg-body);
+          }
+
+          .vg-more {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--pg-hair);
+          }
+
+          .vg-more-q {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 36px;
+            cursor: pointer;
+            list-style: none;
+            font: 600 11.5px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+            transition: color 200ms ease;
+          }
+
+          .vg-more-q::-webkit-details-marker { display: none; }
+          .vg-more-q::marker { content: ''; }
+
+          .vg-more-q:hover { color: var(--pg-heading); }
+
+          .vg-more-q:focus-visible {
+            outline: 2px solid #B8933F;
+            outline-offset: 3px;
+            border-radius: 2px;
+          }
+
+          .vg-sign {
+            position: relative;
+            flex-shrink: 0;
+            width: 12px;
+            height: 12px;
+          }
+
+          .vg-sign::before,
+          .vg-sign::after {
+            content: '';
+            position: absolute;
+            background: currentColor;
+            transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+          }
+
+          .vg-sign::before { left: 0; top: 5px; width: 12px; height: 2px; }
+          .vg-sign::after { left: 5px; top: 0; width: 2px; height: 12px; }
+
+          .vg-more[open] .vg-sign::after {
+            transform: rotate(90deg);
+            opacity: 0;
+          }
+
+          .vg-detail {
+            margin: 12px 0 2px;
+            font-size: 14px;
+            line-height: 1.62;
+            color: var(--pg-body);
+          }
+
+          @media (prefers-reduced-motion: no-preference) {
+            .vg-more[open] .vg-detail {
+              animation: vg-reveal 320ms cubic-bezier(0.16, 1, 0.3, 1);
+            }
+          }
+
+          @keyframes vg-reveal {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: none; }
+          }
+        `}</style>
+
+        <div className="vg-grid">
+          {VENTURES.map((v) => (
+            <article key={v.slug} className="vg-card">
+              <div className="vg-top">
+                <h3 className="vg-name">{v.name}</h3>
+                <span className="vg-stage">{v.stage}</span>
+              </div>
+              <div className="vg-founder-row">
+                {v.founderPhoto && (
+                  <img className="vg-founder-photo" src={v.founderPhoto} alt={v.founder} width="34" height="34" loading="lazy" />
+                )}
+                <p className="vg-founder">{v.founder}</p>
+              </div>
+              <p className="vg-tagline">{v.tagline}</p>
+              <p className="vg-summary">{v.summary}</p>
+              <details className="vg-more">
+                <summary className="vg-more-q">
+                  <span>What the studio did</span>
+                  <span className="vg-sign" aria-hidden="true" />
+                </summary>
+                <p className="vg-detail">{v.detail}</p>
+              </details>
+            </article>
+          ))}
+        </div>
+      </PageSection>
+
+      <PageSection
+        ground="warm"
+        eyebrow="How a Pod is shaped"
+        title="Different company. Different constraint. Different Pod."
+        lead="A Venture Pod is a multidisciplinary execution unit. Its composition changes with the work, drawing only the capabilities a company needs at that time."
+      >
+        <style>{`
+          .vg-flow {
+            border-top: 2px solid var(--pg-rule);
+            margin-bottom: clamp(44px, 5vw, 64px);
+          }
+
+          .vg-flow-head,
+          .vg-flow-row {
+            display: grid;
+            grid-template-columns: 0.9fr 1fr 1.3fr 1fr;
+            gap: clamp(16px, 2.4vw, 32px);
+          }
+
+          .vg-flow-head {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--pg-hair);
+          }
+
+          .vg-flow-head span {
+            font: 700 10.5px/1.3 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+          }
+
+          .vg-flow-row {
+            padding: 22px 0;
+            border-bottom: 1px solid var(--pg-hair);
+            align-items: start;
+          }
+
+          @media (max-width: 860px) {
+            .vg-flow-head { display: none; }
+            .vg-flow-row { grid-template-columns: 1fr; gap: 10px; }
+            .vg-flow-cell:nth-child(2)::before { content: 'What is stopping it'; }
+            .vg-flow-cell:nth-child(3)::before { content: 'So the Pod brings'; }
+            .vg-flow-cell:nth-child(4)::before { content: 'The goal'; }
+            .vg-flow-cell:nth-child(n+2)::before {
+              display: block;
+              margin-bottom: 4px;
+              font: 700 10px/1.3 'Space Grotesk', monospace, sans-serif;
+              letter-spacing: 0.12em;
+              text-transform: uppercase;
+              color: var(--gold-text);
+            }
+          }
+
+          .vg-flow-venture {
+            display: block;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--pg-heading);
+          }
+
+          .vg-flow-context {
+            display: block;
+            margin-top: 4px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--pg-body);
+          }
+
+          .vg-flow-constraint,
+          .vg-flow-goal {
+            margin: 0;
+            font-size: 15.5px;
+            line-height: 1.55;
+          }
+
+          .vg-flow-constraint { color: var(--pg-body); }
+
+          .vg-flow-goal {
+            color: var(--pg-heading);
+            font-weight: 600;
+          }
+
+          .vg-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+          }
+
+          .vg-chips li {
+            padding: 6px 11px;
+            border: 1px solid rgba(24, 58, 55, 0.22);
+            border-radius: 2px;
+            background: var(--pg-card);
+            font: 600 12px/1 'Space Grotesk', monospace, sans-serif;
+            color: var(--pg-heading);
+          }
+
+          .vg-flow-note {
+            margin: 14px 0 0;
+            font: 600 10.5px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(24, 58, 55, 0.7);
+          }
+
+          .vg-pool-tag {
+            display: block;
+            margin-bottom: 16px;
+            font: 700 11.5px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+          }
+
+          .vg-skills {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1px;
+            background: var(--pg-hair);
+            border: 1px solid var(--pg-hair);
+          }
+
+          @media (max-width: 860px) {
+            .vg-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          }
+
+          .vg-skill {
+            background: var(--pg-card);
+            padding: 20px 18px;
+            font: 600 13.5px/1.35 'Space Grotesk', monospace, sans-serif;
+            color: var(--pg-heading);
+            min-height: 66px;
+            display: flex;
+            align-items: center;
+          }
+
+          .vg-note {
+            margin: 26px 0 0;
+            font-size: 15px;
+            line-height: 1.62;
+            color: var(--pg-body);
+            max-width: 720px;
+          }
+        `}</style>
+
+        {/* constraint -> capability -> goal, the way a Pod is actually assembled */}
+        <div className="vg-flow">
+          <div className="vg-flow-head">
+            <span>The venture</span>
+            <span>What is stopping it</span>
+            <span>So the Pod brings</span>
+            <span>The goal</span>
+          </div>
+
+          {POD_EXAMPLES.map((e) => (
+            <div key={e.venture} className="vg-flow-row">
+              <div className="vg-flow-cell">
+                <strong className="vg-flow-venture">{e.venture}</strong>
+                <span className="vg-flow-context">{e.context}</span>
+              </div>
+              <div className="vg-flow-cell">
+                <p className="vg-flow-constraint">{e.constraint}</p>
+              </div>
+              <div className="vg-flow-cell">
+                <ul className="vg-chips">
+                  {e.brings.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="vg-flow-cell">
+                <p className="vg-flow-goal">{e.goal}</p>
+              </div>
+            </div>
+          ))}
+          <p className="vg-flow-note">Illustrative.</p>
+        </div>
+
+        <div className="vg-pool">
+          <span className="vg-pool-tag">Drawn from twelve capabilities</span>
+          <div className="vg-skills">
+            {POD_SKILLS.map((s) => (
+              <span key={s} className="vg-skill">{s}</span>
+            ))}
+          </div>
+          <p className="vg-note">
+            Pods also bring resources, not only people: equipment, ad budget, print and software, where that is
+            what the company is actually short of.
+          </p>
+        </div>
+      </PageSection>
+
+      <ClosingCTA
+        eyebrow="The next company"
+        title="Think your company belongs here?"
+        body="Founder intake reopens in January 2027. Register your interest now and we will be in touch when it opens."
+      />
+    </main>
+  );
+}

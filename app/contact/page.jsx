@@ -90,7 +90,7 @@ export default function Contact() {
             font: 600 11px/1 'Space Grotesk', sans-serif;
             letter-spacing: 0.16em;
             text-transform: uppercase;
-            color: var(--gold, #B8933F);
+            color: var(--gold-text, #7A5F1E);
           }
 
           .contact-email-link {
@@ -108,7 +108,7 @@ export default function Contact() {
           }
 
           .contact-email-link:hover {
-            color: var(--gold, #B8933F);
+            color: var(--gold-text, #7A5F1E);
           }
 
           .contact-email-arrow {
@@ -185,7 +185,7 @@ export default function Contact() {
           }
 
           .contact-action-link:hover {
-            color: var(--gold, #B8933F);
+            color: var(--gold-text, #7A5F1E);
           }
         `}</style>
 

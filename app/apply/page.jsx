@@ -98,7 +98,7 @@ export default function Apply() {
           .apply-path-idx {
             font: 600 12px/1 'Space Grotesk', sans-serif;
             letter-spacing: 0.14em;
-            color: var(--gold, #B8933F);
+            color: var(--gold-text, #7A5F1E);
           }
           .apply-path-title {
             font: 700 24px/1.15 'Hanken Grotesk', sans-serif;
@@ -115,16 +115,37 @@ export default function Apply() {
             font-size: 13px;
             line-height: 1.5;
             color: var(--forest, #183A37);
-            background: #FAF9F6;
+            background: #FFFFFF;
             border-left: 2px solid var(--gold, #B8933F);
             padding: 8px 12px;
             margin: 0;
           }
+          .apply-path-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 18px;
+            font: 600 11px/1 'Space Grotesk', sans-serif;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-text, #7A5F1E);
+          }
+
+          .apply-path-status::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold, #B8933F);
+            flex-shrink: 0;
+          }
+
           .apply-path-footer {
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding-top: 16px;
+            margin-top: 18px;
             border-top: 1px solid var(--line, #E2E0DA);
             font: 600 13px/1 'Space Grotesk', sans-serif;
             color: var(--forest, #183A37);
@@ -142,6 +163,7 @@ export default function Apply() {
                 <h2 className="apply-path-title">{item.title}</h2>
                 <p className="apply-path-summary">{item.summary}</p>
                 <p className="apply-path-highlight">{item.highlight}</p>
+                <span className="apply-path-status">{item.status}</span>
               </div>
               <div className="apply-path-footer">
                 <span>{item.action}</span>

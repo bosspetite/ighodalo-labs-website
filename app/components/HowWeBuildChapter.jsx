@@ -15,35 +15,35 @@ const DISCIPLINES = [
     num: '01',
     title: 'Product & Engineering',
     desc: 'Software development, cloud architecture, and systems engineering built to ship reliably in African markets.',
-    photo: '/images/engineering-workstation-pair.jpg'
+    photo: '/images/capability-engineering.jpg'
   },
   {
     id: 'strategy',
     num: '02',
     title: 'Strategy & Commercial Design',
     desc: 'Commercial design, unit economics, and defensibility built around real customer demand and distribution.',
-    photo: '/images/commercial-unit-economics.jpg'
+    photo: '/images/capability-strategy.jpg'
   },
   {
     id: 'ai',
     num: '03',
     title: 'AI Systems & Automation',
     desc: 'Applied machine intelligence and workflow automation that increase execution speed while human judgment leads.',
-    photo: '/images/ai-telemetry-analytics.jpg'
+    photo: '/images/capability-ai-systems.jpg'
   },
   {
     id: 'operations',
     num: '04',
     title: 'Operations & Governance',
     desc: 'Company formation, governance, banking setup, and compliance runbooks to build institutional durability.',
-    photo: '/images/industrial-prototyping-session.jpg'
+    photo: '/images/capability-governance.jpg'
   },
   {
     id: 'distribution',
     num: '05',
     title: 'Distribution & Traction',
     desc: 'Customer discovery, commercial partnerships, and distribution loops that prove real market traction.',
-    photo: '/images/product-interface-design.jpg'
+    photo: '/images/capability-distribution.jpg'
   }
 ];
 
@@ -117,7 +117,7 @@ export default function HowWeBuildChapter() {
           font-weight: 700;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
           margin-bottom: 24px;
           display: block;
         }
@@ -214,7 +214,7 @@ export default function HowWeBuildChapter() {
           font-family: 'Space Grotesk', monospace, sans-serif;
           font-size: 12.5px;
           font-weight: 700;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
           letter-spacing: 0.06em;
         }
 
@@ -260,6 +260,7 @@ export default function HowWeBuildChapter() {
           aspect-ratio: 16 / 10;
           overflow: hidden;
           background: #183A37;
+          --gold-text: #C9A54E;
           border-radius: 4px;
           border: 1px solid rgba(24, 58, 55, 0.1);
           box-shadow: 0 12px 36px rgba(24, 58, 55, 0.08);
@@ -332,12 +333,13 @@ export default function HowWeBuildChapter() {
         }
 
         .how-router-link:hover {
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
         }
 
         .how-router-link:hover::after {
           transform: scaleX(1.08);
           background: #183A37;
+          --gold-text: #C9A54E;
         }
 
         .how-router-link .cta-arrow {
@@ -404,7 +406,7 @@ export default function HowWeBuildChapter() {
         </div>
 
         <div className="how-router-row">
-          <Link href="/how-it-works" className="how-router-link">
+          <Link href="/how-it-works#entry-states" className="how-router-link">
             <span>Explore our methodology</span>
             <span className="cta-arrow" aria-hidden="true">→</span>
           </Link>

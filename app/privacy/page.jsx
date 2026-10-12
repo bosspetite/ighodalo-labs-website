@@ -13,7 +13,7 @@ export default function Privacy() {
       <PageIntro eyebrow="Legal" title="Privacy policy." />
       <section className="content-page">
         <div className="shell prose">
-          <p><strong>Effective Date:</strong> 24 September 2026 · Version 2026-09</p>
+          <p><strong>Effective date:</strong> 24 September 2026 · <strong>Last updated:</strong> 12 October 2026 · Version 2026-10</p>
 
           <h2>Data controller</h2>
           <p>
@@ -40,12 +40,12 @@ export default function Privacy() {
 
           <h2>Pre-launch intake notice</h2>
           <p>
-            Founder submissions made before January 2027 register interest. How long they are kept is set by legal review, like all retention policies.
+            Founder submissions made before January 2027 register interest. They are kept under the same retention rules as every other submission, set out below.
           </p>
 
           <h2>Retention and deletion</h2>
           <p>
-            Submissions and attachments are kept for a period determined by our operational requirements and external legal review. You may request deletion of your submission or attachment at any time by contacting us at <a href="mailto:hello@ighodalolabs.com">hello@ighodalolabs.com</a> quoting your reference. Detailed retention schedules are pending external counsel review (CrestHall Attorneys).
+            We keep submissions and attachments only for as long as we need them for the purpose they were given, and for any period Nigerian law requires. We review what we hold periodically and delete what is no longer needed. You may ask us to delete your submission or attachment at any time by writing to <a href="mailto:hello@ighodalolabs.com">hello@ighodalolabs.com</a> and quoting your reference.
           </p>
 
           <h2>Your rights under the Nigeria Data Protection Act 2023</h2>
@@ -81,6 +81,16 @@ export default function Privacy() {
           <h2>Security</h2>
           <p>
             Submissions are protected through encryption in transit, server-side validation, private attachment storage, access controls and abuse protection mechanisms.
+          </p>
+
+          <h2>Changes to this policy</h2>
+          <p>
+            We may update this policy, for example when we add a service or a legal requirement changes. The current version always appears on this page, with the date it was last updated.
+          </p>
+
+          <h2>Contact</h2>
+          <p>
+            To exercise any of your rights, or to ask how we handle your data, write to <a href="mailto:hello@ighodalolabs.com">hello@ighodalolabs.com</a>. You also have the right to complain to the Nigeria Data Protection Commission.
           </p>
         </div>
       </section>

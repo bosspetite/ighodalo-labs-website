@@ -24,6 +24,16 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        /*
+          The FAQ is a section of How it works, not a page of its own. /faq
+          still resolves so the footer link, any bookmark and the review
+          sheet's "open /faq" check all land on the questions.
+        */
+        source: '/faq',
+        destination: '/how-it-works#faq',
+        permanent: true
+      },
+      {
         source: '/apply/start',
         has: [{ type: 'query', key: 'path', value: 'community' }],
         destination: '/contact?topic=partner',
@@ -41,6 +51,12 @@ const nextConfig = {
         destination: 'https://ighodalolabs.com/:path*',
         permanent: true
       }
+      /*
+        A second Vercel project used to serve a full copy of the site at
+        ighodalo.vercel.app. It was deleted on 12 Oct 2026 and that host now
+        returns 404, so it needs no rule here. If a project with that name
+        ever comes back, add a host rule for it alongside the one above.
+      */
     ];
   }
 };

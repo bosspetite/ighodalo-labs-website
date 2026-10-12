@@ -6,9 +6,11 @@ export default function HowItWorksCTA() {
     <section className="hiw-cta-section" aria-label="Build with Ighodalo Labs">
       <style>{`
         .hiw-cta-section {
-          background-color: var(--white, #FFFFFF);
+          background-color: #183A37;
+          --gold-text: #C9A54E;
+          color: #F5F4F1;
           padding: 130px 0 140px;
-          border-top: 1px solid var(--line, #E2E0DA);
+          border-top: 1px solid rgba(245, 244, 241, 0.12);
           position: relative;
         }
 
@@ -30,21 +32,21 @@ export default function HowItWorksCTA() {
           font: 500 12px/1.2 'Space Grotesk', sans-serif;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
           margin: 0;
         }
 
         .hiw-cta-headline {
           font: 700 clamp(40px, 5.2vw, 68px)/1.04 'Hanken Grotesk', sans-serif;
           letter-spacing: -0.04em;
-          color: var(--forest, #183A37);
+          color: #F5F4F1;
           margin: 0;
         }
 
         .hiw-cta-support {
           font-size: clamp(17px, 2vw, 20px);
           line-height: 1.6;
-          color: var(--graphite, #3B3F46);
+          color: rgba(245, 244, 241, 0.88);
           margin: 0;
           max-width: 620px;
         }
@@ -62,25 +64,29 @@ export default function HowItWorksCTA() {
           align-items: center;
           justify-content: center;
           padding: 16px 32px;
-          background: var(--forest, #183A37);
-          color: #FFFFFF;
+          background: #B8933F;
+          color: #102C2B;
+          border: 1px solid #B8933F;
           font: 600 14px/1 'Space Grotesk', sans-serif;
           letter-spacing: 0.04em;
           text-transform: uppercase;
           text-decoration: none;
           border-radius: 2px;
-          transition: background-color 0.2s ease, transform 0.2s ease;
+          transition: background-color 0.2s ease, color 0.2s ease,
+                      border-color 0.2s ease, transform 0.2s ease;
         }
 
         .hiw-cta-btn:hover {
-          background: #244d48;
+          background: #F5F4F1;
+          color: #183A37;
+          border-color: #F5F4F1;
           transform: translateY(-1px);
         }
 
         .hiw-cta-link {
           font: 600 14px/1 'Space Grotesk', sans-serif;
           letter-spacing: 0.04em;
-          color: var(--forest, #183A37);
+          color: #F5F4F1;
           text-decoration: none;
           display: inline-flex;
           align-items: center;
@@ -89,7 +95,7 @@ export default function HowItWorksCTA() {
         }
 
         .hiw-cta-link:hover {
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
         }
 
         @media (max-width: 600px) {

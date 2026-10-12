@@ -65,6 +65,7 @@ export default function EconomicDignityChapter() {
       <style>{`
         .dignity-section {
           background: #102C2B;
+          --gold-text: #C9A54E;
           color: #F5F4F1;
           padding: clamp(80px, 9vw, 130px) 0;
           position: relative;
@@ -81,7 +82,7 @@ export default function EconomicDignityChapter() {
           font-weight: 700;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
           margin-bottom: clamp(24px, 3.5vw, 36px);
           display: block;
         }
@@ -113,7 +114,7 @@ export default function EconomicDignityChapter() {
         }
 
         .credo-gold {
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
           font-style: normal;
         }
 
@@ -166,7 +167,7 @@ export default function EconomicDignityChapter() {
           font-weight: 700;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
           text-decoration: none;
           position: relative;
           padding-bottom: 4px;
@@ -221,7 +222,8 @@ export default function EconomicDignityChapter() {
           width: 100%;
           aspect-ratio: 16 / 10;
           overflow: hidden;
-          background: #0B201F;
+          background: #102C2B;
+          --gold-text: #C9A54E;
           border-radius: 4px;
           border: 1px solid rgba(184, 147, 63, 0.2);
           box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
@@ -291,8 +293,8 @@ export default function EconomicDignityChapter() {
             <div className="real-economy-frame">
               <img
                 ref={photoRef}
-                src="/images/governance-boardroom-session.jpg"
-                alt="Institutional governance and company building"
+                src="/images/dignity-economic-choice.jpg"
+                alt="A professional with the standing to choose her own next move"
                 className="real-economy-img"
               />
             </div>

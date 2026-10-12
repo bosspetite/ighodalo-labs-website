@@ -115,3 +115,82 @@ correct) and `product-interface-design.jpg` (a screen, no people).
 Removed: the seven AI generated files listed under Retired above, plus
 `next-company-tech-team.jpg`'s predecessor. They were unreferenced by any
 page, and the handoff bars synthetic people from the site.
+
+
+## 2026-10-11 — Homepage and About photography refresh
+
+Every live image slot now holds a distinct photograph. No image is used twice.
+All subjects are Black / African. Source: Pexels (Pexels Licence — free for
+commercial use, no attribution required, no model release implied).
+
+| File | Pexels ID | Slot | Subject |
+|---|---|---|---|
+| capability-engineering.jpg | 9301508 | How We Build 01 — Product & Engineering | Developer at a workstation |
+| capability-strategy.jpg | 9432625 | How We Build 02 — Strategy & Commercial Design | Two operators over a business plan and unit charts |
+| capability-ai-systems.jpg | 8204353 | How We Build 03 — AI Systems & Automation | Analyst reading live dashboards |
+| capability-governance.jpg | 8730980 | How We Build 04 — Operations & Governance | Signing and reviewing formal documents |
+| capability-distribution.jpg | 5934215 | How We Build 05 — Distribution & Traction | Small-business owner serving her own market |
+| role-founders.jpg | 5955103 | People — Founders | Founder portrait |
+| role-builders.jpg | 33176070 | People — Builders Network | Builder at a development workstation |
+| role-architects.jpg | 7792860 | People — Venture Architects | Practitioner at a live planning wall |
+| role-pods.jpg | 9430878 | People — Venture Pods | Multidisciplinary squad around one table |
+| dignity-economic-choice.jpg | 8547396 | Economic Dignity | Professional with the standing to choose |
+| about-studio-session.jpg | 9490623 | About — photographic spread | Working session over one laptop |
+
+All files delivered at 1800px on the long edge, cropped to the aspect ratio of
+the frame they sit in, progressive JPEG, quality 86.
+
+### Retired from live use
+`engineering-workstation-pair.jpg`, `commercial-unit-economics.jpg`,
+`ai-telemetry-analytics.jpg`, `industrial-prototyping-session.jpg`,
+`product-interface-design.jpg`, `nigeria-carousel-01.jpg`,
+`next-company-technology.jpg`, `lagos-team.jpg`, `nigeria-carousel-03.jpg`,
+`studio-whiteboard-strategy.jpg`, `governance-boardroom-session.jpg`.
+Files retained on disk; still referenced only by archived components.
+
+
+## 2026-10-11 (second pass) — photography re-cast for visual variety
+
+First pass gave every slot a unique file but the images still resembled each
+other: four were "person at a desk with monitors", four were head-and-shoulders
+portraits, three were "people around a table with papers". Re-cast so no two
+images share a register.
+
+| File | Pexels ID | Register | Slot |
+|---|---|---|---|
+| capability-engineering.jpg | 8276196 | Macro detail — hands on a keyboard | How We Build 01 |
+| capability-strategy.jpg | 9490635 | Overhead flat-lay — plan and charts | How We Build 02 |
+| capability-ai-systems.jpg | 6466141 | Infrastructure, no people | How We Build 03 |
+| capability-governance.jpg | 8550500 | Wide formal meeting room | How We Build 04 |
+| capability-distribution.jpg | 6995138 | Doorstep handover, goods reaching a customer | How We Build 05 |
+| role-founders.jpg | 38499729 | Full body, outdoors, street | People — Founders |
+| role-builders.jpg | 12903349 | Side light at a monitor | People — Builders Network |
+| role-architects.jpg | 8123827 | Senior practitioner at a whiteboard | People — Venture Architects |
+| role-pods.jpg | 9430878 | Standing huddle over one table | People — Venture Pods |
+| dignity-economic-choice.jpg | 8297146 | Figure at a window, open outlook | Economic Dignity |
+| about-studio-session.jpg | 9301262 | Wide workspace interior | About |
+
+All Black / African subjects. Pexels Licence (commercial use, no attribution
+required). 1800px long edge, cropped to each frame's aspect, quality 86.
+
+### 2026-10-11 late revision
+`capability-distribution.jpg` and `dignity-economic-choice.jpg` replaced on
+review. Distribution is now a doorstep handover (Pexels 6995138), which reads
+as goods reaching a customer rather than a market stall. Economic Dignity is
+now a figure at a window above the city (Pexels 8297146), which reads as
+standing and outlook rather than labour.
+
+### 2026-10-12
+`leverage-ai-judgment.jpg` and `leverage-builder-equity.jpg` were both
+removed from the site and deleted from this folder.
+
+Both sat on the two signal cards in the Leverage section. A photograph of a
+person at a laptop cannot show who decides what, and neither image carried the
+idea it was captioned with. They are replaced by two drawn figures built in the
+component itself: a three stage loop for "Human judgment leads. AI accelerates
+the work.", and a three stage flow for the builder equity credo. Both are
+inline SVG, so there is no file to licence, nothing to download on the page,
+and the text inside them stays searchable and readable to a screen reader.
+
+The rule this sets: where a section states a model rather than a mood, draw the
+model. Keep photography for the places that genuinely show people at work.

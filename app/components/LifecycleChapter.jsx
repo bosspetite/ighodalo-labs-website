@@ -34,10 +34,10 @@ const STAGES = [
 
 export default function LifecycleChapter() {
   const [activeIdx, setActiveIdx] = useState(0);
-  const activeStage = STAGES[activeIdx];
   const sectionRef = useRef(null);
   const headlineRef = useRef(null);
-  const visualRef = useRef(null);
+  const flowRef = useRef(null);
+  const evidenceRef = useRef(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -61,34 +61,76 @@ export default function LifecycleChapter() {
           }
         );
       }
+
+      if (flowRef.current) {
+        const rail = flowRef.current.querySelector('.flow-rail');
+        const stages = flowRef.current.querySelectorAll('.flow-stage');
+
+        if (rail) {
+          gsap.fromTo(
+            rail,
+            { scaleX: 0, transformOrigin: 'left center' },
+            {
+              scaleX: 1,
+              duration: 1,
+              ease: 'power2.inOut',
+              scrollTrigger: {
+                trigger: flowRef.current,
+                start: 'top 82%',
+                toggleActions: 'play none none none'
+              }
+            }
+          );
+        }
+
+        if (stages.length) {
+          gsap.fromTo(
+            stages,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              stagger: 0.1,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: flowRef.current,
+                start: 'top 82%',
+                toggleActions: 'play none none none'
+              }
+            }
+          );
+        }
+      }
+
+      if (evidenceRef.current) {
+        gsap.fromTo(
+          evidenceRef.current,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: evidenceRef.current,
+              start: 'top 88%',
+              toggleActions: 'play none none none'
+            }
+          }
+        );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
-
-  useEffect(() => {
-    if (!visualRef.current) return;
-    const planes = visualRef.current.querySelectorAll('.arch-plane');
-    const seams = visualRef.current.querySelectorAll('.arch-seam');
-
-    gsap.fromTo(
-      planes,
-      { opacity: 0, scale: 0.94, y: 14 },
-      { opacity: 1, scale: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power2.out' }
-    );
-
-    gsap.fromTo(
-      seams,
-      { opacity: 0, scaleY: 0.3, transformOrigin: 'center center' },
-      { opacity: 1, scaleY: 1, duration: 0.55, ease: 'power2.inOut', delay: 0.1 }
-    );
-  }, [activeIdx]);
 
   return (
     <section ref={sectionRef} className="lifecycle-section" aria-label="Studio Lifecycle">
       <style>{`
         .lifecycle-section {
           background: #183A37;
+          --gold-text: #C9A54E;
           color: #F5F4F1;
           padding: clamp(80px, 10vw, 140px) 0;
           position: relative;
@@ -105,7 +147,7 @@ export default function LifecycleChapter() {
           font-weight: 700;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
           margin-bottom: 24px;
           display: block;
         }
@@ -130,154 +172,201 @@ export default function LifecycleChapter() {
           margin: 0 0 clamp(44px, 5vw, 64px);
         }
 
-        /* 2-Column Responsive Layout */
-        .lifecycle-grid {
+        /* Lifecycle flow — Company Profile, slide 11 */
+        .lifecycle-flow {
+          position: relative;
           display: grid;
-          grid-template-columns: 1.15fr 0.85fr;
-          gap: clamp(36px, 5vw, 72px);
-          align-items: center;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: clamp(20px, 2.6vw, 40px);
+          margin-bottom: clamp(44px, 5vw, 68px);
         }
 
-        @media (max-width: 960px) {
-          .lifecycle-grid {
-            grid-template-columns: 1fr;
-            gap: 36px;
-          }
+        .flow-rail {
+          position: absolute;
+          top: 6px;
+          left: 0;
+          right: 0;
+          height: 1px;
+          background: rgba(245, 244, 241, 0.22);
+          pointer-events: none;
         }
 
-        .stage-tabs {
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-        }
-
-        .stage-tab-btn {
+        .flow-stage {
+          position: relative;
           background: transparent;
           border: none;
-          border-bottom: 1px solid rgba(245, 244, 241, 0.14);
-          padding: 20px 0;
+          padding: 30px 0 0;
+          margin: 0;
           text-align: left;
           cursor: pointer;
           display: flex;
           flex-direction: column;
-          gap: 8px;
-          transition: border-bottom-color 250ms ease, background-color 250ms ease;
-          width: 100%;
+          gap: 7px;
+          font: inherit;
+          color: inherit;
         }
 
-        .stage-tab-btn:hover {
-          border-bottom-color: rgba(184, 147, 63, 0.6);
+        .flow-node {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 13px;
+          height: 13px;
+          border-radius: 50%;
+          box-sizing: border-box;
+          background: #183A37;
+          --gold-text: #C9A54E;
+          border: 2px solid rgba(245, 244, 241, 0.55);
+          transition: background-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+                      border-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+                      box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .stage-tab-btn.is-active {
-          border-bottom-color: #B8933F;
+        .flow-stage:hover .flow-node {
+          border-color: var(--gold-text, #7A5F1E);
         }
 
-        .tab-header {
-          display: flex;
-          align-items: baseline;
-          gap: 16px;
+        .flow-stage.is-active .flow-node {
+          background: #B8933F;
+          border-color: var(--gold-text, #7A5F1E);
+          box-shadow: 0 0 0 5px rgba(184, 147, 63, 0.16);
         }
 
-        .tab-number {
+        .flow-num {
           font-family: 'Space Grotesk', monospace, sans-serif;
-          font-size: 13px;
+          font-size: 12px;
           font-weight: 700;
-          color: #B8933F;
+          letter-spacing: 0.1em;
+          color: var(--gold-text, #7A5F1E);
         }
 
-        .tab-title {
-          font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-          font-size: clamp(24px, 2.4vw, 36px);
+        .flow-name {
+          font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+          font-size: clamp(22px, 2.1vw, 30px);
           font-weight: 700;
-          text-transform: uppercase;
           letter-spacing: -0.02em;
-          color: rgba(245, 244, 241, 0.5);
-          transition: color 200ms ease;
+          line-height: 1.1;
+          color: rgba(245, 244, 241, 0.55);
+          transition: color 240ms cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .stage-tab-btn.is-active .tab-title {
+        .flow-stage:hover .flow-name,
+        .flow-stage.is-active .flow-name {
           color: #F5F4F1;
         }
 
-        .tab-desc {
+        .flow-desc {
+          margin: 2px 0 0;
           font-family: 'Hanken Grotesk', Arial, -apple-system, sans-serif;
-          font-size: 15.5px;
+          font-size: 14.5px;
           line-height: 1.6;
-          color: rgba(245, 244, 241, 0.88);
-          margin: 4px 0 0;
-          max-width: 620px;
-          display: none;
+          color: rgba(245, 244, 241, 0.6);
+          transition: color 240ms cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .stage-tab-btn.is-active .tab-desc {
-          display: block;
+        .flow-stage.is-active .flow-desc {
+          color: rgba(245, 244, 241, 0.9);
         }
 
-        /* Right Column: Architectural Vector Illustrations */
-        .stage-visual-container {
-          position: relative;
-          width: 100%;
-          aspect-ratio: 540 / 400;
-          min-height: 320px;
+        .flow-stage:focus-visible {
+          outline: 2px solid #B8933F;
+          outline-offset: 6px;
+        }
+
+        /* Evidence gate — Company Profile, slide 11 */
+        .evidence-band {
+          display: grid;
+          grid-template-columns: 0.9fr 2.1fr;
+          gap: clamp(28px, 4vw, 56px);
           background: #102D2A;
-          border-radius: 2px;
-          overflow: hidden;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          padding: 24px;
-          box-sizing: border-box;
+          --gold-text: #C9A54E;
           border: 1px solid rgba(245, 244, 241, 0.08);
+          padding: clamp(26px, 3.4vw, 44px);
         }
 
-        .stage-svg-stage {
-          position: relative;
-          width: 100%;
-          height: 100%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .stage-svg {
-          width: 100%;
-          height: 100%;
-          max-height: 340px;
-          overflow: visible;
-        }
-
-        .arch-plane {
-          transform-origin: center center;
-          transition: fill 250ms ease;
-        }
-
-        .arch-seam {
-          transform-origin: center center;
-        }
-
-        .stage-caption-bar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding-top: 12px;
-          border-top: 1px solid rgba(245, 244, 241, 0.1);
-        }
-
-        .stage-caption-text {
+        .evidence-cadence {
+          display: block;
           font-family: 'Space Grotesk', monospace, sans-serif;
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          color: rgba(245, 244, 241, 0.65);
-        }
-
-        .stage-caption-index {
-          font-family: 'Space Grotesk', monospace, sans-serif;
-          font-size: 11px;
+          font-size: 11.5px;
           font-weight: 700;
-          color: #B8933F;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--gold-text, #7A5F1E);
+          margin-bottom: 12px;
+        }
+
+        .evidence-title {
+          margin: 0;
+          font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+          font-size: clamp(20px, 1.9vw, 26px);
+          font-weight: 700;
+          line-height: 1.25;
+          letter-spacing: -0.02em;
+          color: #F5F4F1;
+        }
+
+        .evidence-outcomes {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: clamp(20px, 2.4vw, 36px);
+        }
+
+        .evidence-outcome h3 {
+          margin: 0 0 8px;
+          font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+          font-size: clamp(17px, 1.5vw, 21px);
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.005em;
+          color: #F5F4F1;
+        }
+
+        .evidence-outcome p {
+          margin: 0;
+          font-family: 'Hanken Grotesk', Arial, -apple-system, sans-serif;
+          font-size: 14px;
+          line-height: 1.55;
+          color: rgba(245, 244, 241, 0.62);
+        }
+
+        @media (max-width: 900px) {
+          .lifecycle-flow {
+            grid-template-columns: 1fr;
+            gap: 0;
+            padding-left: 26px;
+          }
+
+          .flow-rail {
+            top: 7px;
+            bottom: 10px;
+            left: 6px;
+            right: auto;
+            width: 1px;
+            height: auto;
+          }
+
+          .flow-stage {
+            padding: 0 0 26px;
+          }
+
+          .flow-stage:last-child {
+            padding-bottom: 0;
+          }
+
+          .flow-node {
+            left: -26px;
+            top: 1px;
+          }
+
+          .evidence-band {
+            grid-template-columns: 1fr;
+            gap: 24px;
+          }
+
+          .evidence-outcomes {
+            grid-template-columns: 1fr;
+            gap: 20px;
+          }
         }
 
         .lifecycle-link-row {
@@ -315,7 +404,7 @@ export default function LifecycleChapter() {
         }
 
         .lifecycle-link:hover {
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
         }
 
         .lifecycle-link:hover::after {
@@ -348,93 +437,63 @@ export default function LifecycleChapter() {
           We move ventures through defined stage gates. Progress is validated by empirical evidence rather than theoretical projection.
         </p>
 
-        <div className="lifecycle-grid">
-          {/* Left: Interactive Stage Tabs */}
-          <div className="stage-tabs" role="tablist" aria-label="Stages">
-            {STAGES.map((s, idx) => {
-              const isActive = idx === activeIdx;
-              return (
-                <button
-                  key={s.name}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`stage-tab-btn ${isActive ? 'is-active' : ''}`}
-                  onMouseEnter={() => setActiveIdx(idx)}
-                  onClick={() => setActiveIdx(idx)}
-                >
-                  <div className="tab-header">
-                    <span className="tab-number">{s.num}</span>
-                    <span className="tab-title">{s.name}</span>
-                  </div>
-                  <p className="tab-desc">{s.desc}</p>
-                </button>
-              );
-            })}
+        {/* Stage rail — Company Profile, slide 11 */}
+        <div
+          ref={flowRef}
+          className="lifecycle-flow"
+          role="tablist"
+          aria-label="Venture lifecycle stages"
+        >
+          <span className="flow-rail" aria-hidden="true" />
+
+          {STAGES.map((s, idx) => {
+            const isActive = idx === activeIdx;
+            return (
+              <button
+                key={s.name}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`flow-stage ${isActive ? 'is-active' : ''}`}
+                onMouseEnter={() => setActiveIdx(idx)}
+                onFocus={() => setActiveIdx(idx)}
+                onClick={() => setActiveIdx(idx)}
+              >
+                <span className="flow-node" aria-hidden="true" />
+                <span className="flow-num">{s.num}</span>
+                <span className="flow-name">{s.name}</span>
+                <span className="flow-desc">{s.desc}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Evidence gate — Company Profile, slide 11 */}
+        <div ref={evidenceRef} className="evidence-band">
+          <div>
+            <span className="evidence-cadence">Every 90 days, at least</span>
+            <p className="evidence-title">Evidence decides what happens next.</p>
           </div>
 
-          {/* Right: Architectural Vector Visual Family */}
-          <div ref={visualRef} className="stage-visual-container">
-            <div className="stage-svg-stage">
-              {activeIdx === 0 && (
-                /* Stage 01: Prospect: Opportunity entering the studio threshold */
-                <svg className="stage-svg" viewBox="0 0 540 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Prospect stage architectural illustration">
-                  <polygon className="arch-plane" points="160,180 500,120 460,360 120,360" fill="#102D2A" />
-                  <polygon className="arch-plane" points="30,70 280,30 240,240 10,230" fill="#244D48" />
-                  <polygon className="arch-plane" points="150,110 370,80 330,300 110,290" fill="#2B5751" opacity="0.9" />
-                  <line className="arch-seam" x1="130" y1="40" x2="380" y2="340" stroke="#B8933F" strokeWidth="2.5" strokeDasharray="5 3" />
-                  <circle className="arch-seam" cx="255" cy="190" r="5" fill="#B8933F" />
-                </svg>
-              )}
-
-              {activeIdx === 1 && (
-                /* Stage 02: Explore: Testing, investigation and convergence */
-                <svg className="stage-svg" viewBox="0 0 540 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Explore stage architectural illustration">
-                  <polygon className="arch-plane" points="60,160 480,100 440,360 40,360" fill="#102D2A" />
-                  <polygon className="arch-plane" points="100,60 380,40 330,280 70,270" fill="#244D48" />
-                  <polygon className="arch-plane" points="210,130 490,90 440,320 180,310" fill="#2B5751" opacity="0.92" />
-                  <line className="arch-seam" x1="80" y1="180" x2="460" y2="180" stroke="#B8933F" strokeWidth="2" opacity="0.85" />
-                  <line className="arch-seam" x1="270" y1="50" x2="270" y2="330" stroke="#B8933F" strokeWidth="2" opacity="0.85" />
-                  <rect className="arch-seam" x="245" y="155" width="50" height="50" fill="none" stroke="#B8933F" strokeWidth="2.5" />
-                </svg>
-              )}
-
-              {activeIdx === 2 && (
-                /* Stage 03: Build: Venture Pod assembling capabilities around the venture */
-                <svg className="stage-svg" viewBox="0 0 540 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Build stage architectural illustration">
-                  <polygon className="arch-plane" points="50,60 250,50 240,200 40,190" fill="#244D48" />
-                  <polygon className="arch-plane" points="280,50 490,60 480,190 270,200" fill="#2B5751" />
-                  <polygon className="arch-plane" points="40,220 240,220 230,360 30,350" fill="#1A423D" />
-                  <polygon className="arch-plane" points="270,220 480,220 470,360 260,360" fill="#102D2A" />
-                  <polygon className="arch-plane" points="200,160 340,160 330,260 190,260" fill="#183A37" stroke="#B8933F" strokeWidth="2" />
-                  <line className="arch-seam" x1="260" y1="30" x2="260" y2="370" stroke="#B8933F" strokeWidth="2.5" />
-                  <line className="arch-seam" x1="30" y1="210" x2="490" y2="210" stroke="#B8933F" strokeWidth="2" />
-                </svg>
-              )}
-
-              {activeIdx === 3 && (
-                /* Stage 04: Scale: Independent company superstructure expanding */
-                <svg className="stage-svg" viewBox="0 0 540 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Scale stage architectural illustration">
-                  <polygon className="arch-plane" points="40,270 500,270 470,370 70,370" fill="#102D2A" />
-                  <polygon className="arch-plane" points="70,170 430,140 400,280 60,280" fill="#1A423D" />
-                  <polygon className="arch-plane" points="110,80 470,40 430,190 90,180" fill="#244D48" />
-                  <polygon className="arch-plane" points="170,20 490,5 450,100 150,100" fill="#2B5751" />
-                  <line className="arch-seam" x1="50" y1="330" x2="510" y2="40" stroke="#B8933F" strokeWidth="3" />
-                  <line className="arch-seam" x1="40" y1="270" x2="500" y2="270" stroke="#B8933F" strokeWidth="1.5" />
-                </svg>
-              )}
+          <div className="evidence-outcomes">
+            <div className="evidence-outcome">
+              <h3>Ship</h3>
+              <p>Graduate from intensive support.</p>
             </div>
-
-            <div className="stage-caption-bar">
-              <span className="stage-caption-text">Stage {activeStage.num}</span>
-              <span className="stage-caption-index">{activeStage.num} / 04</span>
+            <div className="evidence-outcome">
+              <h3>Iterate</h3>
+              <p>Run another bounded experiment.</p>
+            </div>
+            <div className="evidence-outcome">
+              <h3>Kill</h3>
+              <p>Stop the thesis. Not the founder.</p>
             </div>
           </div>
         </div>
 
         {/* Explore Process Router Link */}
         <div className="lifecycle-link-row">
-          <Link href="/how-it-works" className="lifecycle-link">
+          <Link href="/how-it-works#studio-progression" className="lifecycle-link">
             <span>Explore our process</span>
             <span className="cta-arrow" aria-hidden="true">→</span>
           </Link>

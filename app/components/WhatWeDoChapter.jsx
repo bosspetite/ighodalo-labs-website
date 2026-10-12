@@ -81,7 +81,7 @@ export default function WhatWeDoChapter() {
           font-weight: 700;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
           margin-bottom: 24px;
           display: block;
         }
@@ -99,7 +99,7 @@ export default function WhatWeDoChapter() {
 
         .what-we-do-statement em {
           font-style: normal;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
         }
 
         .what-we-do-content {
@@ -152,12 +152,13 @@ export default function WhatWeDoChapter() {
         }
 
         .explore-link:hover {
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
         }
 
         .explore-link:hover::after {
           transform: scaleX(1.08);
           background: #183A37;
+          --gold-text: #C9A54E;
         }
 
         .explore-link .cta-arrow {
@@ -179,16 +180,18 @@ export default function WhatWeDoChapter() {
         <span className="section-tag">What We Do</span>
 
         <h2 ref={statementRef} className="what-we-do-statement">
-          We work with founders to build companies. <em>We do not replace them.</em>
+          We work with founders to build companies.
         </h2>
 
         <div ref={contentRef} className="what-we-do-content">
           <p className="what-we-do-lead">
-            <strong>Ighodalo Labs is an AI-native, builders-first venture studio and company-building infrastructure.</strong> We co-build alongside founders, deploying the dedicated builders, operational systems, and AI leverage each company needs to stand on its own.
+            <strong>Ighodalo Labs is an AI-native, builders-first venture studio based in Ibadan, Nigeria.</strong>{' '}
+            It works with founders to build and strengthen real companies, bringing builders, expertise, shared
+            infrastructure and execution around whatever a particular company needs.
           </p>
 
-          <Link href="/how-it-works" className="explore-link">
-            <span>How we build</span>
+          <Link href="/ventures" className="explore-link">
+            <span>See the ventures</span>
             <span className="cta-arrow" aria-hidden="true">→</span>
           </Link>
         </div>

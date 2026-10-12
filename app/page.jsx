@@ -4,11 +4,12 @@ import WhatWeDoChapter from './components/WhatWeDoChapter';
 import HowWeBuildChapter from './components/HowWeBuildChapter';
 import LifecycleChapter from './components/LifecycleChapter';
 import PeopleAndAIChapter from './components/PeopleAndAIChapter';
+import LeverageAndEquityChapter from './components/LeverageAndEquityChapter';
 import EconomicDignityChapter from './components/EconomicDignityChapter';
 import ParticipationChapter from './components/ParticipationChapter';
 
 export const metadata = pageMetadata({
-  title: 'We build companies',
+  title: 'Ighodalo Labs | AI-native venture studio',
   description: 'Bring your venture. Ighodalo Labs works with founders, assembling the builders, expertise and infrastructure each company needs.',
   path: '/'
 });
@@ -41,7 +42,10 @@ export default function Home() {
       {/* Chapter 05: People & AI (Human Builders, Builder Equity Pool & AI Operating Layer) */}
       <PeopleAndAIChapter />
 
-      {/* Chapter 06: Economic Dignity (Slow Tempo, Credo & African Production Economy) */}
+      {/* Chapter 06: Leverage & Ownership (Operating Layer Diagram, AI & Builder Equity) */}
+      <LeverageAndEquityChapter />
+
+      {/* Chapter 07: Economic Dignity (Slow Tempo, Credo & African Production Economy) */}
       <EconomicDignityChapter />
 
       {/* Chapter 07: Participation (Three Doorways & Resolution to Footer) */}

@@ -1,0 +1,20 @@
+# Normalise line endings. The working tree on Windows had drifted to CRLF while
+# the repository stored LF, which made every text file look modified. Git now
+# stores LF for all text and leaves the working tree alone.
+* text=auto eol=lf
+
+# Binary assets must never be touched.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.avif binary
+*.ico  binary
+*.pdf  binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary
+*.mp4  binary
+*.zip  binary

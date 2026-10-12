@@ -9,7 +9,7 @@ import { applicationRow, persistAndNotify } from '../lib/submission-flow.mjs';
 import { builder, community, founder, memoryDeps } from './fixtures.mjs';
 import { getIntakeMode, isPrelaunch, INTAKE_MODE_COPY } from '../lib/intake-mode.mjs';
 
-const contact = { path: 'contact', fullName: 'Grace Enquirer', email: 'grace@example.com', organisation: 'Example Org', topic: 'partnership', message: 'We would like to explore a partnership with the Studio.', consentToContact: 'true' };
+const contact = { path: 'contact', fullName: 'Grace Enquirer', email: 'grace@example.com', organisation: 'Example Org', topic: 'partner', message: 'We would like to explore a partnership with the Studio.', consentToContact: 'true' };
 const DASHES = /[—–]| - /;
 
 function withEnv(values, fn) {
@@ -304,7 +304,7 @@ test('origin rejection stores nothing', async () => {
 
 // Email content
 
-const sampleRow = path => ({ id: 'app-1', reference: 'ILB-000042', application_path: path, full_name: 'Ada <b>Builder</b>', email: 'ada@example.com', created_at: '2026-09-17T10:00:00.000Z', builder_capability: 'AI & Data Systems', contact_topic: 'partnership', contact_message: 'Hello there, a message.' });
+const sampleRow = path => ({ id: 'app-1', reference: 'ILB-000042', application_path: path, full_name: 'Ada <b>Builder</b>', email: 'ada@example.com', created_at: '2026-09-17T10:00:00.000Z', builder_capability: 'AI & Data Systems', contact_topic: 'partner', contact_message: 'Hello there, a message.' });
 
 test('acknowledgement includes reference and pathway next steps for every pathway', () => {
   for (const path of ['founder', 'builder', 'community', 'contact']) {

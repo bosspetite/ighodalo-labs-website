@@ -200,8 +200,8 @@ export default function EntryConvergence() {
 
         /* Refined Editorial Row */
         .ec-node-row {
-          background: #FFFFFF;
-          border: 1px solid #E2E0DA;
+          background: #F5F4F1;
+          border: 1px solid rgba(24, 58, 55, 0.14);
           border-radius: 2px;
           padding: 12px 18px;
           cursor: pointer;
@@ -243,13 +243,13 @@ export default function EntryConvergence() {
         /* Desktop Hover: immediate responsive translation toward center */
         .ec-wing-left .ec-node-row:hover {
           border-color: var(--forest, #183A37);
-          background: #FAF9F6;
+          background: #FFFFFF;
           transform: translateX(3px);
         }
 
         .ec-wing-right .ec-node-row:hover {
           border-color: var(--forest, #183A37);
-          background: #FAF9F6;
+          background: #FFFFFF;
           transform: translateX(-3px);
         }
 
@@ -257,14 +257,14 @@ export default function EntryConvergence() {
         .ec-wing-left .ec-node-row.active {
           border-color: var(--forest, #183A37);
           border-left: 3px solid var(--forest, #183A37);
-          background: #FAF9F6;
+          background: #FFFFFF;
           transform: translateX(4px);
         }
 
         .ec-wing-right .ec-node-row.active {
           border-color: var(--forest, #183A37);
           border-right: 3px solid var(--forest, #183A37);
-          background: #FAF9F6;
+          background: #FFFFFF;
           transform: translateX(-4px);
         }
 
@@ -285,7 +285,7 @@ export default function EntryConvergence() {
           font-family: 'Space Grotesk', monospace;
           font-size: 12px;
           font-weight: 500;
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
           letter-spacing: 0.04em;
           background: none;
           padding: 0;
@@ -564,7 +564,7 @@ export default function EntryConvergence() {
           .ec-mobile-list {
             display: flex;
             flex-direction: column;
-            border-top: 1px solid #E2E0DA;
+            border-top: 1px solid rgba(24, 58, 55, 0.16);
             margin-bottom: 24px;
           }
 
@@ -573,7 +573,7 @@ export default function EntryConvergence() {
             align-items: center;
             justify-content: space-between;
             padding: 13px 8px;
-            border-bottom: 1px solid #E2E0DA;
+            border-bottom: 1px solid rgba(24, 58, 55, 0.08);
             cursor: pointer;
             transition: background 0.18s ease, border-color 0.18s ease, padding 0.18s ease;
             border-left: 3px solid transparent;
@@ -586,7 +586,7 @@ export default function EntryConvergence() {
           }
 
           .ec-mobile-row-item.active {
-            background: #FAF9F6;
+            background: #FFFFFF;
             border-left: 3px solid var(--forest, #183A37);
             padding-left: 12px;
           }
@@ -601,7 +601,7 @@ export default function EntryConvergence() {
             font-family: 'Space Grotesk', monospace;
             font-size: 12px;
             font-weight: 500;
-            color: var(--gold, #B8933F);
+            color: var(--gold-text, #7A5F1E);
             min-width: 22px;
           }
 

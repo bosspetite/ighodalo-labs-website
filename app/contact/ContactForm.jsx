@@ -106,7 +106,7 @@ export default function ContactForm({ turnstileSiteKey = '' }) {
           line-height: 1.5;
           color: var(--black, #1C1C1C);
           background: #FFFFFF;
-          border: 1px solid var(--line, #E2E0DA);
+          border: 1px solid var(--control-line, #7B8E8B);
           border-radius: 3px;
           box-sizing: border-box;
           transition: border-color 0.2s ease, box-shadow 0.2s ease;

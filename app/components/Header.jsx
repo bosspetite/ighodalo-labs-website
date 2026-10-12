@@ -133,7 +133,48 @@ export default function Header() {
 
         .nav-links-desktop a:hover,
         .nav-links-desktop a.active {
-          color: #B8933F !important;
+          color: var(--gold-text, #7A5F1E) !important;
+        }
+
+        .mobile-nav-list a.mobile-apply-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          margin-top: 10px;
+          padding: 14px 24px;
+          background: #B8933F;
+          color: #102C2B !important;
+          border: 1px solid #B8933F;
+          border-radius: 2px;
+          border-bottom-color: #B8933F !important;
+        }
+
+        /* Apply: the one thing the site is for, so it is a button, not a link */
+        .nav-links-desktop a.nav-apply-btn {
+          display: inline-flex;
+          align-items: center;
+          padding: 10px 20px;
+          margin-left: 4px;
+          background: #B8933F;
+          color: #102C2B;
+          border: 1px solid #B8933F;
+          border-radius: 2px;
+          transition: background-color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+                      color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+                      border-color 250ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-links-desktop a.nav-apply-btn:hover,
+        .nav-links-desktop a.nav-apply-btn.active {
+          background: #183A37;
+          --gold-text: #C9A54E;
+          color: #F5F4F1 !important;
+          border-color: #183A37;
+        }
+
+        .nav-links-desktop a.nav-apply-btn:focus-visible {
+          outline: 2px solid #183A37;
+          outline-offset: 3px;
         }
 
         /* Mobile Hamburger - Always Visible & High Contrast on Warm White */
@@ -156,7 +197,7 @@ export default function Header() {
 
         .header-toggle-btn:hover,
         .header-toggle-btn:focus-visible {
-          border-color: #B8933F;
+          border-color: var(--gold-text, #7A5F1E);
           background-color: rgba(184, 147, 63, 0.08);
           outline: none;
         }
@@ -166,12 +207,13 @@ export default function Header() {
           width: 22px;
           height: 2px;
           background-color: #183A37;
+          --gold-text: #C9A54E;
           border-radius: 1px;
           transition: transform 0.22s ease, opacity 0.2s ease, background-color 200ms ease;
         }
 
         .header-toggle-btn:hover span {
-          background-color: #B8933F;
+          background-color: var(--gold-text, #7A5F1E);
         }
 
         .header-toggle-btn.is-open span:first-child {
@@ -251,8 +293,8 @@ export default function Header() {
 
           .mobile-nav-list a:hover,
           .mobile-nav-list a.active {
-            color: #B8933F;
-            border-bottom-color: #B8933F;
+            color: var(--gold-text, #7A5F1E);
+            border-bottom-color: var(--gold-text, #7A5F1E);
             padding-left: 6px;
           }
         }
@@ -338,6 +380,11 @@ export default function Header() {
                 Contact
               </Link>
             </li>
+            <li>
+              <Link href="/apply" className="nav-apply-btn">
+                {headerBtnText}
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -396,6 +443,15 @@ export default function Header() {
               onClick={() => setOpen(false)}
             >
               Contact
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/apply"
+              className="mobile-apply-btn"
+              onClick={() => setOpen(false)}
+            >
+              {headerBtnText}
             </Link>
           </li>
         </ul>

@@ -48,6 +48,7 @@ export default function ParticipationChapter() {
       <style>{`
         .participation-section {
           background: #183A37;
+          --gold-text: #C9A54E;
           color: #F5F4F1;
           padding: clamp(80px, 10vw, 140px) 0 clamp(64px, 8vw, 100px);
           position: relative;
@@ -64,7 +65,7 @@ export default function ParticipationChapter() {
           font-weight: 700;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
           margin-bottom: 24px;
           display: block;
         }
@@ -116,7 +117,7 @@ export default function ParticipationChapter() {
         }
 
         .doorway-pathway:hover {
-          border-top-color: #B8933F;
+          border-top-color: var(--gold-text, #7A5F1E);
         }
 
         .doorway-info {
@@ -139,7 +140,7 @@ export default function ParticipationChapter() {
           font-weight: 700;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
         }
 
         .doorway-status-pill {
@@ -148,7 +149,7 @@ export default function ParticipationChapter() {
           font-weight: 600;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
           padding: 3px 8px;
           border: 1px solid rgba(184, 147, 63, 0.35);
           border-radius: 2px;
@@ -161,7 +162,7 @@ export default function ParticipationChapter() {
           width: 5px;
           height: 5px;
           border-radius: 50%;
-          background-color: #B8933F;
+          background-color: var(--gold-text, #7A5F1E);
         }
 
         .doorway-heading {
@@ -198,7 +199,7 @@ export default function ParticipationChapter() {
           gap: 8px;
           padding: 15px 24px;
           background: #B8933F;
-          color: #183A37;
+          color: #102C2B;
           border: 1px solid #B8933F;
           border-radius: 2px;
           font-family: 'Space Grotesk', monospace, sans-serif;
@@ -268,7 +269,7 @@ export default function ParticipationChapter() {
         }
 
         .doorway-editorial-link:hover {
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
         }
 
         .doorway-editorial-link:hover::after {
@@ -283,7 +284,7 @@ export default function ParticipationChapter() {
 
         .doorway-editorial-link:hover .cta-arrow {
           transform: translateX(4px);
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
         }
 
         .doorway-editorial-link:focus-visible {
@@ -314,9 +315,6 @@ export default function ParticipationChapter() {
               <h3 className="doorway-heading">Bring your venture.</h3>
               <p className="doorway-desc">
                 If you have deep domain conviction and an unaddressed market problem, register your interest now for our founding studio cohorts.
-              </p>
-              <p className="doorway-note">
-                We work with founders to build companies. We do not replace them.
               </p>
             </div>
 

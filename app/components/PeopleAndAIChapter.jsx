@@ -14,25 +14,33 @@ const ROLES = [
     id: 'founders',
     title: 'Founders',
     role: 'Lead the Venture',
-    desc: 'Entrepreneurs with domain conviction and insight. Founders continue to lead their ventures; we provide execution infrastructure.'
+    desc: 'Entrepreneurs with domain conviction and insight. Founders continue to lead their ventures; we provide execution infrastructure.',
+    image: '/images/role-founders.jpg',
+    alt: 'A founder holding the conviction behind her own venture'
   },
   {
     id: 'builders',
     title: 'Builders Network',
     role: 'Build & Ship',
-    desc: 'Specialist software engineers, designers, and operators deployed into active venture pods to ship production systems.'
+    desc: 'Specialist software engineers, designers, and operators deployed into active venture pods to ship production systems.',
+    image: '/images/role-builders.jpg',
+    alt: 'A builder working through a problem at a development workstation'
   },
   {
     id: 'architects',
     title: 'Venture Architects',
     role: 'Guide Institutional Design',
-    desc: 'Senior practitioners who guide ventures through critical stage gates and scalable architecture.'
+    desc: 'Senior practitioners who guide ventures through critical stage gates and scalable architecture.',
+    image: '/images/role-architects.jpg',
+    alt: 'A venture architect in front of a live planning wall'
   },
   {
     id: 'pods',
     title: 'Venture Pods',
     role: 'Deploy in Agile Pods',
-    desc: 'Multidisciplinary squads formed around the work, flexing capabilities as evidence confirms customer demand.'
+    desc: 'Multidisciplinary squads formed around the work, flexing capabilities as evidence confirms customer demand.',
+    image: '/images/role-pods.jpg',
+    alt: 'A multidisciplinary pod working the problem together around one table'
   }
 ];
 
@@ -66,26 +74,24 @@ export default function PeopleAndAIChapter() {
         );
       }
 
-      if (photoRef.current) {
-        gsap.fromTo(
-          photoRef.current,
-          { scale: 1.05 },
-          {
-            scale: 1,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: photoRef.current,
-              start: 'top 90%',
-              end: 'bottom 60%',
-              scrub: 0.5
-            }
-          }
-        );
-      }
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
+
+  useEffect(() => {
+    if (!photoRef.current) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const anim = gsap.fromTo(
+      photoRef.current,
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5, ease: 'power2.out' }
+    );
+
+    return () => anim.kill();
+  }, [activeRoleIdx]);
 
   return (
     <section ref={sectionRef} className="people-section" aria-label="People and Infrastructure">
@@ -108,7 +114,7 @@ export default function PeopleAndAIChapter() {
           font-weight: 700;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
           margin-bottom: 24px;
           display: block;
         }
@@ -156,7 +162,7 @@ export default function PeopleAndAIChapter() {
           font-weight: 600;
           letter-spacing: 0.06em;
           text-transform: uppercase;
-          color: rgba(24, 58, 55, 0.55);
+          color: rgba(24, 58, 55, 0.70);
           cursor: pointer;
           position: relative;
           white-space: nowrap;
@@ -204,7 +210,7 @@ export default function PeopleAndAIChapter() {
           font-weight: 700;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
           margin: 0;
         }
 
@@ -217,98 +223,49 @@ export default function PeopleAndAIChapter() {
           margin: 0;
         }
 
-        /* Large Collaborative Photograph Presentation */
-        .workspace-stage {
-          position: relative;
-          width: 100%;
+        /* Role panel: copy and its matching photograph, side by side */
+        .role-panel {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: clamp(28px, 4vw, 60px);
+          align-items: center;
           margin-bottom: clamp(36px, 4vw, 52px);
-          overflow: hidden;
         }
 
-        .photo-spread {
+        .role-copy {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        .role-figure {
           position: relative;
           width: 100%;
-          aspect-ratio: 16 / 9;
+          aspect-ratio: 3 / 2;
           overflow: hidden;
           background: #183A37;
+          --gold-text: #C9A54E;
           border-radius: 4px;
-          border: 1px solid rgba(24, 58, 55, 0.1);
-          box-shadow: 0 12px 36px rgba(24, 58, 55, 0.08);
+          border: 1px solid rgba(24, 58, 55, 0.12);
         }
 
-        @media (max-width: 768px) {
-          .workspace-stage {
-            width: 100vw;
-            position: relative;
-            left: 50%;
-            right: 50%;
-            margin-left: -50vw;
-            margin-right: -50vw;
-            margin-bottom: 32px;
-          }
-
-          .photo-spread {
-            border-radius: 0;
-            border-left: none;
-            border-right: none;
-            aspect-ratio: 16 / 10;
-            box-shadow: none;
-          }
-        }
-
-        .photo-spread img {
+        .role-figure img {
           width: 100%;
           height: 100%;
           object-fit: cover;
           display: block;
         }
 
-        /* Concise Dual Signals: AI Leverage + Builder Equity */
-        .dual-signals-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: clamp(24px, 4vw, 48px);
-          padding-top: 32px;
-          border-top: 1px solid rgba(24, 58, 55, 0.14);
-        }
-
         @media (max-width: 860px) {
-          .dual-signals-grid {
+          .role-panel {
             grid-template-columns: 1fr;
-            gap: 28px;
+            gap: 24px;
+            margin-bottom: 36px;
           }
-        }
 
-        .signal-block {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-        }
-
-        .signal-tag {
-          font-family: 'Space Grotesk', monospace, sans-serif;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          color: #B8933F;
-        }
-
-        .signal-statement {
-          font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-          font-size: 18px;
-          font-weight: 700;
-          color: #183A37;
-          margin: 0;
-          line-height: 1.35;
-        }
-
-        .signal-body {
-          font-family: 'Hanken Grotesk', Arial, -apple-system, sans-serif;
-          font-size: 15px;
-          line-height: 1.6;
-          color: #4A5052;
-          margin: 0;
+          .role-figure {
+            aspect-ratio: 16 / 10;
+          }
         }
 
         .people-router-row {
@@ -344,12 +301,13 @@ export default function PeopleAndAIChapter() {
         }
 
         .people-router-link:hover {
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
         }
 
         .people-router-link:hover::after {
           transform: scaleX(1.08);
           background: #183A37;
+          --gold-text: #C9A54E;
         }
 
         .people-router-link .cta-arrow {
@@ -394,45 +352,26 @@ export default function PeopleAndAIChapter() {
           ))}
         </div>
 
-        {/* Dynamic Role Summary (Unboxed) */}
-        <div className="active-role-editorial">
-          <span className="active-role-title">{activeRole.role}</span>
-          <p className="active-role-desc">{activeRole.desc}</p>
-        </div>
+        {/* Role summary beside the photograph for that role */}
+        <div className="role-panel">
+          <div className="role-copy">
+            <span className="active-role-title">{activeRole.role}</span>
+            <p className="active-role-desc">{activeRole.desc}</p>
+          </div>
 
-        {/* Singular World-Class Collaborative Workspace Photograph */}
-        <div className="workspace-stage">
-          <div className="photo-spread">
+          <div className="role-figure">
             <img
               ref={photoRef}
-              src="/images/studio-whiteboard-strategy.jpg"
-              alt="Venture studio co-build session"
+              key={activeRole.id}
+              src={activeRole.image}
+              alt={activeRole.alt}
             />
           </div>
         </div>
 
-        {/* Concise Dual Signals: AI Leverage + Builder Equity */}
-        <div className="dual-signals-grid">
-          <div className="signal-block">
-            <span className="signal-tag">The AI Operating Layer</span>
-            <h3 className="signal-statement">Human judgment leads. AI accelerates the work.</h3>
-            <p className="signal-body">
-              Studio ventures leverage machine intelligence to automate workflows and multiply builder output without replacing human agency.
-            </p>
-          </div>
-
-          <div className="signal-block">
-            <span className="signal-tag">Builder Equity Credo</span>
-            <h3 className="signal-statement">&ldquo;Value creators share in the value they help create.&rdquo;</h3>
-            <p className="signal-body">
-              Dedicated builder equity pools align creators with enterprise value. Builders who make a meaningful contribution can earn equity.
-            </p>
-          </div>
-        </div>
-
         <div className="people-router-row">
-          <Link href="/how-it-works" className="people-router-link">
-            <span>Meet the studio model</span>
+          <Link href="/builders" className="people-router-link">
+            <span>Join the Builders Network</span>
             <span className="cta-arrow" aria-hidden="true">→</span>
           </Link>
         </div>

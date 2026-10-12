@@ -146,9 +146,9 @@ export default function StudioProgression() {
     >
       <style>{`
         .sp-section {
-          background-color: var(--warm, #F5F4F1);
+          background-color: #EDEBE6;
           padding: 100px 0 110px;
-          border-top: 1px solid var(--line, #E2E0DA);
+          border-top: 1px solid rgba(24, 58, 55, 0.08);
           position: relative;
         }
 
@@ -167,7 +167,7 @@ export default function StudioProgression() {
           align-items: end;
           margin-bottom: 56px;
           padding-bottom: 28px;
-          border-bottom: 1px solid #E2E0DA;
+          border-bottom: 1px solid rgba(24, 58, 55, 0.28);
         }
 
         .sp-eyebrow {
@@ -215,7 +215,7 @@ export default function StudioProgression() {
           left: 10%;
           right: 10%;
           height: 2px;
-          background: #E2E0DA;
+          background: rgba(24, 58, 55, 0.16);
           z-index: 1;
         }
 
@@ -230,7 +230,7 @@ export default function StudioProgression() {
 
         .sp-stages-nav {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(4, minmax(0, 1fr));
           position: relative;
           z-index: 2;
           list-style: none;
@@ -259,7 +259,7 @@ export default function StudioProgression() {
           width: 42px;
           height: 42px;
           background: #FFFFFF;
-          border: 2px solid #E2E0DA;
+          border: 2px solid #7B8E8B;
           border-radius: 2px;
           display: flex;
           align-items: center;
@@ -289,7 +289,7 @@ export default function StudioProgression() {
           font-family: 'Hanken Grotesk', sans-serif;
           font-size: 19px;
           font-weight: 700;
-          color: #8C9094;
+          color: rgba(24, 58, 55, 0.62);
           letter-spacing: -0.01em;
           transition: color 0.22s ease;
           margin-bottom: 4px;
@@ -308,18 +308,18 @@ export default function StudioProgression() {
           font: 500 11px/1.2 'Space Grotesk', sans-serif;
           text-transform: uppercase;
           letter-spacing: 0.1em;
-          color: #A6A49E;
+          color: rgba(24, 58, 55, 0.75);
           transition: color 0.22s ease;
         }
 
         .sp-stage-btn.active .sp-node-tagline {
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
         }
 
         /* Stage Display Panel */
         .sp-display-panel {
           background: #FFFFFF;
-          border: 1px solid #E2E0DA;
+          border: 1px solid rgba(24, 58, 55, 0.14);
           border-radius: 2px;
           padding: 44px 48px 48px;
           box-shadow: 0 1px 3px rgba(28, 28, 28, 0.05), 0 4px 16px rgba(28, 28, 28, 0.04);
@@ -384,7 +384,7 @@ export default function StudioProgression() {
 
         .sp-stage-num-lg {
           font: 500 14px 'Space Grotesk', monospace;
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
           letter-spacing: 0.08em;
         }
 
@@ -415,9 +415,9 @@ export default function StudioProgression() {
         .sp-nav-arrow-btn {
           width: 36px;
           height: 36px;
-          border: 1px solid #E2E0DA;
+          border: 1px solid #7B8E8B;
           border-radius: 2px;
-          background: #FAF9F6;
+          background: #F5F4F1;
           color: var(--forest, #183A37);
           cursor: pointer;
           font-size: 14px;
@@ -486,7 +486,7 @@ export default function StudioProgression() {
           align-items: center;
           justify-content: space-between;
           padding-top: 28px;
-          border-top: 1px solid #E2E0DA;
+          border-top: 1px solid rgba(24, 58, 55, 0.16);
         }
 
         .sp-action-note {
@@ -538,14 +538,14 @@ export default function StudioProgression() {
             top: 16px;
             bottom: 40px;
             width: 2px;
-            background: #E2E0DA;
+            background: rgba(24, 58, 55, 0.16);
           }
 
           .sp-mobile-stage-card {
             position: relative;
             margin-bottom: 36px;
             background: #FFFFFF;
-            border: 1px solid #E2E0DA;
+            border: 1px solid rgba(24, 58, 55, 0.14);
             border-radius: 2px;
             padding: 24px 20px 22px;
             box-shadow: 0 1px 2px rgba(28, 28, 28, 0.04);
@@ -583,14 +583,14 @@ export default function StudioProgression() {
 
           .sp-mobile-stage-num {
             font: 500 12px 'Space Grotesk', monospace;
-            color: var(--gold, #B8933F);
+            color: var(--gold-text, #7A5F1E);
           }
 
           .sp-mobile-tagline {
             font: 500 10px 'Space Grotesk', sans-serif;
             text-transform: uppercase;
             letter-spacing: 0.1em;
-            color: #8C9094;
+            color: rgba(24, 58, 55, 0.62);
           }
 
           .sp-mobile-stage-title {
@@ -818,8 +818,8 @@ export default function StudioProgression() {
         </div>
 
         {/* Review Strip */}
-        <div style={{ marginTop: '48px', padding: '24px 28px', background: '#FFFFFF', border: '1px solid #E2E0DA', borderLeft: '4px solid #B8933F', borderRadius: '3px' }}>
-          <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#B8933F', margin: '0 0 10px' }}>
+        <div style={{ marginTop: '48px', padding: '24px 28px', background: '#FFFFFF', border: '1px solid rgba(24, 58, 55, 0.14)', borderLeft: '4px solid #B8933F', borderRadius: '3px' }}>
+          <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#7A5F1E', margin: '0 0 10px' }}>
             Evidence Review Strip
           </h4>
           <p style={{ fontSize: '15px', lineHeight: 1.6, color: '#3B3F46', margin: 0 }}>

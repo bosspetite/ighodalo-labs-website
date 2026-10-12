@@ -19,11 +19,7 @@ export default function HeroChapter() {
   const headlineRef = useRef(null);
   const narrativeRef = useRef(null);
   const actionsRef = useRef(null);
-  const planeARef = useRef(null);
-  const planeBRef = useRef(null);
-  const planeCRef = useRef(null);
-  const planeDRef = useRef(null);
-  const seamRef = useRef(null);
+  const indexRef = useRef(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,31 +38,27 @@ export default function HeroChapter() {
         );
       }
 
-      // Illustration planes assemble smoothly
-      const planes = [planeCRef.current, planeARef.current, planeBRef.current, planeDRef.current].filter(Boolean);
-      if (planes.length) {
+      // Constituency index resolves row by row
+      const indexRows = indexRef.current
+        ? indexRef.current.querySelectorAll('.hero-index-row')
+        : [];
+      if (indexRows.length) {
         tl.fromTo(
-          planes,
-          { opacity: 0, x: 45, rotate: -4 },
-          {
-            opacity: 1,
-            x: 0,
-            rotate: -9,
-            duration: 1.1,
-            stagger: 0.1,
-            ease: 'power2.out'
-          },
-          '-=0.7'
+          indexRows,
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.68, stagger: 0.09, ease: 'power3.out', clearProps: 'transform' },
+          '-=0.6'
         );
       }
 
-      // Gold seam draws
-      if (seamRef.current) {
+      // Gold marker settles last
+      const indexDot = indexRef.current ? indexRef.current.querySelector('.hero-index-dot') : null;
+      if (indexDot) {
         tl.fromTo(
-          seamRef.current,
-          { scaleY: 0, transformOrigin: 'top center' },
-          { scaleY: 1, duration: 0.8, ease: 'power2.inOut' },
-          '-=0.5'
+          indexDot,
+          { opacity: 0, scale: 0.4 },
+          { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' },
+          '-=0.25'
         );
       }
 
@@ -89,11 +81,10 @@ export default function HeroChapter() {
         );
       }
 
-      // ScrollTrigger: Hero planes shift and separate on scroll
-      if (heroRef.current && planes.length) {
-        gsap.to(planes, {
-          y: -40,
-          stagger: 0.04,
+      // ScrollTrigger: index drifts gently as the hero leaves
+      if (heroRef.current && indexRef.current) {
+        gsap.to(indexRef.current, {
+          y: -26,
           ease: 'none',
           scrollTrigger: {
             trigger: heroRef.current,
@@ -102,19 +93,6 @@ export default function HeroChapter() {
             scrub: 0.4
           }
         });
-
-        if (seamRef.current) {
-          gsap.to(seamRef.current, {
-            scaleY: 1.2,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: heroRef.current,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: 0.4
-            }
-          });
-        }
       }
     }, heroRef);
 
@@ -127,6 +105,7 @@ export default function HeroChapter() {
         .hero-section {
           position: relative;
           background: #183A37;
+          --gold-text: #C9A54E;
           color: #F5F4F1;
           min-height: calc(100svh - 80px);
           display: flex;
@@ -173,7 +152,7 @@ export default function HeroChapter() {
           font-weight: 600;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
           margin: 0;
           display: inline-flex;
           align-items: center;
@@ -222,6 +201,29 @@ export default function HeroChapter() {
           flex-wrap: wrap;
         }
 
+        .hero-intake-status {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          margin: 22px 0 0;
+          font-family: 'Space Grotesk', monospace, sans-serif;
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--gold-text, #C9A54E);
+        }
+
+        .hero-intake-status::before {
+          content: '';
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #B8933F;
+          box-shadow: 0 0 8px rgba(184, 147, 63, 0.7);
+          flex-shrink: 0;
+        }
+
         .hero-btn-primary {
           display: inline-flex;
           align-items: center;
@@ -229,7 +231,7 @@ export default function HeroChapter() {
           gap: 8px;
           padding: 16px 30px;
           background: #B8933F;
-          color: #183A37;
+          color: #102C2B;
           border: 1px solid #B8933F;
           border-radius: 2px;
           font-family: 'Space Grotesk', monospace, sans-serif;
@@ -253,6 +255,7 @@ export default function HeroChapter() {
 
         .hero-btn-primary:hover {
           background: #102D2A;
+          --gold-text: #C9A54E;
           color: #F5F4F1;
           border-color: #102D2A;
         }
@@ -297,7 +300,7 @@ export default function HeroChapter() {
         }
 
         .hero-link-secondary:hover {
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
         }
 
         .hero-link-secondary:hover::after {
@@ -312,7 +315,7 @@ export default function HeroChapter() {
 
         .hero-link-secondary:hover .cta-arrow {
           transform: translate(3px, -3px);
-          color: #B8933F;
+          color: var(--gold-text, #7A5F1E);
         }
 
         .hero-link-secondary:focus-visible {
@@ -337,83 +340,133 @@ export default function HeroChapter() {
           display: block;
         }
 
-        /* Right Column: Restored Pure Architectural Planes (Moderately Increased, Flat, No Fake Depth) */
+        /* Right Column: who the studio brings together — Company Profile, slide 1 */
         .hero-visual {
           position: relative;
           width: 100%;
-          height: clamp(420px, 48vw, 600px);
           display: flex;
           align-items: center;
-          justify-content: center;
+          justify-content: flex-end;
         }
 
-        @media (max-width: 960px) {
-          .hero-visual {
-            height: clamp(300px, 50vw, 420px);
+        .hero-index {
+          width: 100%;
+          max-width: 420px;
+        }
+
+        .hero-index-row {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          padding: clamp(15px, 1.8vw, 21px) 8px clamp(15px, 1.8vw, 21px) 26px;
+          border-top: 1px solid rgba(245, 244, 241, 0.16);
+          transition: border-top-color 320ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Gold rule wipes across the row on hover */
+        .hero-index-row::before {
+          content: '';
+          position: absolute;
+          top: -1px;
+          left: 0;
+          width: 100%;
+          height: 1px;
+          background: #B8933F;
+          transform: scaleX(0);
+          transform-origin: left center;
+          transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-index-row:hover::before,
+        .hero-index-row:focus-within::before {
+          transform: scaleX(1);
+        }
+
+        .hero-index-inner {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-index-row:hover .hero-index-inner,
+        .hero-index-row:focus-within .hero-index-inner {
+          transform: translateX(10px);
+        }
+
+        .hero-index-row:hover .hero-index-name {
+          color: var(--gold-text, #7A5F1E);
+        }
+
+        .hero-index-row:hover .hero-index-desc {
+          color: rgba(245, 244, 241, 0.82);
+        }
+
+        .hero-index-row:last-of-type {
+          border-bottom: 1px solid rgba(245, 244, 241, 0.16);
+        }
+
+        .hero-index-name {
+          font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+          font-size: clamp(19px, 1.7vw, 23px);
+          font-weight: 500;
+          letter-spacing: -0.01em;
+          line-height: 1.2;
+          color: #F5F4F1;
+          transition: color 260ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-index-desc {
+          font-family: 'Hanken Grotesk', Arial, -apple-system, sans-serif;
+          font-size: clamp(13px, 1.05vw, 14.5px);
+          line-height: 1.45;
+          color: rgba(245, 244, 241, 0.74);
+          transition: color 320ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Node sitting on the rule, one per row */
+        .hero-index-dot {
+          position: absolute;
+          left: 0;
+          top: calc(clamp(15px, 1.8vw, 21px) + 7px);
+          width: 9px;
+          height: 9px;
+          border-radius: 50%;
+          box-sizing: border-box;
+          background: transparent;
+          border: 1.5px solid rgba(245, 244, 241, 0.45);
+          transition: border-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+                      background-color 320ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-index-row:hover .hero-index-dot {
+          border-color: var(--gold-text, #7A5F1E);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hero-index-dot {
+            animation: none;
+          }
+
+          .hero-index-row::before,
+          .hero-index-inner,
+          .hero-index-dot {
+            transition: none;
           }
         }
 
-        .hero-architecture-planes {
-          position: relative;
-          width: 100%;
-          height: 100%;
+
+        @media (max-width: 960px) {
+          .hero-visual {
+            justify-content: flex-start;
+          }
+
+          .hero-index {
+            max-width: 100%;
+          }
         }
 
-        .plane {
-          position: absolute;
-          transform-origin: center center;
-        }
-
-        .plane-c {
-          width: 78%;
-          height: 56%;
-          right: -4%;
-          bottom: 2%;
-          transform: rotate(-9deg);
-          background: #102D2A;
-          z-index: 1;
-        }
-
-        .plane-a {
-          width: 82%;
-          height: 58%;
-          right: 6%;
-          top: 4%;
-          transform: rotate(-9deg);
-          background: #244D48;
-          z-index: 2;
-        }
-
-        .plane-b {
-          width: 62%;
-          height: 64%;
-          right: 25%;
-          top: 14%;
-          transform: rotate(-9deg);
-          background: #2B5751;
-          z-index: 3;
-        }
-
-        .plane-d {
-          width: 42%;
-          height: 48%;
-          left: 4%;
-          bottom: 4%;
-          transform: rotate(-9deg);
-          background: #204743;
-          z-index: 2;
-        }
-
-        .gold-seam {
-          position: absolute;
-          left: 49%;
-          top: 14%;
-          height: 64%;
-          width: 2px;
-          background: #B8933F;
-          transform: rotate(-9deg);
-          z-index: 4;
-        }
       `}</style>
 
       <div className="hero-container">
@@ -439,16 +492,41 @@ export default function HeroChapter() {
               <span className="cta-arrow" aria-hidden="true">↗</span>
             </Link>
           </div>
+
+          <p className="hero-intake-status">{modeCopy.heroEyebrow}</p>
         </div>
 
-        {/* Right Column: Restored Pure Architectural Planes (Original 4-Plane Geometry, Flat) */}
-        <div className="hero-visual" aria-hidden="true">
-          <div className="hero-architecture-planes">
-            <div ref={planeCRef} className="plane plane-c" />
-            <div ref={planeARef} className="plane plane-a" />
-            <div ref={planeBRef} className="plane plane-b" />
-            <div ref={planeDRef} className="plane plane-d" />
-            <div ref={seamRef} className="plane gold-seam" />
+        {/* Right Column: the four constituencies — Company Profile, slide 1 */}
+        <div className="hero-visual">
+          <div ref={indexRef} className="hero-index">
+            <div className="hero-index-row">
+              <span className="hero-index-dot" aria-hidden="true" />
+              <span className="hero-index-inner">
+                <span className="hero-index-name">Founders</span>
+                <span className="hero-index-desc">Insight, conviction and accountability</span>
+              </span>
+            </div>
+            <div className="hero-index-row">
+              <span className="hero-index-dot" aria-hidden="true" />
+              <span className="hero-index-inner">
+                <span className="hero-index-name">Builders</span>
+                <span className="hero-index-desc">Hands-on execution</span>
+              </span>
+            </div>
+            <div className="hero-index-row">
+              <span className="hero-index-dot" aria-hidden="true" />
+              <span className="hero-index-inner">
+                <span className="hero-index-name">Partners</span>
+                <span className="hero-index-desc">Funding, expertise and markets</span>
+              </span>
+            </div>
+            <div className="hero-index-row">
+              <span className="hero-index-dot" aria-hidden="true" />
+              <span className="hero-index-inner">
+                <span className="hero-index-name">Companies</span>
+                <span className="hero-index-desc">Real businesses, winning their own clients</span>
+              </span>
+            </div>
           </div>
         </div>
       </div>

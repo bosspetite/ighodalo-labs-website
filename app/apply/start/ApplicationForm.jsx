@@ -138,7 +138,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
           font: 600 11px/1 'Space Grotesk', sans-serif;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
         }
 
         .app-path-switch-link {
@@ -152,7 +152,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
         }
 
         .app-path-switch-link:hover {
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
         }
 
         /* Main Form Frame */
@@ -245,8 +245,8 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
         }
 
         .app-entry-chip {
-          background: #FAF9F6;
-          border: 1px solid var(--line, #E2E0DA);
+          background: #FFFFFF;
+          border: 1px solid var(--control-line, #7B8E8B);
           border-radius: 3px;
           padding: 12px 14px;
           cursor: pointer;
@@ -260,7 +260,6 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
 
         .app-entry-chip:hover {
           border-color: var(--forest, #183A37);
-          background: #FFFFFF;
         }
 
         .app-entry-chip.is-selected {
@@ -273,7 +272,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
           width: 14px;
           height: 14px;
           border-radius: 50%;
-          border: 2px solid #A4ACA8;
+          border: 2px solid var(--control-line, #7B8E8B);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -282,7 +281,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
         }
 
         .app-entry-chip.is-selected .app-chip-radio-circle {
-          border-color: var(--gold, #B8933F);
+          border-color: var(--gold-text, #7A5F1E);
           background: var(--gold, #B8933F);
         }
 
@@ -306,7 +305,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
 
         .app-field-hint {
           font-size: 12px;
-          color: #7A7D84;
+          color: rgba(24, 58, 55, 0.72);
           line-height: 1.4;
           margin: 0;
         }
@@ -320,7 +319,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
           line-height: 1.5;
           color: var(--black, #1C1C1C);
           background: #FFFFFF;
-          border: 1px solid var(--line, #E2E0DA);
+          border: 1px solid var(--control-line, #7B8E8B);
           border-radius: 3px;
           box-sizing: border-box;
           transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -433,7 +432,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
         .app-route-brief {
           margin: 0 0 36px;
           padding: 18px 20px;
-          background: #FAF9F6;
+          background: #FFFFFF;
           border-left: 3px solid var(--gold, #B8933F);
           border-radius: 0 3px 3px 0;
         }
@@ -478,7 +477,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
           align-items: center;
           gap: 6px;
           padding: 14px 28px;
-          background: #FAF9F6;
+          background: #FFFFFF;
           border: 1px solid var(--line, #E2E0DA);
           border-radius: 3px;
         }
@@ -487,7 +486,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
           font: 600 11px/1 'Space Grotesk', sans-serif;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: var(--gold, #B8933F);
+          color: var(--gold-text, #7A5F1E);
         }
 
         .app-reference strong {
