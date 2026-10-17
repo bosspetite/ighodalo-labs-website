@@ -29,9 +29,10 @@ export default function Team() {
 
       <PageSection
         ground="milk"
+        tight
         eyebrow="The core"
         title="Who runs the studio."
-        lead="The core owns standards, coordination, shared infrastructure, governance support and the venture reviews."
+        lead="One person, deliberately. The core grows only when there is real capacity to support more ventures well, not before."
       >
         <style>{`
           .tm-core {
@@ -148,6 +149,7 @@ export default function Team() {
 
       <PageSection
         ground="warm"
+        tight
         eyebrow="Builders"
         title="Some of the builders working with us."
         lead="Real ventures are where builders develop real judgement. The network is open now."
@@ -156,7 +158,7 @@ export default function Team() {
           .tm-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 14px;
+            gap: clamp(26px, 2.6vw, 34px) clamp(18px, 2vw, 26px);
           }
 
           @media (max-width: 960px) {
@@ -171,14 +173,19 @@ export default function Team() {
             .tm-grid { grid-template-columns: 1fr; }
           }
 
+          /*
+            No card around each builder. Eleven people in a four column grid
+            always leaves one empty slot, and a boxed grid makes that slot look
+            like a missing person. Without the boxes it reads as whitespace, the
+            page gets shorter, and the portraits carry the section the way the
+            Company Profile does.
+          */
           .tm-builder {
-            background: var(--pg-card);
-            border: 1px solid var(--pg-hair);
-            border-radius: 2px;
-            padding: 22px 20px 24px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--pg-hair);
             min-width: 0;
           }
 
@@ -190,8 +197,10 @@ export default function Team() {
           /* photo and monogram share one box so the grid stays even */
           .tm-badge {
             display: block;
-            width: 150px;
-            height: 150px;
+            width: 100%;
+            max-width: 150px;
+            aspect-ratio: 1 / 1;
+            height: auto;
             border-radius: 2px;
             background: #183A37;
             color: #C9A54E;
@@ -212,7 +221,6 @@ export default function Team() {
 
           .tm-builder-name {
             margin: 0;
-            min-height: 2.6em;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
             font-size: 16.5px;
             font-weight: 700;

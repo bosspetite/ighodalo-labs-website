@@ -541,7 +541,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
             <div className="app-success-box" role="status" aria-live="polite" tabIndex={-1} ref={successRef}>
               <div className="app-success-icon" aria-hidden="true">✓</div>
               <h2 className="app-success-title">
-                {activePath === 'founder' ? intakeCopy.founderSuccessTitle : 'Registration received.'}
+                {activePath === 'founder' ? intakeCopy.founderSuccessTitle : 'Thank you, we have your details.'}
               </h2>
               <p className="app-success-msg">
                 {activePath === 'founder'
@@ -562,8 +562,8 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
               </div>
               <p className="app-success-msg">
                 {result.acknowledgementPending
-                  ? 'We could not send your confirmation email just now, but your submission is stored. Keep this reference and quote it if you write to hello@ighodalolabs.com.'
-                  : `A confirmation email with this reference is on its way to ${email.trim()}. If it does not arrive, check your spam folder or write to hello@ighodalolabs.com quoting your reference.`}
+                  ? 'Your submission is safely stored, but our confirmation email did not go out just now. Please keep this reference and quote it if you write to hello@ighodalolabs.com, and we will pick it up from there.'
+                  : `We have sent a confirmation with this reference to ${email.trim()}. If it has not arrived in a few minutes, it is worth checking your spam folder, or write to hello@ighodalolabs.com quoting your reference and we will help.`}
               </p>
               <Link className="button button-primary" href="/">Return to homepage ↗</Link>
             </div>

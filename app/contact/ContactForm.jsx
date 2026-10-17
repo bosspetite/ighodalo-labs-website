@@ -258,15 +258,15 @@ export default function ContactForm({ turnstileSiteKey = '' }) {
 
       {isSuccess ? (
         <div className="cf-success" role="status" aria-live="polite" tabIndex={-1} ref={successRef}>
-          <h2 className="cf-success-title">Message received.</h2>
+          <h2 className="cf-success-title">Thank you, we have your message.</h2>
           {result.reference && <p className="cf-reference">Your reference <strong>{result.reference}</strong></p>}
           <ol>
             {NEXT_STEPS.contact.map((step) => <li key={step}>{step}</li>)}
           </ol>
           <p>
             {result.acknowledgementPending
-              ? 'We could not send your confirmation email just now, but your message is stored. Keep this reference and quote it if you write to hello@ighodalolabs.com.'
-              : `A confirmation email with this reference is on its way to ${email.trim()}. If it does not arrive, check your spam folder.`}
+              ? 'Your message is safely stored, but our confirmation email did not go out just now. Please keep this reference and quote it if you write to hello@ighodalolabs.com, and we will pick it up from there.'
+              : `We have sent a confirmation with this reference to ${email.trim()}. If it has not arrived in a few minutes, it is worth checking your spam folder.`}
           </p>
         </div>
       ) : (

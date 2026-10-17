@@ -40,6 +40,14 @@ const GROUNDS = {
 
 export default function PageSection({
   ground = 'milk',
+  /*
+    `tight` cuts the vertical padding for sections that hold little content.
+    The standard padding is sized for a dense section; on a short one it reads
+    as emptiness rather than air. The two selectors below are mutually
+    exclusive, so a tight section cannot inherit the standard padding from
+    another instance of the same ground elsewhere on the page.
+  */
+  tight = false,
   eyebrow,
   title,
   lead,
@@ -50,7 +58,7 @@ export default function PageSection({
   const g = GROUNDS[ground] || GROUNDS.milk;
 
   return (
-    <section className={`pg-section pg-${ground}`} id={id} aria-label={label || eyebrow || title}>
+    <section className={`pg-section pg-${ground}${tight ? ' pg-tight' : ''}`} id={id} aria-label={label || eyebrow || title}>
       <style>{`
         .pg-section.pg-${ground} {
           background-color: ${g.bg};
@@ -61,7 +69,14 @@ export default function PageSection({
           --pg-rule: ${g.rule};
           --pg-hair: ${g.hair};
           --pg-card: ${g.card};
+        }
+
+        .pg-section.pg-${ground}:not(.pg-tight) {
           padding: clamp(72px, 8.5vw, 118px) 0;
+        }
+
+        .pg-section.pg-${ground}.pg-tight {
+          padding: clamp(46px, 5.2vw, 74px) 0;
         }
       `}</style>
       <style>{`
