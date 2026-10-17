@@ -155,22 +155,28 @@ export default function Team() {
         lead="Real ventures are where builders develop real judgement. The network is open now."
       >
         <style>{`
+          /*
+            Six across, matching the Company Profile builder slide. Six columns
+            makes each portrait wider than the old four column grid did, and
+            still puts eleven people in two rows instead of three, so the
+            section is both bigger and shorter.
+          */
           .tm-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: clamp(26px, 2.6vw, 34px) clamp(18px, 2vw, 26px);
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: clamp(26px, 2.6vw, 34px) clamp(14px, 1.6vw, 22px);
           }
 
-          @media (max-width: 960px) {
+          @media (max-width: 1180px) {
+            .tm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+          }
+
+          @media (max-width: 860px) {
             .tm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
           }
 
-          @media (max-width: 680px) {
+          @media (max-width: 560px) {
             .tm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          }
-
-          @media (max-width: 420px) {
-            .tm-grid { grid-template-columns: 1fr; }
           }
 
           /*
@@ -195,24 +201,42 @@ export default function Team() {
           }
 
           /* photo and monogram share one box so the grid stays even */
+          /*
+            Portrait, not square. The deck crops 4 by 5, which keeps the head
+            and shoulders and makes a face read larger at the same width. The
+            gold bar beneath each portrait is the deck's own device.
+          */
           .tm-badge {
             display: block;
             width: 100%;
-            max-width: 150px;
-            aspect-ratio: 1 / 1;
+            aspect-ratio: 4 / 5;
             height: auto;
-            border-radius: 2px;
+            border-radius: 2px 2px 0 0;
             background: #183A37;
             color: #C9A54E;
             flex-shrink: 0;
+            border-bottom: 3px solid #B8933F;
           }
 
           span.tm-badge {
             display: flex;
             align-items: center;
             justify-content: center;
-            font: 700 40px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.04em;
+            background: #183A37;
+            font: 600 15px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.08em;
+          }
+
+          span.tm-badge::before {
+            content: attr(data-initials);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 1px solid #C9A54E;
+            color: #C9A54E;
           }
 
           .tm-builder-copy {
@@ -234,6 +258,39 @@ export default function Team() {
             font-size: 14px;
             line-height: 1.5;
             color: var(--pg-body);
+          }
+
+          .tm-join {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid var(--pg-hair);
+            min-width: 0;
+          }
+
+          .tm-join p {
+            margin: 0;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -0.015em;
+            color: var(--gold-text);
+          }
+
+          .tm-join-link {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--pg-body);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+          }
+
+          .tm-join-link:hover,
+          .tm-join-link:focus-visible {
+            color: var(--pg-heading);
           }
 
           .tm-cta-row {
@@ -283,9 +340,9 @@ export default function Team() {
           {ORDERED_BUILDERS.map((b) => (
             <article key={b.name} className="tm-builder">
               {b.photo ? (
-                <img className="tm-badge tm-badge-img" src={b.photo} alt={b.name} width="150" height="150" loading="lazy" />
+                <img className="tm-badge tm-badge-img" src={b.photo} alt={b.name} width="200" height="250" loading="lazy" />
               ) : (
-                <span className="tm-badge" aria-hidden="true">{b.initials}</span>
+                <span className="tm-badge" data-initials={b.initials} aria-hidden="true" />
               )}
               <div className="tm-builder-copy">
                 <h3 className="tm-builder-name">{b.name}</h3>
@@ -293,17 +350,14 @@ export default function Team() {
               </div>
             </article>
           ))}
-        </div>
 
-        <div className="tm-cta-row">
-          <p>
-            Builders can join the network now. When a venture needs what you bring, we may invite you into
-            its Venture Pod.
-          </p>
-          <Link className="tm-cta-link" href="/builders">
-            <span>About the Builders Network</span>
-            <span aria-hidden="true">→</span>
-          </Link>
+          {/* The deck gives its twelfth cell to this line. So does the page. */}
+          <div className="tm-join">
+            <p>Builders can join the network now.</p>
+            <Link className="tm-join-link" href="/builders">
+              About the Builders Network <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
         </div>
       </PageSection>
 
