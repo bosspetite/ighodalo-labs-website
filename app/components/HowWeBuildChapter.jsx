@@ -222,7 +222,11 @@ export default function HowWeBuildChapter() {
           font-family: 'Hanken Grotesk', -apple-system, sans-serif;
           font-size: clamp(18px, 1.35vw, 21px);
           font-weight: 700;
-          color: rgba(24, 58, 55, 0.6);
+          /* 0.74 alpha, not 0.6. At 0.6 this blended to #6d817d on the warm
+             sunken ground, which is 3.46:1 and fails WCAG AA for text this
+             size. 0.74 gives 5.04:1 and still reads muted next to the
+             active item, which stays full strength at #183A37. */
+          color: rgba(24, 58, 55, 0.74);
           margin: 0;
           line-height: 1.3;
           transition: color 200ms ease;

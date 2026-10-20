@@ -403,9 +403,13 @@ export default function Header() {
       </div>
 
       <div
+        /* inert, not just aria-hidden: the drawer stays in the DOM when closed
+           because it only fades out, so its links were still reachable by Tab.
+           inert removes them from the tab order and the accessibility tree. */
         id="mobile-nav-drawer"
         className={`mobile-nav-drawer ${open ? 'is-open' : ''}`}
         aria-hidden={!open}
+        inert={!open}
       >
         <ul className="mobile-nav-list">
           <li>
