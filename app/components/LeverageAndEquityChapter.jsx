@@ -89,12 +89,43 @@ const SIGNALS = [
   look like images dropped onto the page instead of part of it.
 */
 /*
-  These were drawn SVG figures: a loop and a split, with boxes and arrows.
-  They read as clip art next to the rest of the page. Studios at this level do
-  not draw the idea, they set it. Each signal is now three numbered columns
-  held apart by hairlines, which carries the same sequence using the type
-  scale and rules the rest of the site already uses.
+  Three numbered columns carried the words but lost the shape, and the shape
+  is the argument. Judgment is a loop: a person asks, the work runs, a person
+  decides, and the asking starts again. Equity is a split: one holding divided
+  by the person who already owns it.
+
+  The text stays in HTML so it wraps properly at every width. Only the
+  connective geometry is drawn, so the figure explains the relationship
+  instead of decorating it.
 */
+
+function LoopRail() {
+  return (
+    <svg className="sig-rail" viewBox="0 0 600 58" aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <marker id="loop-tip" markerWidth="7" markerHeight="7" refX="5.4" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 z" fill="#B8933F" />
+        </marker>
+      </defs>
+      <path
+        d="M560 6 L560 30 Q560 44 546 44 L54 44 Q40 44 40 30 L40 10"
+        fill="none"
+        stroke="#B8933F"
+        strokeWidth="1.2"
+        markerEnd="url(#loop-tip)"
+      />
+    </svg>
+  );
+}
+
+function SplitBar() {
+  return (
+    <svg className="sig-bar" viewBox="0 0 600 14" aria-hidden="true" preserveAspectRatio="none">
+      <rect x="0" y="3" width="408" height="8" fill="#183A37" opacity="0.88" />
+      <rect x="412" y="3" width="188" height="8" fill="#B8933F" />
+    </svg>
+  );
+}
 
 export default function LeverageAndEquityChapter() {
   const sectionRef = useRef(null);
@@ -494,6 +525,39 @@ export default function LeverageAndEquityChapter() {
           min-width: 0;
         }
 
+        .sig-shape { display: block; }
+
+        .sig-bar,
+        .sig-rail {
+          display: block;
+          width: 100%;
+        }
+
+        .sig-bar { height: 14px; margin-bottom: 9px; }
+        .sig-rail { height: 52px; margin-top: 2px; }
+
+        .sig-shape-note {
+          display: block;
+          font: 700 10px/1.3 'Space Grotesk', monospace, sans-serif;
+          letter-spacing: 0.13em;
+          text-transform: uppercase;
+          color: var(--gold-text, #7A5F1E);
+        }
+
+        .sig-shape-loop { margin-top: 4px; }
+
+        .sig-shape-loop .sig-shape-note {
+          text-align: center;
+          margin-top: -14px;
+        }
+
+        /* the arc needs width to read. On a phone the columns stack, so the
+           loop shortens rather than spanning nothing useful. */
+        @media (max-width: 760px) {
+          .sig-rail { height: 30px; }
+          .sig-shape-loop .sig-shape-note { margin-top: -6px; text-align: left; }
+        }
+
         .sig-steps {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -732,6 +796,13 @@ export default function LeverageAndEquityChapter() {
               </div>
 
               <div className="leverage-figure">
+                {s.id === 'equity' && (
+                  <div className="sig-shape">
+                    <SplitBar />
+                    <span className="sig-shape-note">One holding, divided by the person who owns it</span>
+                  </div>
+                )}
+
                 <div className="sig-steps">
                   {s.steps.map((step, i) => (
                     <div className="sig-step" key={step.foot}>
@@ -742,6 +813,13 @@ export default function LeverageAndEquityChapter() {
                     </div>
                   ))}
                 </div>
+
+                {s.id === 'judgment' && (
+                  <div className="sig-shape sig-shape-loop">
+                    <LoopRail />
+                    <span className="sig-shape-note">And the asking starts again</span>
+                  </div>
+                )}
               </div>
             </article>
           ))}

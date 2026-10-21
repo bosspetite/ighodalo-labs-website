@@ -3,6 +3,7 @@ import Image from 'next/image';
 import PageIntro from '../components/PageIntro';
 import { pageMetadata } from '../../lib/site.mjs';
 import { isPrelaunch } from '../../lib/intake-mode.mjs';
+import { POD_SKILLS } from '../../lib/studio-content.mjs';
 
 export const metadata = pageMetadata({
   title: 'About',
@@ -10,14 +11,13 @@ export const metadata = pageMetadata({
   path: '/about'
 });
 
-const builderDisciplines = [
-  'Product and design',
-  'Engineering and AI',
-  'Operations and finance',
-  'Legal and governance',
-  'Sales and growth',
-  'Research and sector expertise'
-];
+/*
+  This page used to list six disciplines of its own invention: "Product and
+  design", "Engineering and AI" and so on. Company Profile page 10 says a Pod
+  draws from twelve named skills, and /ventures and /builders both show those
+  twelve. Three pages, two different answers. It now reads the same list the
+  rest of the site reads.
+*/
 
 export default function About() {
   const isPre = isPrelaunch();
@@ -168,35 +168,18 @@ export default function About() {
         }
 
         .about-builders-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 20px;
-        }
-
-        @media (max-width: 768px) {
-          .about-builders-grid {
-            grid-template-columns: 1fr;
-            gap: 12px;
-          }
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
         }
 
         .about-builder-item {
-          background: #F5F4F1;
-          border-left: 3px solid var(--gold, #B8933F);
-          padding: 20px 24px;
-          display: flex;
-          align-items: baseline;
-          gap: 14px;
-        }
-
-        .about-builder-idx {
-          font: 700 13px/1 'Space Grotesk', sans-serif;
-          color: var(--gold-text, #7A5F1E);
-        }
-
-        .about-builder-label {
-          font: 600 15px/1.3 'Space Grotesk', sans-serif;
-          color: var(--forest, #183A37);
+          border: 1px solid rgba(245, 244, 241, 0.26);
+          border-radius: 3px;
+          padding: 9px 13px;
+          font: 600 13px/1.3 'Space Grotesk', monospace, sans-serif;
+          letter-spacing: 0.02em;
+          color: rgba(245, 244, 241, 0.92);
         }
 
         /* Operating Principles (Unboxed Editorial Columns) */
@@ -250,35 +233,39 @@ export default function About() {
         }
 
         /* What This Means in Practice (Editorial Close) */
+        /*
+          This was a warm white card sitting on the green ground, 48px of
+          padding and a two column split that collapsed to a cramped box on a
+          phone. It read as something pasted onto the page. The statement now
+          sits directly on the ground under a rule, like every other block.
+        */
         .about-practice-box {
-          background: #F5F4F1;
-          border-radius: 4px;
-          padding: 48px;
-          border: 1px solid rgba(245, 244, 241, 0.16);
           display: grid;
           grid-template-columns: 240px 1fr;
-          gap: 48px;
-          align-items: center;
+          gap: clamp(20px, 3vw, 48px);
+          border-top: 2px solid rgba(245, 244, 241, 0.32);
+          padding-top: 24px;
           margin-bottom: 56px;
         }
 
         @media (max-width: 768px) {
           .about-practice-box {
             grid-template-columns: 1fr;
-            gap: 20px;
-            padding: 32px 24px;
+            gap: 12px;
           }
         }
 
         .about-practice-label {
-          font: 700 18px/1.2 'Space Grotesk', sans-serif;
-          color: var(--forest, #183A37);
+          font: 700 11px/1.3 'Space Grotesk', monospace, sans-serif;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #C9A54E;
         }
 
         .about-practice-text {
-          font-size: 15.5px;
-          line-height: 1.65;
-          color: var(--graphite, #3B3F46);
+          font-size: 16px;
+          line-height: 1.62;
+          color: rgba(245, 244, 241, 0.88);
           margin: 0;
         }
 
@@ -513,11 +500,8 @@ export default function About() {
             </div>
 
             <div className="about-builders-grid">
-              {builderDisciplines.map((item, i) => (
-                <div key={item} className="about-builder-item">
-                  <span className="about-builder-idx">0{i + 1}</span>
-                  <span className="about-builder-label">{item}</span>
-                </div>
+              {POD_SKILLS.map((item) => (
+                <span key={item} className="about-builder-item">{item}</span>
               ))}
             </div>
           </div>

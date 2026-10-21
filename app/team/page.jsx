@@ -176,7 +176,19 @@ export default function Team() {
           }
 
           @media (max-width: 560px) {
-            .tm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .tm-grid {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 20px 14px;
+            }
+
+            .tm-builder { gap: 9px; padding-top: 12px; }
+
+            .tm-builder-name { font-size: 15px; }
+
+            .tm-builder-role {
+              font-size: 12.5px;
+              min-height: calc(2 * 1.45em);
+            }
           }
 
           /*
@@ -253,11 +265,17 @@ export default function Team() {
             color: var(--pg-heading);
           }
 
+          /*
+            Roles run to one, two or three lines, so the gold bars under the
+            portraits lined up but nothing below them did. Reserving two lines
+            gives every row a common baseline without stretching the short ones.
+          */
           .tm-builder-role {
             margin: 5px 0 0;
-            font-size: 14px;
-            line-height: 1.5;
+            font-size: 13.5px;
+            line-height: 1.45;
             color: var(--pg-body);
+            min-height: calc(2 * 1.45em);
           }
 
           .tm-join {
