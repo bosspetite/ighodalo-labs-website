@@ -25,6 +25,15 @@ export default function HeroChapter() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
+    /*
+      These entrances animate transform only, deliberately. They used to start
+      from opacity 0, which hid text the server had already painted: measured
+      on the live site, the headline was visible at 66ms, blanked at 554ms when
+      GSAP ran, then faded back. That flicker is visible on a slow connection
+      and it pushed Largest Contentful Paint to 4.2s, because the hero lead is
+      the biggest text block on a phone. Sliding without fading keeps the same
+      sense of movement and lets the text paint once and stay.
+    */
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
@@ -33,8 +42,8 @@ export default function HeroChapter() {
         const lines = headlineRef.current.querySelectorAll('span');
         tl.fromTo(
           lines,
-          { opacity: 0, y: 36 },
-          { opacity: 1, y: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' }
+          { y: 36 },
+          { y: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' }
         );
       }
 
@@ -45,8 +54,8 @@ export default function HeroChapter() {
       if (indexRows.length) {
         tl.fromTo(
           indexRows,
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.68, stagger: 0.09, ease: 'power3.out', clearProps: 'transform' },
+          { y: 18 },
+          { y: 0, duration: 0.68, stagger: 0.09, ease: 'power3.out', clearProps: 'transform' },
           '-=0.6'
         );
       }
@@ -66,8 +75,8 @@ export default function HeroChapter() {
       if (narrativeRef.current) {
         tl.fromTo(
           narrativeRef.current,
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.6 },
+          { y: 16 },
+          { y: 0, duration: 0.6 },
           '-=0.4'
         );
       }
@@ -75,8 +84,8 @@ export default function HeroChapter() {
       if (actionsRef.current) {
         tl.fromTo(
           actionsRef.current,
-          { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.5 },
+          { y: 14 },
+          { y: 0, duration: 0.5 },
           '-=0.4'
         );
       }

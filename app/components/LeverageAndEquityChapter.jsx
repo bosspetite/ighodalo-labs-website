@@ -55,14 +55,24 @@ const SIGNALS = [
     tag: 'The AI Operating Layer',
     statement: 'Human judgment leads. AI accelerates the work.',
     caption:
-      'A person frames the question and a person decides what the answer means. AI only shortens the distance between the two. Accountability never moves to the machine.'
+      'A person frames the question and a person decides what the answer means. AI only shortens the distance between the two. Accountability never moves to the machine.',
+    steps: [
+      { name: 'Human', foot: 'Frames the question', body: 'A person sets the question and the constraints worth working inside.' },
+      { name: 'AI', foot: 'Runs the work', body: 'The work runs at speed. More tests, faster learning, fewer resources spent reaching proof.', key: true },
+      { name: 'Human', foot: 'Decides what it means', body: 'A person decides what the answer means and carries the consequence of it.' }
+    ]
   },
   {
     id: 'equity',
     tag: 'Builder Equity Credo',
     statement: 'Value creators share in the value they help create.',
     caption:
-      'The founder sets aside part of their own equity as a builder pool. Builders earn from it by contribution, so ownership follows the work rather than the job title.'
+      'The founder sets aside part of their own equity as a builder pool. Builders earn from it by contribution, so ownership follows the work rather than the job title.',
+    steps: [
+      { name: 'Kept', foot: "The founder's own equity", body: 'The founder keeps control of the company. Nothing here changes who leads it.' },
+      { name: 'Builder pool', foot: 'Set aside by the founder', body: 'Part of their own equity, theirs to give rather than ours to take.', key: true },
+      { name: 'Earned', foot: 'By contribution, by vesting', body: 'Builders earn from the pool as they work, so ownership follows the work and not the job title.' }
+    ]
   }
 ];
 
@@ -78,126 +88,13 @@ const SIGNALS = [
   Both sit directly on the section ground. Boxing them in dark panels made them
   look like images dropped onto the page instead of part of it.
 */
-function JudgmentLoopFigure() {
-  const STAGES = [
-    { x: 10, role: 'HUMAN', l1: 'Frames the', l2: 'question' },
-    { x: 150, role: 'AI', l1: 'Runs the work', l2: 'at speed' },
-    { x: 290, role: 'HUMAN', l1: 'Decides what', l2: 'it means' }
-  ];
-
-  return (
-    <svg
-      className="sig-figure"
-      viewBox="0 0 400 180"
-      preserveAspectRatio="xMidYMid meet"
-      role="img"
-      aria-label="A loop. A person frames the question, AI runs the work at speed, then a person decides what it means. An arc returns from the end back to the start, where the next question is asked more sharply."
-    >
-      {STAGES.map((s, i) => {
-        const centre = s.x + 48;
-        const gold = s.role === 'AI';
-        return (
-          <g key={i}>
-            <text className="sig-idx" x={s.x} y={12}>
-              {String(i + 1).padStart(2, '0')}
-            </text>
-            <rect
-              className={gold ? 'sig-box-gold' : 'sig-box'}
-              x={s.x}
-              y={22}
-              width={96}
-              height={46}
-              rx={2}
-            />
-            <text
-              className={gold ? 'sig-role-dark' : 'sig-role'}
-              x={centre}
-              y={50}
-              textAnchor="middle"
-            >
-              {s.role}
-            </text>
-            <text className="sig-note" x={centre} y={90} textAnchor="middle">
-              {s.l1}
-            </text>
-            <text className="sig-note" x={centre} y={103} textAnchor="middle">
-              {s.l2}
-            </text>
-          </g>
-        );
-      })}
-
-      <path className="sig-flow" d="M 112 45 H 142" />
-      <polygon className="sig-arrow" points="146,45 139,41.5 139,48.5" />
-      <path className="sig-flow" d="M 252 45 H 282" />
-      <polygon className="sig-arrow" points="286,45 279,41.5 279,48.5" />
-
-      {/*
-        The return arc runs outside the label columns, not through them. Its
-        legs sit at x=6 and x=394, clear of the centred captions beneath each
-        box, and it dips below them before coming back up.
-      */}
-      <path className="sig-loop" d="M 394 70 C 394 148, 6 148, 6 70" />
-      <polygon className="sig-arrow-gold" points="6,62 2,70 10,70" />
-      <text className="sig-loop-label" x={200} y={170} textAnchor="middle">
-        and the next question is a sharper one
-      </text>
-    </svg>
-  );
-}
-
-function BuilderPoolFigure() {
-  return (
-    <svg
-      className="sig-figure"
-      viewBox="0 0 400 150"
-      preserveAspectRatio="xMidYMid meet"
-      role="img"
-      aria-label="A split. The founder's own equity divides in two. The larger part stays with the founder, who keeps control. The other part becomes a builder pool, which builders earn from by contribution and receive through vesting."
-    >
-      <text className="sig-idx" x={6} y={12}>
-        THE FOUNDER&rsquo;S OWN EQUITY
-      </text>
-
-      {/* the stem divides once */}
-      <path className="sig-flow" d="M 12 26 V 118" />
-
-      <path className="sig-flow" d="M 12 46 H 42" />
-      <polygon className="sig-arrow" points="46,46 39,42.5 39,49.5" />
-      <text className="sig-role" x={56} y={44}>
-        KEPT
-      </text>
-      <text className="sig-note" x={56} y={62}>
-        The founder keeps control
-      </text>
-
-      <path className="sig-flow" d="M 12 118 H 42" />
-      <polygon className="sig-arrow" points="46,118 39,114.5 39,121.5" />
-
-      <rect className="sig-box-gold" x="56" y="96" width="112" height="44" rx={2} />
-      <text className="sig-role-dark" x={112} y={114} textAnchor="middle">
-        BUILDER
-      </text>
-      <text className="sig-role-dark" x={112} y={130} textAnchor="middle">
-        POOL
-      </text>
-
-      <path className="sig-flow" d="M 172 118 H 202" />
-      <polygon className="sig-arrow" points="206,118 199,114.5 199,121.5" />
-      <text className="sig-note" x={216} y={114}>
-        Earned by contribution
-      </text>
-      <text className="sig-note" x={216} y={128}>
-        Released by vesting
-      </text>
-    </svg>
-  );
-}
-
-const FIGURES = {
-  ai: JudgmentLoopFigure,
-  equity: BuilderPoolFigure
-};
+/*
+  These were drawn SVG figures: a loop and a split, with boxes and arrows.
+  They read as clip art next to the rest of the page. Studios at this level do
+  not draw the idea, they set it. Each signal is now three numbered columns
+  held apart by hairlines, which carries the same sequence using the type
+  scale and rules the rest of the site already uses.
+*/
 
 export default function LeverageAndEquityChapter() {
   const sectionRef = useRef(null);
@@ -592,65 +489,64 @@ export default function LeverageAndEquityChapter() {
           border-top: 1px solid rgba(24, 58, 55, 0.16);
         }
 
-        .sig-figure {
-          width: 100%;
-          height: auto;
-          display: block;
-          overflow: visible;
+        .sig-steps {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
         }
 
-        /*
-          Strokes carry meaning here, so they clear 3:1 against #EDEBE6.
-          Forest at 0.60 gives 3.47:1. Anything lighter failed.
-        */
-        .sig-box { fill: none; stroke: rgba(24, 58, 55, 0.6); stroke-width: 1; }
-        .sig-box-gold { fill: #B8933F; stroke: rgba(24, 58, 55, 0.6); stroke-width: 1; }
-        .sig-flow { fill: none; stroke: rgba(24, 58, 55, 0.6); stroke-width: 1; }
-        .sig-loop { fill: none; stroke: #7A5F1E; stroke-width: 1.25; stroke-dasharray: 4 4; }
-        .sig-arrow { fill: rgba(24, 58, 55, 0.78); }
-        .sig-arrow-gold { fill: #7A5F1E; }
-        .sig-rule { stroke: rgba(24, 58, 55, 0.16); stroke-width: 1; }
-
-        .sig-idx {
-          font-family: 'Space Grotesk', monospace, sans-serif;
-          font-size: 9.5px;
-          font-weight: 700;
-          letter-spacing: 0.14em;
-          fill: #7A5F1E;
+        .sig-step {
+          display: flex;
+          flex-direction: column;
+          padding: 0 clamp(14px, 1.6vw, 26px);
+          border-left: 1px solid rgba(24, 58, 55, 0.16);
+          min-width: 0;
         }
 
-        .sig-role {
+        .sig-step:first-child {
+          border-left: 0;
+          padding-left: 0;
+        }
+
+        .sig-step-num {
           font-family: 'Space Grotesk', monospace, sans-serif;
-          font-size: 12px;
-          font-weight: 700;
+          font-size: 11.5px;
+          font-weight: 600;
           letter-spacing: 0.1em;
-          fill: #183A37;
+          color: rgba(24, 58, 55, 0.55);
+          margin: 0 0 6px;
         }
 
-        .sig-role-dark {
-          font-family: 'Space Grotesk', monospace, sans-serif;
-          font-size: 10px;
+        .sig-step-name {
+          font-family: 'Hanken Grotesk', Arial, sans-serif;
+          font-size: clamp(18px, 1.7vw, 23px);
           font-weight: 700;
-          letter-spacing: 0.12em;
-          fill: #102C2B;
+          letter-spacing: -0.015em;
+          line-height: 1.15;
+          color: #183A37;
+          margin: 0 0 10px;
         }
 
-        .sig-note {
-          font-family: 'Hanken Grotesk', Arial, sans-serif;
+        .sig-step-name.is-key {
+          color: #7A5F1E;
+        }
+
+        .sig-step-body {
+          margin: 0 0 16px;
+          font-size: 14px;
+          line-height: 1.6;
+          color: #4A5052;
+        }
+
+        .sig-step-foot {
+          margin-top: auto;
+          padding-top: 12px;
+          border-top: 1px solid rgba(24, 58, 55, 0.16);
+          font-family: 'Space Grotesk', monospace, sans-serif;
           font-size: 10.5px;
-          fill: #4A5052;
-        }
-
-        .sig-loop-label {
-          font-family: 'Hanken Grotesk', Arial, sans-serif;
-          font-size: 10.5px;
-          fill: #7A5F1E;
-        }
-
-        .sig-foot {
-          font-family: 'Hanken Grotesk', Arial, sans-serif;
-          font-size: 10px;
-          fill: #4A5052;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: rgba(24, 58, 55, 0.6);
         }
 
         .leverage-caption {
@@ -707,6 +603,21 @@ export default function LeverageAndEquityChapter() {
 
           .leverage-figure {
             max-width: 100%;
+          }
+
+          .sig-steps {
+            grid-template-columns: 1fr;
+          }
+
+          .sig-step {
+            border-left: 0;
+            border-top: 1px solid rgba(24, 58, 55, 0.16);
+            padding: 20px 0 0;
+          }
+
+          .sig-step:first-child {
+            border-top: 0;
+            padding-top: 0;
           }
         }
       `}</style>
@@ -802,22 +713,28 @@ export default function LeverageAndEquityChapter() {
         </div>
 
         <div ref={gridRef} className="leverage-grid">
-          {SIGNALS.map((s) => {
-            const Figure = FIGURES[s.id];
-            return (
-              <article key={s.id} className="leverage-card">
-                <div className="leverage-copy">
-                  <span className="leverage-signal-tag">{s.tag}</span>
-                  <h3 className="leverage-statement">{s.statement}</h3>
-                  <p className="leverage-caption">{s.caption}</p>
-                </div>
+          {SIGNALS.map((s) => (
+            <article key={s.id} className="leverage-card">
+              <div className="leverage-copy">
+                <span className="leverage-signal-tag">{s.tag}</span>
+                <h3 className="leverage-statement">{s.statement}</h3>
+                <p className="leverage-caption">{s.caption}</p>
+              </div>
 
-                <div className="leverage-figure">
-                  <Figure />
+              <div className="leverage-figure">
+                <div className="sig-steps">
+                  {s.steps.map((step, i) => (
+                    <div className="sig-step" key={step.foot}>
+                      <p className="sig-step-num">{String(i + 1).padStart(2, '0')}</p>
+                      <h4 className={step.key ? 'sig-step-name is-key' : 'sig-step-name'}>{step.name}</h4>
+                      <p className="sig-step-body">{step.body}</p>
+                      <p className="sig-step-foot">{step.foot}</p>
+                    </div>
+                  ))}
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

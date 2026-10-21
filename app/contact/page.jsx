@@ -93,26 +93,6 @@ export default function Contact() {
             color: var(--gold-text, #7A5F1E);
           }
 
-          .contact-whatsapp {
-            margin: 14px 0 0;
-            font-size: 15px;
-            line-height: 1.6;
-            color: #4A5052;
-          }
-
-          .contact-whatsapp a {
-            color: inherit;
-            font-weight: 600;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            text-decoration-thickness: 1px;
-          }
-
-          .contact-whatsapp a:hover,
-          .contact-whatsapp a:focus-visible {
-            color: #7A5F1E;
-          }
-
           .contact-email-link {
             font: 700 clamp(18px, 5.2vw, 48px)/1.15 'Hanken Grotesk', sans-serif;
             letter-spacing: -0.025em;
@@ -225,14 +205,6 @@ export default function Contact() {
               </a>
               <p className="contact-reassurance">
                 We thoroughly review every email we receive and respond as soon as we can. There are no gatekeepers or rigid criteria for reaching out.
-              </p>
-              {/* The number the Company Profile and the partner brochure both carry. */}
-              <p className="contact-whatsapp">
-                Prefer WhatsApp? Message us on{' '}
-                <a href="https://wa.me/2347062023568" target="_blank" rel="noopener noreferrer">
-                  +234 706 202 3568
-                </a>
-                .
               </p>
             </div>
 

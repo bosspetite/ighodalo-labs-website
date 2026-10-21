@@ -47,7 +47,42 @@ export default function Ventures() {
 
           .vg-card {
             background: var(--pg-card);
-            padding: 30px 28px 32px;
+            padding: 0 0 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+          }
+
+          /*
+            Every card opens with a brand band carrying the venture name on the
+            forest ground. Before this the first thing in a card was a 34px
+            founder thumbnail, which read as an avatar rather than a company,
+            and four of the nine had no photo at all so the rows did not match.
+            The band gives all nine the same opening and leaves room for the
+            real logos when they are added.
+          */
+          .vg-mark {
+            background: var(--pg-heading);
+            min-height: 92px;
+            display: flex;
+            align-items: center;
+            padding: 20px 28px;
+            margin-bottom: 8px;
+          }
+
+          .vg-mark-name {
+            margin: 0;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: clamp(20px, 1.9vw, 25px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: #F5F4F1;
+          }
+
+          .vg-body {
+            padding: 0 28px;
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -86,17 +121,21 @@ export default function Ventures() {
           .vg-founder-row {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 13px;
             min-width: 0;
+            padding-top: 14px;
+            border-top: 1px solid var(--pg-hair);
           }
 
           .vg-founder-photo {
-            width: 34px;
-            height: 34px;
+            width: 56px;
+            height: 56px;
             border-radius: 2px;
             object-fit: cover;
+            object-position: center top;
             display: block;
             flex-shrink: 0;
+            filter: grayscale(1) contrast(1.04);
           }
 
           .vg-founder {
@@ -200,18 +239,21 @@ export default function Ventures() {
         <div className="vg-grid">
           {VENTURES.map((v) => (
             <article key={v.slug} className="vg-card">
-              <div className="vg-top">
-                <h3 className="vg-name">{v.name}</h3>
-                <span className="vg-stage">{v.stage}</span>
+              <div className="vg-mark">
+                <h3 className="vg-mark-name">{v.name}</h3>
               </div>
-              <div className="vg-founder-row">
-                {v.founderPhoto && (
-                  <img className="vg-founder-photo" src={v.founderPhoto} alt={v.founder} width="34" height="34" loading="lazy" />
-                )}
-                <p className="vg-founder">{v.founder}</p>
-              </div>
-              <p className="vg-tagline">{v.tagline}</p>
-              <p className="vg-summary">{v.summary}</p>
+              <div className="vg-body">
+                <div className="vg-top">
+                  <span className="vg-stage">{v.stage}</span>
+                </div>
+                <p className="vg-tagline">{v.tagline}</p>
+                <p className="vg-summary">{v.summary}</p>
+                <div className="vg-founder-row">
+                  {v.founderPhoto && (
+                    <img className="vg-founder-photo" src={v.founderPhoto} alt={v.founder} width="56" height="56" loading="lazy" />
+                  )}
+                  <p className="vg-founder">{v.founder}</p>
+                </div>
               <details className="vg-more">
                 <summary className="vg-more-q">
                   <span>What the studio did</span>
@@ -219,6 +261,7 @@ export default function Ventures() {
                 </summary>
                 <p className="vg-detail">{v.detail}</p>
               </details>
+              </div>
             </article>
           ))}
         </div>

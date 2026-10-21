@@ -142,10 +142,15 @@ export default function PeopleAndAIChapter() {
         /* Editorial Role Navigation Rail (Unboxed, Pure Typography + Traveling Indicator) */
         .role-nav-rail {
           display: flex;
+          /* Wraps rather than scrolls. At 390px the four tabs need 516px in a
+             358px rail, so Venture Architects was cut mid-word and Venture Pods
+             was off screen entirely, with the scrollbar hidden below so nothing
+             signalled there was more. Wrapping shows all four. */
+          flex-wrap: wrap;
           gap: clamp(20px, 3.5vw, 44px);
+          row-gap: 2px;
           border-bottom: 1px solid rgba(24, 58, 55, 0.14);
           margin-bottom: 24px;
-          overflow-x: auto;
           scrollbar-width: none;
         }
 
@@ -156,7 +161,10 @@ export default function PeopleAndAIChapter() {
         .role-nav-item {
           background: transparent;
           border: none;
-          padding: 0 0 14px;
+          /* 10px of head room takes the tap target from 34px to 44px, the
+             minimum comfortable touch size. The underline indicator is pinned
+             to the bottom, so it does not move. */
+          padding: 10px 0 14px;
           font-family: 'Space Grotesk', monospace, sans-serif;
           font-size: clamp(13px, 1.1vw, 15px);
           font-weight: 600;

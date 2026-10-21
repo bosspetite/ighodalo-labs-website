@@ -262,11 +262,13 @@ export default function Team() {
 
           .tm-join {
             display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding-top: 16px;
-            border-top: 1px solid var(--pg-hair);
-            min-width: 0;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px 28px;
+            margin-top: clamp(32px, 4vw, 48px);
+            padding-top: 22px;
+            border-top: 2px solid var(--pg-rule);
           }
 
           .tm-join p {
@@ -351,13 +353,19 @@ export default function Team() {
             </article>
           ))}
 
-          {/* The deck gives its twelfth cell to this line. So does the page. */}
-          <div className="tm-join">
-            <p>Builders can join the network now.</p>
-            <Link className="tm-join-link" href="/builders">
-              About the Builders Network <span aria-hidden="true">&rarr;</span>
-            </Link>
-          </div>
+        </div>
+
+        {/*
+          This used to sit inside the portrait grid as a twelfth cell, so it
+          lined up beside faces as though it were another person. It is a
+          closing line about the network, not a member of it, so it now sits
+          below the grid on its own rule.
+        */}
+        <div className="tm-join">
+          <p className="tm-join-text">Builders can join the network now.</p>
+          <Link className="tm-join-link" href="/builders">
+            About the Builders Network <span aria-hidden="true">&rarr;</span>
+          </Link>
         </div>
       </PageSection>
 

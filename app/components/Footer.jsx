@@ -179,14 +179,6 @@ export default function Footer() {
             <a href="mailto:hello@ighodalolabs.com" className="footer-email-link">
               hello@ighodalolabs.com <span>↗</span>
             </a>
-            <a
-              href="https://wa.me/2347062023568"
-              className="footer-email-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              +234 706 202 3568 <span>↗</span>
-            </a>
 
             {/* Only profiles marked live in lib/studio-content.mjs appear here. */}
             {social.length > 0 && (
