@@ -394,4 +394,39 @@ body{overflow-x:hidden}
 }
 
 
+/* ------------------------------------------------------------------
+   TOUCH TARGET SIZING
+   Standalone call to action links across the site carried no vertical
+   padding, leaving them 13px to 26px tall. Phones need 44px.
 
+   These are plain text links with no border or background, so the
+   padding is invisible and the matching negative margin keeps every
+   layout exactly as it is. Only the two links that do have a visible
+   box use min-height instead, so their boxes are not redrawn.
+
+   Scoped to 960px and below. Pointer devices keep the current design.
+------------------------------------------------------------------ */
+@media (max-width: 960px) {
+  .explore-link,
+  .how-router-link,
+  .lifecycle-link,
+  .hiw-cta-link,
+  .tm-join-link,
+  .app-path-switch-link,
+  .contact-email-link,
+  .contact-action-link {
+    padding-block: 16px;
+    margin-block: -16px;
+  }
+
+  /* these two carry a visible box, so grow them instead of padding them */
+  .hero-link-secondary,
+  .app-entry-chip {
+    min-height: 44px;
+  }
+
+  /* 11px of padding landed at 43.69px, just under the line */
+  .footer-nav-link {
+    padding-block: 12px;
+  }
+}
