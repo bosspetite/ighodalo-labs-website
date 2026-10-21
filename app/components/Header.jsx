@@ -274,7 +274,21 @@ export default function Header() {
             padding: 0;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            /* the hairline under each link carries the rhythm now, so the
+               gap moves into the links themselves and each one reaches 44px */
+            gap: 0;
+          }
+
+          .mnav-heading {
+            margin: 18px 0 2px;
+            font: 700 10px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #B8933F;
+          }
+
+          .mnav-contact {
+            margin-top: 18px;
           }
 
           .mobile-nav-list a {
@@ -288,7 +302,7 @@ export default function Header() {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 10px 0;
+            padding: 13px 0;
             border-bottom: 1px solid rgba(24, 58, 55, 0.08);
             transition: color 180ms ease, border-bottom-color 180ms ease, padding-left 180ms ease;
           }
@@ -413,54 +427,71 @@ export default function Header() {
         aria-hidden={!open}
         inert={!open}
       >
-        <ul className="mobile-nav-list">
-          <li>
+        {/*
+          The drawer used to list only Home, How it works, About and Contact,
+          while the site has Ventures, Team, Builders, Events and Insights as
+          well. Those pages were reachable only from the footer. The grouping
+          below mirrors the footer, which is the site's own structure.
+        */}
+        <nav className="mobile-nav-list">
+          <Link
+            ref={firstLinkRef}
+            href="/"
+            className={`mnav-link ${pathname === '/' ? 'active' : ''}`}
+            onClick={() => setOpen(false)}
+          >
+            Home
+          </Link>
+
+          <span className="mnav-heading">Studio</span>
+          {[
+            ['/how-it-works', 'How it works'],
+            ['/ventures', 'Ventures'],
+            ['/team', 'Team'],
+            ['/about', 'About']
+          ].map(([href, label]) => (
             <Link
-              ref={firstLinkRef}
-              href="/"
-              className={pathname === '/' ? 'active' : ''}
+              key={href}
+              href={href}
+              className={`mnav-link ${isActive(href) ? 'active' : ''}`}
               onClick={() => setOpen(false)}
             >
-              Home
+              {label}
             </Link>
-          </li>
-          <li>
+          ))}
+
+          <span className="mnav-heading">Network</span>
+          {[
+            ['/builders', 'Builders Network'],
+            ['/events', 'Events'],
+            ['/insights', 'Insights']
+          ].map(([href, label]) => (
             <Link
-              href="/how-it-works"
-              className={isActive('/how-it-works') ? 'active' : ''}
+              key={href}
+              href={href}
+              className={`mnav-link ${isActive(href) ? 'active' : ''}`}
               onClick={() => setOpen(false)}
             >
-              How it works
+              {label}
             </Link>
-          </li>
-          <li>
-            <Link
-              href="/about"
-              className={isActive('/about') ? 'active' : ''}
-              onClick={() => setOpen(false)}
-            >
-              About
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/contact"
-              className={isActive('/contact') ? 'active' : ''}
-              onClick={() => setOpen(false)}
-            >
-              Contact
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/apply"
-              className="mobile-apply-btn"
-              onClick={() => setOpen(false)}
-            >
-              {headerBtnText}
-            </Link>
-          </li>
-        </ul>
+          ))}
+
+          <Link
+            href="/contact"
+            className={`mnav-link mnav-contact ${isActive('/contact') ? 'active' : ''}`}
+            onClick={() => setOpen(false)}
+          >
+            Contact
+          </Link>
+
+          <Link
+            href="/apply"
+            className="mobile-apply-btn"
+            onClick={() => setOpen(false)}
+          >
+            {headerBtnText}
+          </Link>
+        </nav>
       </div>
     </header>
   );
