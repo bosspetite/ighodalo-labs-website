@@ -55,9 +55,16 @@ export default function Footer() {
         }
 
         @media (max-width: 560px) {
+          /* One full width column made the footer a very long scroll.
+             The link columns now sit two up, with the brand block
+             spanning the full width above them. */
           .footer-grid {
-            grid-template-columns: 1fr;
-            gap: 36px;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px 24px;
+          }
+
+          .footer-brand-col {
+            grid-column: 1 / -1;
           }
         }
 

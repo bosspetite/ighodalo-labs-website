@@ -370,6 +370,33 @@ export default function Ventures() {
             font-weight: 600;
           }
 
+          /*
+            The deck keeps these as two separate columns, "so we bring"
+            for people and "and provide" for resources. Merging them hid
+            the point that a Pod supplies what a company is short of,
+            which is not always more people.
+          */
+          .vg-brings {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+          }
+
+          .vg-brings-label {
+            flex: none;
+            min-width: 84px;
+            font: 700 10px/1.3 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--pg-body);
+            opacity: 0.72;
+          }
+
+          .vg-chips-res li {
+            border-style: dashed;
+          }
+
           .vg-chips {
             display: flex;
             flex-wrap: wrap;
@@ -447,11 +474,22 @@ export default function Ventures() {
               </div>
               <div className="vg-flow-cell vg-flow-move">
                 <p className="vg-flow-constraint">{e.constraint}</p>
-                <ul className="vg-chips">
-                  {e.brings.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
+                <div className="vg-brings">
+                  <span className="vg-brings-label">So we bring</span>
+                  <ul className="vg-chips">
+                    {e.brings.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="vg-brings">
+                  <span className="vg-brings-label">And provide</span>
+                  <ul className="vg-chips vg-chips-res">
+                    {e.provides.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
                 <p className="vg-flow-goal">
                   <span className="vg-flow-goal-label">The goal</span>
                   {e.goal}
