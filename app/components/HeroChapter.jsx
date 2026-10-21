@@ -349,7 +349,7 @@ export default function HeroChapter() {
           display: block;
         }
 
-        /* Right Column: who the studio brings together — Company Profile, slide 1 */
+        /* Right Column: who the studio brings together, Company Profile, slide 1 */
         .hero-visual {
           position: relative;
           width: 100%;
@@ -505,7 +505,7 @@ export default function HeroChapter() {
           <p className="hero-intake-status">{modeCopy.heroEyebrow}</p>
         </div>
 
-        {/* Right Column: the four constituencies — Company Profile, slide 1 */}
+        {/* Right Column: the four constituencies, Company Profile, slide 1 */}
         <div className="hero-visual">
           <div ref={indexRef} className="hero-index">
             <div className="hero-index-row">

@@ -715,7 +715,7 @@ export default function EntryConvergence() {
 
         {/* ================= DESKTOP CONVERGENCE DIAGRAM ================= */}
         <div className="ec-desktop-layout">
-          {/* Left Wing Nodes (01–04) */}
+          {/* Left Wing Nodes (01 to 04) */}
           <div className="ec-wing ec-wing-left" role="tablist" aria-label="Early Stage Entry States">
             {leftStates.map((st, i) => {
               const globalIndex = i;
@@ -783,7 +783,7 @@ export default function EntryConvergence() {
             </div>
           </div>
 
-          {/* Right Wing Nodes (05–08) */}
+          {/* Right Wing Nodes (05 to 08) */}
           <div className="ec-wing ec-wing-right" role="tablist" aria-label="Maturity Stage Entry States">
             {rightStates.map((st, i) => {
               const globalIndex = i + 4;
@@ -820,7 +820,7 @@ export default function EntryConvergence() {
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
-            {/* Left Connectors (Rows 01–04 into Hub) */}
+            {/* Left Connectors (Rows 01 to 04 into Hub) */}
             {leftStates.map((st, i) => {
               const startY = 26 + i * 92;
               const isActive = activeIndex === i;
@@ -833,7 +833,7 @@ export default function EntryConvergence() {
               );
             })}
 
-            {/* Right Connectors (Rows 05–08 into Hub) */}
+            {/* Right Connectors (Rows 05 to 08 into Hub) */}
             {rightStates.map((st, i) => {
               const startY = 26 + i * 92;
               const isActive = activeIndex === i + 4;

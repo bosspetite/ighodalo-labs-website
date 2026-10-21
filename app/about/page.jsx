@@ -337,15 +337,14 @@ export default function About() {
           color: rgba(245, 244, 241, 0.74);
         }
 
+        /* Six statements, ruled like a ledger rather than caged in cells. */
         .about-horizon-list {
           margin: 0;
           padding: 0;
           list-style: none;
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 1px;
-          background: rgba(245, 244, 241, 0.16);
-          border: 1px solid rgba(245, 244, 241, 0.16);
+          column-gap: clamp(24px, 3.2vw, 52px);
         }
 
         @media (max-width: 620px) {
@@ -353,36 +352,45 @@ export default function About() {
         }
 
         .about-horizon-list li {
-          background: #183A37;
-          padding: 15px 18px;
+          padding: 14px 0 15px;
+          border-top: 1px solid rgba(245, 244, 241, 0.16);
           font-size: 14.5px;
           line-height: 1.5;
           color: rgba(245, 244, 241, 0.88);
-          min-height: 56px;
-          display: flex;
-          align-items: center;
+          min-width: 0;
         }
 
         .about-funding {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 1px;
-          background: rgba(245, 244, 241, 0.16);
-          border: 1px solid rgba(245, 244, 241, 0.16);
+          gap: clamp(22px, 3vw, 44px);
+          border-top: 2px solid rgba(245, 244, 241, 0.32);
+          padding-top: 26px;
           margin-bottom: 56px;
         }
 
-        @media (max-width: 860px) {
-          .about-funding { grid-template-columns: 1fr; }
-        }
-
         .about-funding-cell {
-          background: #183A37;
-          padding: 24px 22px 26px;
           display: flex;
           flex-direction: column;
           gap: 9px;
           min-width: 0;
+          padding-left: clamp(16px, 2vw, 30px);
+          border-left: 1px solid rgba(245, 244, 241, 0.16);
+        }
+
+        .about-funding-cell:first-child {
+          padding-left: 0;
+          border-left: none;
+        }
+
+        @media (max-width: 860px) {
+          .about-funding { grid-template-columns: 1fr; gap: 0; }
+          .about-funding-cell {
+            padding: 22px 0 0;
+            border-left: none;
+            border-top: 1px solid rgba(245, 244, 241, 0.16);
+          }
+          .about-funding-cell:first-child { border-top: none; padding-top: 4px; }
         }
 
         .about-funding-label {

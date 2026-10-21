@@ -172,7 +172,7 @@ export default function LifecycleChapter() {
           margin: 0 0 clamp(44px, 5vw, 64px);
         }
 
-        /* Lifecycle flow — Company Profile, slide 11 */
+        /* Lifecycle flow, Company Profile, slide 11 */
         .lifecycle-flow {
           position: relative;
           display: grid;
@@ -273,7 +273,7 @@ export default function LifecycleChapter() {
           outline-offset: 6px;
         }
 
-        /* Evidence gate — Company Profile, slide 11 */
+        /* Evidence gate, Company Profile, slide 11 */
         .evidence-band {
           display: grid;
           grid-template-columns: 0.9fr 2.1fr;
@@ -437,7 +437,7 @@ export default function LifecycleChapter() {
           We move ventures through defined stage gates. Progress is validated by empirical evidence rather than theoretical projection.
         </p>
 
-        {/* Stage rail — Company Profile, slide 11 */}
+        {/* Stage rail, Company Profile, slide 11 */}
         <div
           ref={flowRef}
           className="lifecycle-flow"
@@ -468,7 +468,7 @@ export default function LifecycleChapter() {
           })}
         </div>
 
-        {/* Evidence gate — Company Profile, slide 11 */}
+        {/* Evidence gate, Company Profile, slide 11 */}
         <div ref={evidenceRef} className="evidence-band">
           <div>
             <span className="evidence-cadence">Every 90 days, at least</span>

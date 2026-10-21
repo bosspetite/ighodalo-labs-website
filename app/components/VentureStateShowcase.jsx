@@ -269,7 +269,7 @@ export default function VentureStateShowcase() {
           transform: translateX(2px);
         }
 
-        /* State Selector Rail — Clean Editorial Slider (No 01-08 numbers) */
+        /* State Selector Rail, Clean Editorial Slider (No 01-08 numbers) */
         .vss-rail-container {
           position: relative;
           margin-bottom: 48px;
@@ -555,7 +555,7 @@ export default function VentureStateShowcase() {
             />
           </div>
 
-          {/* Clean Content Panel (40%) — No 01/08 counter */}
+          {/* Clean Content Panel (40%), No 01/08 counter */}
           <div className="vss-content-panel">
             <h3 className="vss-state-name">{activeState.title}</h3>
             <p className="vss-state-desc">{activeState.summary}</p>

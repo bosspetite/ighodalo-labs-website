@@ -116,26 +116,22 @@ export default function Builders() {
         lead="A Venture Pod is multidisciplinary. You do not need to cover all of it. You need to be genuinely good at some of it."
       >
         <style>{`
+          /* A list of twelve words is a list, not a spreadsheet. Same
+             treatment as the capability set on the ventures page. */
           .bn-skills {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 1px;
-            background: var(--pg-hair);
-            border: 1px solid var(--pg-hair);
-          }
-
-          @media (max-width: 860px) {
-            .bn-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
           }
 
           .bn-skill {
             background: var(--pg-card);
-            padding: 20px 18px;
-            font: 600 13.5px/1.35 'Space Grotesk', monospace, sans-serif;
+            border: 1px solid var(--pg-hair);
+            border-radius: 3px;
+            padding: 9px 13px;
+            font: 600 13px/1.3 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.02em;
             color: var(--pg-heading);
-            min-height: 66px;
-            display: flex;
-            align-items: center;
           }
 
           .bn-roles {
@@ -198,25 +194,39 @@ export default function Builders() {
         lead="This is the part people most often ask about, so here it is without the hedging."
       >
         <style>{`
+          /* Three facts, read across. The columns were right; the box
+             around them was what made it look like a table. A strong top
+             rule and hairline dividers instead, as on the home page. */
           .bn-facts {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1px;
-            background: var(--pg-hair);
-            border: 1px solid var(--pg-hair);
-          }
-
-          @media (max-width: 860px) {
-            .bn-facts { grid-template-columns: 1fr; }
+            gap: clamp(22px, 3vw, 44px);
+            border-top: 2px solid var(--pg-rule);
+            padding-top: 26px;
           }
 
           .bn-fact {
-            background: var(--pg-card);
-            padding: 28px 26px 30px;
             display: flex;
             flex-direction: column;
             gap: 10px;
             min-width: 0;
+            padding-left: clamp(16px, 2vw, 30px);
+            border-left: 1px solid var(--pg-hair);
+          }
+
+          .bn-fact:first-child {
+            padding-left: 0;
+            border-left: none;
+          }
+
+          @media (max-width: 860px) {
+            .bn-facts { grid-template-columns: 1fr; gap: 0; }
+            .bn-fact {
+              padding: 22px 0 0;
+              border-left: none;
+              border-top: 1px solid var(--pg-hair);
+            }
+            .bn-fact:first-child { border-top: none; padding-top: 4px; }
           }
 
           .bn-fact h3 {

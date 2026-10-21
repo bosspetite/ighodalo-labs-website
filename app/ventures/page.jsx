@@ -296,45 +296,47 @@ export default function Ventures() {
             margin-bottom: clamp(44px, 5vw, 64px);
           }
 
-          .vg-flow-head,
+          /*
+            This was a four column table with a header row. A table is for
+            values you compare down a column. These are two short stories:
+            a company, what was blocking it, what the Pod brought, what the
+            goal was. They are now numbered rows, matching the step columns
+            used on the home page, so the site speaks one language.
+          */
           .vg-flow-row {
             display: grid;
-            grid-template-columns: 0.9fr 1fr 1.3fr 1fr;
-            gap: clamp(16px, 2.4vw, 32px);
-          }
-
-          .vg-flow-head {
-            padding: 14px 0;
-            border-bottom: 1px solid var(--pg-hair);
-          }
-
-          .vg-flow-head span {
-            font: 700 10.5px/1.3 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--gold-text);
-          }
-
-          .vg-flow-row {
-            padding: 22px 0;
+            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+            gap: clamp(20px, 3vw, 52px);
+            padding: 26px 0 28px;
             border-bottom: 1px solid var(--pg-hair);
             align-items: start;
           }
 
+          .vg-flow-num {
+            font: 600 11.5px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.1em;
+            color: var(--pg-body);
+            opacity: 0.6;
+            margin: 0 0 8px;
+          }
+
+          .vg-flow-move {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+          }
+
+          .vg-flow-goal-label {
+            display: block;
+            font: 700 10px/1.3 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+            margin-bottom: 6px;
+          }
+
           @media (max-width: 860px) {
-            .vg-flow-head { display: none; }
-            .vg-flow-row { grid-template-columns: 1fr; gap: 10px; }
-            .vg-flow-cell:nth-child(2)::before { content: 'What is stopping it'; }
-            .vg-flow-cell:nth-child(3)::before { content: 'So the Pod brings'; }
-            .vg-flow-cell:nth-child(4)::before { content: 'The goal'; }
-            .vg-flow-cell:nth-child(n+2)::before {
-              display: block;
-              margin-bottom: 4px;
-              font: 700 10px/1.3 'Space Grotesk', monospace, sans-serif;
-              letter-spacing: 0.12em;
-              text-transform: uppercase;
-              color: var(--gold-text);
-            }
+            .vg-flow-row { grid-template-columns: 1fr; gap: 16px; }
           }
 
           .vg-flow-venture {
@@ -403,26 +405,26 @@ export default function Ventures() {
             color: var(--gold-text);
           }
 
+          /*
+            Twelve words in twelve bordered rectangles read as a spreadsheet,
+            not a capability set. They are a list, so they are set as a list:
+            tags that wrap, sized by their own content rather than forced into
+            equal cells. Reference studios present capability sets this way.
+          */
           .vg-skills {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 1px;
-            background: var(--pg-hair);
-            border: 1px solid var(--pg-hair);
-          }
-
-          @media (max-width: 860px) {
-            .vg-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
           }
 
           .vg-skill {
             background: var(--pg-card);
-            padding: 20px 18px;
-            font: 600 13.5px/1.35 'Space Grotesk', monospace, sans-serif;
+            border: 1px solid var(--pg-hair);
+            border-radius: 3px;
+            padding: 9px 13px;
+            font: 600 13px/1.3 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.02em;
             color: var(--pg-heading);
-            min-height: 66px;
-            display: flex;
-            align-items: center;
           }
 
           .vg-note {
@@ -436,31 +438,24 @@ export default function Ventures() {
 
         {/* constraint -> capability -> goal, the way a Pod is actually assembled */}
         <div className="vg-flow">
-          <div className="vg-flow-head">
-            <span>The venture</span>
-            <span>What is stopping it</span>
-            <span>So the Pod brings</span>
-            <span>The goal</span>
-          </div>
-
-          {POD_EXAMPLES.map((e) => (
+          {POD_EXAMPLES.map((e, i) => (
             <div key={e.venture} className="vg-flow-row">
               <div className="vg-flow-cell">
+                <p className="vg-flow-num">{String(i + 1).padStart(2, '0')}</p>
                 <strong className="vg-flow-venture">{e.venture}</strong>
                 <span className="vg-flow-context">{e.context}</span>
               </div>
-              <div className="vg-flow-cell">
+              <div className="vg-flow-cell vg-flow-move">
                 <p className="vg-flow-constraint">{e.constraint}</p>
-              </div>
-              <div className="vg-flow-cell">
                 <ul className="vg-chips">
                   {e.brings.map((b) => (
                     <li key={b}>{b}</li>
                   ))}
                 </ul>
-              </div>
-              <div className="vg-flow-cell">
-                <p className="vg-flow-goal">{e.goal}</p>
+                <p className="vg-flow-goal">
+                  <span className="vg-flow-goal-label">The goal</span>
+                  {e.goal}
+                </p>
               </div>
             </div>
           ))}

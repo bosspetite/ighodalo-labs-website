@@ -232,13 +232,11 @@ export default function LeverageAndEquityChapter() {
           margin: 0 0 clamp(48px, 5.5vw, 76px);
         }
 
-        /* Operating-layer diagram — Company Profile, slide 8 */
+        /* Operating layer, from Company Profile slide 8 */
         .leverage-caps {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 1px;
-          background: rgba(24, 58, 55, 0.14);
-          border: 1px solid rgba(24, 58, 55, 0.14);
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
           list-style: none;
           margin: 0 0 clamp(28px, 3.4vw, 40px);
           padding: 0;
@@ -251,12 +249,12 @@ export default function LeverageAndEquityChapter() {
 
         .leverage-caps li {
           background: #F5F4F1;
-          padding: 16px 18px;
-          font: 600 13.5px/1.35 'Space Grotesk', monospace, sans-serif;
+          border: 1px solid rgba(24, 58, 55, 0.18);
+          border-radius: 3px;
+          padding: 9px 13px;
+          font: 600 13px/1.3 'Space Grotesk', monospace, sans-serif;
+          letter-spacing: 0.02em;
           color: #183A37;
-          min-height: 58px;
-          display: flex;
-          align-items: center;
         }
 
         .leverage-proof {

@@ -40,26 +40,38 @@ export default function Events() {
             color: var(--gold-text);
           }
 
+          /* Event details read as a ruled line of facts, not three boxes. */
           .ev-facts {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1px;
-            background: var(--pg-hair);
-            border: 1px solid var(--pg-hair);
+            gap: clamp(22px, 3vw, 44px);
+            border-top: 2px solid var(--pg-rule);
+            padding-top: 24px;
             margin-bottom: clamp(32px, 4vw, 48px);
           }
 
-          @media (max-width: 760px) {
-            .ev-facts { grid-template-columns: 1fr; }
-          }
-
           .ev-fact {
-            background: var(--pg-card);
-            padding: 24px 24px 26px;
             display: flex;
             flex-direction: column;
             gap: 8px;
             min-width: 0;
+            padding-left: clamp(16px, 2vw, 28px);
+            border-left: 1px solid var(--pg-hair);
+          }
+
+          .ev-fact:first-child {
+            padding-left: 0;
+            border-left: none;
+          }
+
+          @media (max-width: 760px) {
+            .ev-facts { grid-template-columns: 1fr; gap: 0; }
+            .ev-fact {
+              padding: 18px 0 0;
+              border-left: none;
+              border-top: 1px solid var(--pg-hair);
+            }
+            .ev-fact:first-child { border-top: none; padding-top: 2px; }
           }
 
           .ev-fact-label {

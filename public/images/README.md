@@ -117,25 +117,25 @@ Removed: the seven AI generated files listed under Retired above, plus
 page, and the handoff bars synthetic people from the site.
 
 
-## 2026-10-11 — Homepage and About photography refresh
+## 2026-10-11: Homepage and About photography refresh
 
 Every live image slot now holds a distinct photograph. No image is used twice.
-All subjects are Black / African. Source: Pexels (Pexels Licence — free for
+All subjects are Black / African. Source: Pexels (Pexels Licence, free for
 commercial use, no attribution required, no model release implied).
 
 | File | Pexels ID | Slot | Subject |
 |---|---|---|---|
-| capability-engineering.jpg | 9301508 | How We Build 01 — Product & Engineering | Developer at a workstation |
-| capability-strategy.jpg | 9432625 | How We Build 02 — Strategy & Commercial Design | Two operators over a business plan and unit charts |
-| capability-ai-systems.jpg | 8204353 | How We Build 03 — AI Systems & Automation | Analyst reading live dashboards |
-| capability-governance.jpg | 8730980 | How We Build 04 — Operations & Governance | Signing and reviewing formal documents |
-| capability-distribution.jpg | 5934215 | How We Build 05 — Distribution & Traction | Small-business owner serving her own market |
-| role-founders.jpg | 5955103 | People — Founders | Founder portrait |
-| role-builders.jpg | 33176070 | People — Builders Network | Builder at a development workstation |
-| role-architects.jpg | 7792860 | People — Venture Architects | Practitioner at a live planning wall |
-| role-pods.jpg | 9430878 | People — Venture Pods | Multidisciplinary squad around one table |
+| capability-engineering.jpg | 9301508 | How We Build 01: Product & Engineering | Developer at a workstation |
+| capability-strategy.jpg | 9432625 | How We Build 02: Strategy & Commercial Design | Two operators over a business plan and unit charts |
+| capability-ai-systems.jpg | 8204353 | How We Build 03: AI Systems & Automation | Analyst reading live dashboards |
+| capability-governance.jpg | 8730980 | How We Build 04: Operations & Governance | Signing and reviewing formal documents |
+| capability-distribution.jpg | 5934215 | How We Build 05: Distribution & Traction | Small-business owner serving her own market |
+| role-founders.jpg | 5955103 | People: Founders | Founder portrait |
+| role-builders.jpg | 33176070 | People: Builders Network | Builder at a development workstation |
+| role-architects.jpg | 7792860 | People: Venture Architects | Practitioner at a live planning wall |
+| role-pods.jpg | 9430878 | People: Venture Pods | Multidisciplinary squad around one table |
 | dignity-economic-choice.jpg | 8547396 | Economic Dignity | Professional with the standing to choose |
-| about-studio-session.jpg | 9490623 | About — photographic spread | Working session over one laptop |
+| about-studio-session.jpg | 9490623 | About: photographic spread | Working session over one laptop |
 
 All files delivered at 1800px on the long edge, cropped to the aspect ratio of
 the frame they sit in, progressive JPEG, quality 86.
@@ -149,7 +149,7 @@ the frame they sit in, progressive JPEG, quality 86.
 Files retained on disk; still referenced only by archived components.
 
 
-## 2026-10-11 (second pass) — photography re-cast for visual variety
+## 2026-10-11 (second pass): photography re-cast for visual variety
 
 First pass gave every slot a unique file but the images still resembled each
 other: four were "person at a desk with monitors", four were head-and-shoulders
@@ -158,15 +158,15 @@ images share a register.
 
 | File | Pexels ID | Register | Slot |
 |---|---|---|---|
-| capability-engineering.jpg | 8276196 | Macro detail — hands on a keyboard | How We Build 01 |
-| capability-strategy.jpg | 9490635 | Overhead flat-lay — plan and charts | How We Build 02 |
+| capability-engineering.jpg | 8276196 | Macro detail: hands on a keyboard | How We Build 01 |
+| capability-strategy.jpg | 9490635 | Overhead flat-lay: plan and charts | How We Build 02 |
 | capability-ai-systems.jpg | 6466141 | Infrastructure, no people | How We Build 03 |
 | capability-governance.jpg | 8550500 | Wide formal meeting room | How We Build 04 |
 | capability-distribution.jpg | 6995138 | Doorstep handover, goods reaching a customer | How We Build 05 |
-| role-founders.jpg | 38499729 | Full body, outdoors, street | People — Founders |
-| role-builders.jpg | 12903349 | Side light at a monitor | People — Builders Network |
-| role-architects.jpg | 8123827 | Senior practitioner at a whiteboard | People — Venture Architects |
-| role-pods.jpg | 9430878 | Standing huddle over one table | People — Venture Pods |
+| role-founders.jpg | 38499729 | Full body, outdoors, street | People: Founders |
+| role-builders.jpg | 12903349 | Side light at a monitor | People: Builders Network |
+| role-architects.jpg | 8123827 | Senior practitioner at a whiteboard | People: Venture Architects |
+| role-pods.jpg | 9430878 | Standing huddle over one table | People: Venture Pods |
 | dignity-economic-choice.jpg | 8297146 | Figure at a window, open outlook | Economic Dignity |
 | about-studio-session.jpg | 9301262 | Wide workspace interior | About |
 
