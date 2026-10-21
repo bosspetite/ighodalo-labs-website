@@ -5,6 +5,29 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { getIntakeMode, isPrelaunch, INTAKE_MODE_COPY } from '../../lib/intake-mode.mjs';
 
+/*
+  One list, used by both the desktop bar and the mobile drawer. They had
+  drifted apart: the menus offered four destinations while the site had
+  thirteen, so Ventures, Team, Builders, Events and Insights could only be
+  reached from the footer. Keeping both menus on this array stops that
+  happening again. The grouping mirrors the footer.
+*/
+const NAV_STUDIO = [
+  ['/how-it-works', 'How it works'],
+  ['/ventures', 'Ventures'],
+  ['/team', 'Team'],
+  ['/about', 'About']
+];
+
+const NAV_NETWORK = [
+  ['/builders', 'Builders Network'],
+  ['/events', 'Events'],
+  ['/insights', 'Insights']
+];
+
+/* The bar is narrower than a drawer, so Builders Network shortens there. */
+const NAV_DESKTOP_LABELS = { '/builders': 'Builders' };
+
 export default function Header() {
   const pathname = usePathname();
   const onHome = pathname === '/';
@@ -114,10 +137,22 @@ export default function Header() {
         .nav-links-desktop {
           display: flex;
           align-items: center;
-          gap: 28px;
+          gap: 24px;
           list-style: none;
           margin: 0;
           padding: 0;
+        }
+
+        /* the bar now carries eight destinations, so it steps down
+           before it reaches the drawer breakpoint at 900px */
+        @media (max-width: 1280px) {
+          .nav-links-desktop { gap: 17px; }
+          .nav-links-desktop a { font-size: 12px; letter-spacing: 0.05em; }
+        }
+
+        @media (max-width: 1080px) {
+          .nav-links-desktop { gap: 12px; }
+          .nav-links-desktop a { font-size: 11px; letter-spacing: 0.03em; }
         }
 
         .nav-links-desktop a {
@@ -376,26 +411,13 @@ export default function Header() {
 
         <nav className="nav-center-group" aria-label="Primary navigation">
           <ul className="nav-links-desktop">
-            <li>
-              <Link href="/" className={pathname === '/' ? 'active' : ''}>
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link href="/how-it-works" className={isActive('/how-it-works') ? 'active' : ''}>
-                How it works
-              </Link>
-            </li>
-            <li>
-              <Link href="/about" className={isActive('/about') ? 'active' : ''}>
-                About
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className={isActive('/contact') ? 'active' : ''}>
-                Contact
-              </Link>
-            </li>
+            {[...NAV_STUDIO, ...NAV_NETWORK, ['/contact', 'Contact']].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className={isActive(href) ? 'active' : ''}>
+                  {NAV_DESKTOP_LABELS[href] || label}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link href="/apply" className="nav-apply-btn">
                 {headerBtnText}
@@ -444,12 +466,7 @@ export default function Header() {
           </Link>
 
           <span className="mnav-heading">Studio</span>
-          {[
-            ['/how-it-works', 'How it works'],
-            ['/ventures', 'Ventures'],
-            ['/team', 'Team'],
-            ['/about', 'About']
-          ].map(([href, label]) => (
+          {NAV_STUDIO.map(([href, label]) => (
             <Link
               key={href}
               href={href}
@@ -461,11 +478,7 @@ export default function Header() {
           ))}
 
           <span className="mnav-heading">Network</span>
-          {[
-            ['/builders', 'Builders Network'],
-            ['/events', 'Events'],
-            ['/insights', 'Insights']
-          ].map(([href, label]) => (
+          {NAV_NETWORK.map(([href, label]) => (
             <Link
               key={href}
               href={href}
