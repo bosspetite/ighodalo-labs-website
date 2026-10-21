@@ -465,17 +465,25 @@ export default function LeverageAndEquityChapter() {
         }
 
         /* Two signals, each with its own photograph */
+        /*
+          One signal per row, not two side by side. Measured on the preview at
+          1440px, the two-column version left each of the three steps about
+          150px wide and the body copy broke after three words. Full width
+          gives each step roughly 400px, which is what the reference studios
+          use and what the copy needs to read as a sentence.
+        */
         .leverage-grid {
           display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: clamp(28px, 4vw, 56px);
-          max-width: 980px;
+          grid-template-columns: 1fr;
+          gap: clamp(44px, 5vw, 72px);
+          max-width: 1180px;
         }
 
         .leverage-card {
-          display: flex;
-          flex-direction: column;
-          gap: 22px;
+          display: grid;
+          grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.45fr);
+          gap: clamp(28px, 4vw, 60px);
+          align-items: start;
         }
 
         /*
@@ -485,8 +493,7 @@ export default function LeverageAndEquityChapter() {
         */
         .leverage-figure {
           width: 100%;
-          padding-top: 20px;
-          border-top: 1px solid rgba(24, 58, 55, 0.16);
+          min-width: 0;
         }
 
         .sig-steps {
@@ -599,6 +606,11 @@ export default function LeverageAndEquityChapter() {
           .leverage-grid {
             grid-template-columns: 1fr;
             gap: 40px;
+          }
+
+          .leverage-card {
+            grid-template-columns: 1fr;
+            gap: 22px;
           }
 
           .leverage-figure {

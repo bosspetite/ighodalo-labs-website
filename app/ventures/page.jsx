@@ -87,6 +87,8 @@ export default function Ventures() {
             flex-direction: column;
             gap: 12px;
             min-width: 0;
+            /* so the founder row and the details line can be pinned down */
+            flex: 1;
           }
 
           .vg-top {
@@ -118,12 +120,18 @@ export default function Ventures() {
             padding: 5px 8px;
           }
 
+          /*
+            Pinned to the bottom. Summaries differ in length, so without this
+            the founder rows and the details lines sat at different heights
+            across a row of cards and the grid read as ragged.
+          */
           .vg-founder-row {
             display: flex;
             align-items: center;
             gap: 13px;
             min-width: 0;
-            padding-top: 14px;
+            margin-top: auto;
+            padding-top: 16px;
             border-top: 1px solid var(--pg-hair);
           }
 
