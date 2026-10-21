@@ -43,6 +43,15 @@ export default function Footer() {
             grid-template-columns: 1fr 1fr;
             gap: 40px;
           }
+
+          /* On touch, each nav link becomes its own 44px row. The gap
+             moves into the links so the column grows as little as possible. */
+          .footer-nav-col { gap: 0; }
+
+          .footer-nav-link {
+            display: block;
+            padding-block: 11px;
+          }
         }
 
         @media (max-width: 560px) {
@@ -79,6 +88,8 @@ export default function Footer() {
           font-family: 'Space Grotesk', monospace, sans-serif;
           font-size: 13.5px;
           font-weight: 600;
+          padding-block: 12px;
+          margin-block: -12px;
           color: var(--gold-text, #7A5F1E);
           text-decoration: none;
           display: inline-flex;
@@ -138,6 +149,12 @@ export default function Footer() {
           display: inline-flex;
           align-items: center;
           gap: 5px;
+          /* 23x13 was too small to tap. The padding builds a 44px
+             target and the negative margin keeps the text where it was. */
+          min-height: 44px;
+          padding-inline: 11px;
+          margin-inline: -11px;
+          margin-block: -15px;
           font: 600 13px/1 'Space Grotesk', monospace, sans-serif;
           letter-spacing: 0.06em;
           color: rgba(245, 244, 241, 0.74);
