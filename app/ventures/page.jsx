@@ -43,6 +43,7 @@ export default function Ventures() {
 
           @media (max-width: 640px) {
             .vg-grid { grid-template-columns: 1fr; }
+            .vg-summary { min-height: 0; }
           }
 
           .vg-card {
@@ -168,6 +169,14 @@ export default function Ventures() {
             font-size: 15px;
             line-height: 1.6;
             color: var(--pg-body);
+            /*
+              Measured on the preview: founder rows sat at 268, 280 and 292
+              inside otherwise identical cards, because summaries run three or
+              four lines. Reserving four lines holds every portrait on the same
+              line across a row. Only above the single column breakpoint, where
+              cards are full width and the copy is short.
+            */
+            min-height: calc(4 * 1.6em);
           }
 
           .vg-more {
