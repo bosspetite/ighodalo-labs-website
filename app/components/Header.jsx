@@ -95,6 +95,8 @@ export default function Header() {
           display: inline-flex;
           align-items: center;
           text-decoration: none;
+          padding-block: 11px;
+          margin-block: -11px;
         }
 
         .brand-logo {
@@ -320,9 +322,9 @@ export default function Header() {
           }
 
           .header-toggle-btn {
-            width: 36px;
-            height: 36px;
-            padding: 6px 8px;
+            width: 44px;
+            height: 44px;
+            padding: 8px;
           }
         }
 
