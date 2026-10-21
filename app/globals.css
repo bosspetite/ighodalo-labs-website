@@ -405,28 +405,34 @@ body{overflow-x:hidden}
    box use min-height instead, so their boxes are not redrawn.
 
    Scoped to 960px and below. Pointer devices keep the current design.
+
+   The class names are doubled on purpose. These components declare their
+   styles in inline style blocks that Next injects after this stylesheet.
+   A single class here has the same specificity as the component rule, so
+   the later one would win and these would never apply. Doubling the class
+   raises specificity just enough to win without reaching for !important.
 ------------------------------------------------------------------ */
 @media (max-width: 960px) {
-  .explore-link,
-  .how-router-link,
-  .lifecycle-link,
-  .hiw-cta-link,
-  .tm-join-link,
-  .app-path-switch-link,
-  .contact-email-link,
-  .contact-action-link {
+  .explore-link.explore-link,
+  .how-router-link.how-router-link,
+  .lifecycle-link.lifecycle-link,
+  .hiw-cta-link.hiw-cta-link,
+  .tm-join-link.tm-join-link,
+  .app-path-switch-link.app-path-switch-link,
+  .contact-email-link.contact-email-link,
+  .contact-action-link.contact-action-link {
     padding-block: 16px;
     margin-block: -16px;
   }
 
   /* these two carry a visible box, so grow them instead of padding them */
-  .hero-link-secondary,
-  .app-entry-chip {
+  .hero-link-secondary.hero-link-secondary,
+  .app-entry-chip.app-entry-chip {
     min-height: 44px;
   }
 
   /* 11px of padding landed at 43.69px, just under the line */
-  .footer-nav-link {
+  .footer-nav-link.footer-nav-link {
     padding-block: 12px;
   }
 }
