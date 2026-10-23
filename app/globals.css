@@ -420,7 +420,10 @@ body{overflow-x:hidden}
   .tm-join-link.tm-join-link,
   .app-path-switch-link.app-path-switch-link,
   .contact-email-link.contact-email-link,
-  .contact-action-link.contact-action-link {
+  .contact-action-link.contact-action-link,
+  .people-router-link.people-router-link,
+  .dignity-router-link.dignity-router-link,
+  .doorway-editorial-link.doorway-editorial-link {
     padding-block: 16px;
     margin-block: -16px;
   }

@@ -264,8 +264,8 @@ export default function About() {
           color: #C9A54E;
           text-decoration: none;
           border-bottom: 1px solid rgba(201, 165, 78, 0.45);
-          padding-block: 11px;
-          margin-block: -11px 4px;
+          padding-block: 15px;
+          margin-block: -15px 4px;
         }
 
         .about-pillar-link:hover,
