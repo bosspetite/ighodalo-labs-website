@@ -255,6 +255,24 @@ export default function About() {
           }
         }
 
+        .about-pillar-link {
+          align-self: flex-start;
+          margin-top: 4px;
+          font: 700 11px/1.3 'Space Grotesk', monospace, sans-serif;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #C9A54E;
+          text-decoration: none;
+          border-bottom: 1px solid rgba(201, 165, 78, 0.45);
+          padding-block: 11px;
+          margin-block: -11px 4px;
+        }
+
+        .about-pillar-link:hover,
+        .about-pillar-link:focus-visible {
+          border-bottom-color: #C9A54E;
+        }
+
         .about-practice-label {
           font: 700 11px/1.3 'Space Grotesk', monospace, sans-serif;
           letter-spacing: 0.14em;
@@ -489,13 +507,13 @@ export default function About() {
                 <p className="about-builders-eyebrow">Builders-First</p>
                 <h2 className="about-builders-title">Builders stay close to the work.</h2>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 <p className="about-builders-desc">
-                  A Builder is anyone who materially contributes hands-on to creating, strengthening, operating, advancing, or commercialising a venture. The term is wider than software development.
+                  A Builder is anyone who materially contributes hands-on to a venture. Wider than software development, and paid in ownership rather than only in fees.
                 </p>
-                <p className="about-builders-desc">
-                  Value creators share in the value they help create. Ventures built with Ighodalo Labs are encouraged to keep a builder equity pool, much like an employee share option pool. Builders who make a meaningful contribution to a venture can earn equity from it. When we build a company together, we all have a reason to make it more valuable.
-                </p>
+                <Link className="about-pillar-link" href="/builders">
+                  How the Builders Network works
+                </Link>
               </div>
             </div>
 
@@ -515,24 +533,33 @@ export default function About() {
                 <span className="about-pillar-kicker">AI-Native</span>
                 <h3 className="about-pillar-title">An operating layer, not an eligibility test.</h3>
                 <p className="about-pillar-text">
-                  AI increases leverage across research, diagnosis, strategy, company design, product and service work, operations, finance, data, sales, marketing, documentation, governance support, monitoring, decisions, and institutional learning. Human judgment and accountability remain essential.
+                  AI carries the work. Judgment stays with people, at both ends.
                 </p>
+                <Link className="about-pillar-link" href="/">
+                  See how that works
+                </Link>
               </article>
 
               <article className="about-pillar">
                 <span className="about-pillar-kicker">Venture Pods</span>
                 <h3 className="about-pillar-title">Capability shaped around the company.</h3>
                 <p className="about-pillar-text">
-                  Venture Pods are multidisciplinary execution units. Their composition changes with the work, bringing together only the capabilities a company needs at that time.
+                  A Pod brings only what a company is short of, and that is not always more people.
                 </p>
+                <Link className="about-pillar-link" href="/ventures">
+                  See a Pod assembled
+                </Link>
               </article>
 
               <article className="about-pillar">
                 <span className="about-pillar-kicker">How Ventures Progress</span>
                 <h3 className="about-pillar-title">Prospect. Explore. Build. Scale.</h3>
                 <p className="about-pillar-text">
-                  We explore whether a venture deserves a bounded experiment, build the evidence, and review every active venture at least every 90 days. When the evidence is strong, the venture graduates to Scale and more capability moves into its own team. Independence is a positive outcome.
+                  Evidence decides, at least every 90 days. Independence is the good outcome.
                 </p>
+                <Link className="about-pillar-link" href="/how-it-works">
+                  The four stages
+                </Link>
               </article>
             </div>
 
