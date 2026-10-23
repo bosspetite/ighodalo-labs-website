@@ -814,7 +814,7 @@ export default function LeverageAndEquityChapter() {
                   ))}
                 </div>
 
-                {s.id === 'judgment' && (
+                {s.id === 'ai' && (
                   <div className="sig-shape sig-shape-loop">
                     <LoopRail />
                     <span className="sig-shape-note">And the asking starts again</span>

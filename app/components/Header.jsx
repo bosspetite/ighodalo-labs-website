@@ -150,10 +150,7 @@ export default function Header() {
           .nav-links-desktop a { font-size: 12px; letter-spacing: 0.05em; }
         }
 
-        @media (max-width: 1080px) {
-          .nav-links-desktop { gap: 12px; }
-          .nav-links-desktop a { font-size: 11px; letter-spacing: 0.03em; }
-        }
+
 
         .nav-links-desktop a {
           font-family: 'Space Grotesk', monospace, sans-serif;
@@ -266,7 +263,13 @@ export default function Header() {
           display: none;
         }
 
-        @media (max-width: 900px) {
+        /*
+          Measured on the deployed preview: the bar fits at 1440, 1280 and
+          1100, then runs into the logo at 1024 with no gap at all. Eight
+          destinations need the width, so the drawer takes over at 1080
+          rather than squeezing the bar until it collides.
+        */
+        @media (max-width: 1080px) {
           .nav-links-desktop {
             display: none;
           }
