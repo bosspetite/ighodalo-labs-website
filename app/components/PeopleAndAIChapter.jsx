@@ -15,8 +15,8 @@ const ROLES = [
     title: 'Founders',
     role: 'Lead the Venture',
     desc: 'Entrepreneurs with domain conviction and insight. Founders continue to lead their ventures; we provide execution infrastructure.',
-    image: '/images/role-founders.jpg',
-    alt: 'A founder holding the conviction behind her own venture'
+    image: '/images/governance-boardroom-session.jpg',
+    alt: 'A founder working through the decision in front of her'
   },
   {
     id: 'builders',
@@ -31,8 +31,8 @@ const ROLES = [
     title: 'Venture Architects',
     role: 'Guide Institutional Design',
     desc: 'Senior practitioners who guide ventures through critical stage gates and scalable architecture.',
-    image: '/images/role-architects.jpg',
-    alt: 'A venture architect in front of a live planning wall'
+    image: '/images/lagos-strategy-final.jpg',
+    alt: 'Practitioners working a venture through its next stage together'
   },
   {
     id: 'pods',

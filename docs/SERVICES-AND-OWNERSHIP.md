@@ -25,9 +25,9 @@ then uses it as the tick list for the migration in rows 41 to 45.
 | 10 | Domain registrar | Holds the registration for ighodalolabs.com. TO CONFIRM: Bassey to name the registrar. | Whoever holds this controls the site and the email. | | | |
 | 11 | Google Search Console | Search visibility and indexing. | No visibility into search problems. | | | |
 | 12 | Bing Webmaster Tools | Same, for Bing. | As above. | | | |
+| 13 | Vercel Analytics | Cookieless visitor analytics and form funnel events (starts and submissions). | Analytics stops recording; site is unaffected. | Part of Vercel project | Included | |
 
-Not yet in use: analytics is not installed (Checklist #29), so there is no analytics
-account to move. Add a row here when it is set up.
+Analytics note: Vercel Analytics is active (Checklist #29) directly within the Vercel project, so transferring the Vercel project transfers the analytics data automatically.
 
 ## 2. Settings held in Vercel
 

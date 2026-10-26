@@ -6,6 +6,7 @@ import '@fontsource/hanken-grotesk/700.css';
 import '@fontsource/space-grotesk/400.css';
 import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/600.css';
+import { Analytics } from '@vercel/analytics/next';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import { SITE_DESCRIPTION, siteUrl } from '../lib/site.mjs';
@@ -90,6 +91,13 @@ export default function RootLayout({ children }) {
         <Header />
         {children}
         <Footer />
+        {/*
+          Cookieless, so it needs no consent banner and no change to the
+          Privacy page. The package, the CSP entry for va.vercel-scripts.com
+          and the service list entry were all added earlier; this is the part
+          that actually collects anything.
+        */}
+        <Analytics />
       </body>
     </html>
   );

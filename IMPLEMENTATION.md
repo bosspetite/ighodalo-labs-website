@@ -39,9 +39,9 @@ The older Website Brief and UI kit describe a startup factory, an Apply to Match
 ## Known gaps and deliberate non-goals
 - Legal review of Privacy and Terms, retention period, deletion process and processor list are still outstanding.
 - No automatic email retry job. Failures surface in `intake_attention` for manual follow up.
-- No analytics are implemented.
-- Unused design exploration components (`EvidenceShowcase`, `VenturePod`, `VenturePodImmersive`, `WhatHappensNext`, `BuildSequence`, `BuildersFirst`, `CapabilitiesInMotion`) remain in `app/components` and are not rendered.
-- `lib/supabase/server.ts` and the `@supabase/supabase-js` dependency are currently unused.
+- Privacy-friendly Vercel Analytics is implemented (cookieless, tracking aggregate pageviews, form starts and form submissions, aligned with Privacy Policy).
+- Dead design exploration components (`EvidenceShowcase`, `VenturePod`, `VenturePodImmersive`, `WhatHappensNext`, `BuildSequence`, `BuildersFirst`, `CapabilitiesInMotion`) have been removed from `app/components`.
+- Unused `lib/supabase/server.ts` and `@supabase/supabase-js` dependency have been removed. Supabase operations use lightweight native fetch against PostgREST and Storage APIs in `lib/integrations.mjs`.
 
 ## Repository cleanup
 
