@@ -75,7 +75,7 @@ export default function Privacy() {
 
           <h2>Analytics</h2>
           <p>
-            The website does not currently use analytics. If privacy-friendly aggregate analytics are introduced, no applicant personal data or answers will be transmitted.
+            We use privacy-friendly, aggregate analytics (Vercel Analytics) to measure website traffic and form completion rates, helping us understand how visitors use the site. This service is cookieless and does not track personal data, IP addresses or individual identities across the web. No applicant personal data, contact details, form answers or uploaded files are ever sent to analytics.
           </p>
 
           <h2>Security</h2>

@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import useIntakeSubmission from '../components/useIntakeSubmission';
 import { CONTACT_TOPICS, NEXT_STEPS } from '../../lib/intake-schema.mjs';
+import { trackEvent } from '../../lib/analytics.mjs';
 
 const FieldError = ({ id, message }) => (message ? <p className="cf-error" id={id} role="alert">{message}</p> : null);
 
@@ -33,10 +34,22 @@ export default function ContactForm({ turnstileSiteKey = '' }) {
     }
   }, [topicParam]);
 
+  const hasTrackedStartRef = useRef(false);
+
+  function handleFormStart() {
+    if (!hasTrackedStartRef.current) {
+      hasTrackedStartRef.current = true;
+      trackEvent('form_start', { form: 'contact', topic });
+    }
+  }
+
   const isSuccess = status.state === 'success' && result;
   useEffect(() => {
-    if (isSuccess) successRef.current?.focus();
-  }, [isSuccess]);
+    if (isSuccess) {
+      successRef.current?.focus();
+      trackEvent('form_sent', { form: 'contact', topic });
+    }
+  }, [isSuccess, topic]);
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -272,7 +285,7 @@ export default function ContactForm({ turnstileSiteKey = '' }) {
       ) : (
         <>
           <p className="cf-lead">Tell us what is on your mind. Every enquiry reaches the team directly and you will receive a reference by email.</p>
-          <form className="cf-form" onSubmit={handleSubmit} noValidate>
+          <form className="cf-form" onSubmit={handleSubmit} onFocus={handleFormStart} noValidate>
             <div className="cf-grid">
               <div className="cf-field">
                 <label htmlFor="contact-fullName">Full name *</label>

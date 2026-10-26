@@ -17,6 +17,7 @@ import {
   PATHWAY_LABELS
 } from '../../../lib/intake-schema.mjs';
 import { getIntakeMode, isPrelaunch, INTAKE_MODE_COPY } from '../../../lib/intake-mode.mjs';
+import { trackEvent } from '../../../lib/analytics.mjs';
 
 const FieldError = ({ id, message }) => (message ? <p className="app-error-msg" id={id} role="alert">{message}</p> : null);
 
@@ -81,11 +82,23 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
     setActivePath(initialPath === 'builder' ? 'builder' : 'founder');
   }, [initialPath]);
 
+  const hasTrackedStartRef = useRef(false);
+
+  function handleFormStart() {
+    if (!hasTrackedStartRef.current) {
+      hasTrackedStartRef.current = true;
+      trackEvent('form_start', { form: 'application', pathway: activePath });
+    }
+  }
+
   const isSuccess = status.state === 'success' && result;
 
   useEffect(() => {
-    if (isSuccess) successRef.current?.focus();
-  }, [isSuccess]);
+    if (isSuccess) {
+      successRef.current?.focus();
+      trackEvent('form_sent', { form: 'application', pathway: activePath });
+    }
+  }, [isSuccess, activePath]);
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -568,7 +581,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
               <Link className="button button-primary" href="/">Return to homepage ↗</Link>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate>
+            <form onSubmit={handleSubmit} onFocus={handleFormStart} noValidate>
               {brief && (
                 <aside className="app-route-brief" aria-label={brief.title}>
                   <p className="app-route-brief-title">{brief.title}</p>
