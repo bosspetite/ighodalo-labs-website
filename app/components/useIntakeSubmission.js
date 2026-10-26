@@ -9,6 +9,32 @@ const resetTurnstile = () => {
   try { window.turnstile?.reset(); } catch {}
 };
 
+/*
+  Two faults made the security check fail until the page was reloaded.
+
+  First, a race. The widget is rendered by Cloudflare's own script, which looks
+  up window.onIghodaloTurnstile by name when it solves. That global is assigned
+  in an effect. When the script won the race the token was solved before the
+  global existed, so it was never captured, the widget showed a tick, and
+  submitting still said the check was incomplete. Reloading changed the timing,
+  which is why a reload appeared to fix it.
+
+  Second, expiry. A Turnstile token dies after about five minutes. The founder
+  form takes longer than that to fill, so by the time it was submitted the token
+  was often already gone.
+
+  Asking the widget for its own answer at submit time removes the dependence on
+  callback timing entirely, and data-refresh-expired="auto" on the widget keeps
+  a long form from going stale.
+*/
+const readTurnstileToken = fallback => {
+  try {
+    const live = window.turnstile?.getResponse();
+    if (typeof live === 'string' && live) return live;
+  } catch {}
+  return fallback;
+};
+
 /**
  * Shared submission behaviour for every intake form.
  *
@@ -60,9 +86,11 @@ export default function useIntakeSubmission({ endpoint, allowedPaths, turnstileS
       showErrors(clientErrors, 'Please check the highlighted fields and try again.');
       return;
     }
-    if (turnstileSiteKey && !turnstileToken) {
+    const activeToken = turnstileSiteKey ? readTurnstileToken(turnstileToken) : '';
+    if (turnstileSiteKey && !activeToken) {
       setErrors({});
-      setStatus({ state: 'error', message: 'Please complete the security check before submitting.' });
+      resetTurnstile();
+      setStatus({ state: 'error', message: 'The security check expired. It has been refreshed, please try again.' });
       return;
     }
 
@@ -75,7 +103,7 @@ export default function useIntakeSubmission({ endpoint, allowedPaths, turnstileS
     const data = new FormData();
     for (const [name, value] of Object.entries(values)) data.set(name, typeof value === 'boolean' ? String(value) : value ?? '');
     data.set('companyWebsite', honeypot);
-    data.set('turnstileToken', turnstileToken);
+    data.set('turnstileToken', activeToken);
     if (attachment) data.set('attachment', attachment);
 
     setErrors({});

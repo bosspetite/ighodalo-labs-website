@@ -875,6 +875,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                       data-sitekey={turnstileSiteKey}
                       data-callback="onIghodaloTurnstile"
                       data-expired-callback="onIghodaloTurnstileExpired"
+                      data-refresh-expired="auto"
                     />
                   </>
                 ) : null}

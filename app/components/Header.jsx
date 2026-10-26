@@ -25,6 +25,18 @@ const NAV_NETWORK = [
   ['/insights', 'Insights']
 ];
 
+/*
+  The drawer carries four destinations at Desmond's request, 26 Oct. The
+  desktop bar still carries all eight, and the footer carries every page on
+  every device, so nothing is unreachable. Worth knowing: before this work the
+  menus offered four while the site had thirteen pages, and five pages were
+  reachable only from the footer.
+*/
+const NAV_DRAWER = [
+  ['/how-it-works', 'How it works'],
+  ['/about', 'About']
+];
+
 /* The bar is narrower than a drawer, so Builders Network shortens there. */
 const NAV_DESKTOP_LABELS = { '/builders': 'Builders' };
 
@@ -453,10 +465,8 @@ export default function Header() {
         inert={!open}
       >
         {/*
-          The drawer used to list only Home, How it works, About and Contact,
-          while the site has Ventures, Team, Builders, Events and Insights as
-          well. Those pages were reachable only from the footer. The grouping
-          below mirrors the footer, which is the site's own structure.
+          Four destinations plus Apply, at Desmond's request on 26 Oct. See
+          NAV_DRAWER above for what that means for the pages left out.
         */}
         <nav className="mobile-nav-list">
           <Link
@@ -468,20 +478,7 @@ export default function Header() {
             Home
           </Link>
 
-          <span className="mnav-heading">Studio</span>
-          {NAV_STUDIO.map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              className={`mnav-link ${isActive(href) ? 'active' : ''}`}
-              onClick={() => setOpen(false)}
-            >
-              {label}
-            </Link>
-          ))}
-
-          <span className="mnav-heading">Network</span>
-          {NAV_NETWORK.map(([href, label]) => (
+          {NAV_DRAWER.map(([href, label]) => (
             <Link
               key={href}
               href={href}

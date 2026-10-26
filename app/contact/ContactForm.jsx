@@ -319,7 +319,8 @@ export default function ContactForm({ turnstileSiteKey = '' }) {
             {turnstileSiteKey ? (
               <>
                 <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
-                <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-callback="onIghodaloTurnstile" data-expired-callback="onIghodaloTurnstileExpired" />
+                <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-callback="onIghodaloTurnstile" data-expired-callback="onIghodaloTurnstileExpired"
+              data-refresh-expired="auto" />
               </>
             ) : null}
 
