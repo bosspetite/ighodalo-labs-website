@@ -18,3 +18,8 @@
 *.otf  binary
 *.mp4  binary
 *.zip  binary
+
+# The repository is a JavaScript site. The design folder holds brand assets,
+# guideline cards and a component gallery that the app never imports, so it
+# is marked as documentation and kept out of the language breakdown.
+design/** linguist-documentation

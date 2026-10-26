@@ -1,20 +1,14 @@
-/.thumbnail
-/CLAUDE.md
-/Documents/
-/SKILL.md
-/Website Phase 1 Brief/
-/_adherence.oxlintrc.json
-/_ds_bundle.js
-/_ds_manifest.json
-/assets/
-/components/
-/guidelines/
-/scraps/
-/styles.css
-/thumbnail.html
-/tokens/
-/ui_kits/
-/visual-direction.html
-/visual-direction/
-/chii.txt
+# Design and brand material. Nothing in app/ imports any of it: every one of
+# the 113 relative imports in app, lib and tests resolves inside
+# app/lib/tests/public. It is kept in the repo so the company owns its brand
+# assets, and excluded here so it never ships to the edge.
+/design/
+
+# Working notes and the review trail, not part of the deployed site.
 /docs/
+/CLAUDE.md
+/AGENTS.md
+/IMPLEMENTATION.md
+/LAUNCH-RUNBOOK.md
+/.thumbnail
+/chii.txt

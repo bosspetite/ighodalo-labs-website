@@ -28,6 +28,16 @@ jobs:
       - name: Unit and route tests
         run: npm test
 
+      - name: Lint
+        # Reports, does not block, for its first few runs. ESLint could not be
+        # installed on the developer machine to measure the existing backlog
+        # before this was added, so making it blocking straight away could turn
+        # CI red on a repository about to be handed over. Read the output, clear
+        # what it finds, then delete the continue-on-error line below and this
+        # comment. Code Review #20.
+        continue-on-error: true
+        run: npm run lint
+
       - name: Typegen
         run: npm run typecheck
 
