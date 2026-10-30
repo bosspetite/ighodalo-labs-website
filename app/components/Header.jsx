@@ -6,39 +6,34 @@ import { useEffect, useRef, useState } from 'react';
 import { getIntakeMode, isPrelaunch, INTAKE_MODE_COPY } from '../../lib/intake-mode.mjs';
 
 /*
-  One list, used by both the desktop bar and the mobile drawer. They had
-  drifted apart: the menus offered four destinations while the site had
-  thirteen, so Ventures, Team, Builders, Events and Insights could only be
-  reached from the footer. Keeping both menus on this array stops that
-  happening again. The grouping mirrors the footer.
+  Both menus are deliberately short. The drawer went to four destinations at
+  Desmond's request on 26 Oct, and the bar followed on 30 Oct at Bassey's.
+
+  This needs a note, because the shape looks like a fault that was fixed here
+  once already. Before the nav work the menus offered four destinations while
+  the site had thirteen pages, and Ventures, Team, Builders Network, Events
+  and Insights could be reached only from the footer. Nobody had decided
+  that; the pages were built and never added.
+
+  What is different now is that it is a decision. The bar keeps Ventures,
+  because that is the page proving the studio builds real companies, and the
+  footer carries every page on every device as a complete index. Team,
+  Builders Network, Events and Insights live there.
+
+  Both lists sit here together so they cannot drift apart again.
 */
-const NAV_STUDIO = [
+const NAV_BAR = [
   ['/how-it-works', 'How it works'],
   ['/ventures', 'Ventures'],
-  ['/team', 'Team'],
-  ['/about', 'About']
+  ['/about', 'About'],
+  ['/contact', 'Contact']
 ];
 
-const NAV_NETWORK = [
-  ['/builders', 'Builders Network'],
-  ['/events', 'Events'],
-  ['/insights', 'Insights']
-];
-
-/*
-  The drawer carries four destinations at Desmond's request, 26 Oct. The
-  desktop bar still carries all eight, and the footer carries every page on
-  every device, so nothing is unreachable. Worth knowing: before this work the
-  menus offered four while the site had thirteen pages, and five pages were
-  reachable only from the footer.
-*/
+/* Home is the first drawer link, so this list holds the other three. */
 const NAV_DRAWER = [
   ['/how-it-works', 'How it works'],
   ['/about', 'About']
 ];
-
-/* The bar is narrower than a drawer, so Builders Network shortens there. */
-const NAV_DESKTOP_LABELS = { '/builders': 'Builders' };
 
 export default function Header() {
   const pathname = usePathname();
@@ -435,10 +430,10 @@ export default function Header() {
 
         <nav className="nav-center-group" aria-label="Primary navigation">
           <ul className="nav-links-desktop">
-            {[...NAV_STUDIO, ...NAV_NETWORK, ['/contact', 'Contact']].map(([href, label]) => (
+            {NAV_BAR.map(([href, label]) => (
               <li key={href}>
                 <Link href={href} className={isActive(href) ? 'active' : ''}>
-                  {NAV_DESKTOP_LABELS[href] || label}
+                  {label}
                 </Link>
               </li>
             ))}
