@@ -106,12 +106,27 @@ export default function About() {
         }
 
         /* Full Width Photographic Spread */
+        /*
+          The band used to be a fixed height, which made it 1440 by 450 on a
+          desktop, a ratio of 3.2 to 1. The photograph is 1.5 to 1, so cover
+          threw away 53 per cent of its height and left a letterbox slice
+          with the scene cut out of it.
+
+          The band now takes a ratio instead of a height, so it is shaped
+          around the picture rather than the other way round. 2 to 1 on
+          desktop shows three quarters of the photograph and still fits on a
+          laptop screen in one go. Showing all of it would mean a 960px band
+          at 1440 wide, taller than most screens, so you would have to scroll
+          through the picture to see it, which is not an improvement.
+        */
         .about-photo-spread {
           position: relative;
           width: 100%;
           margin: 0;
           padding: 0;
-          height: clamp(360px, 50vh, 580px);
+          height: auto;
+          aspect-ratio: 2 / 1;
+          max-height: 760px;
           background: #183A37;
           --gold-text: #C9A54E;
           overflow: hidden;
@@ -125,10 +140,14 @@ export default function About() {
           picture keeps it readable: the crop drops from most of the width to
           23 per cent, and nothing is lost vertically.
         */
+        /*
+          On a phone the band is narrow, so height is cheap. 3 to 2 is the
+          photograph's own ratio, which means nothing at all is cropped here.
+        */
         @media (max-width: 760px) {
           .about-photo-spread {
-            height: auto;
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 3 / 2;
+            max-height: none;
             max-width: 100%;
           }
         }
