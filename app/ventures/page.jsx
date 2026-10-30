@@ -136,12 +136,19 @@ export default function Ventures() {
             border-top: 1px solid var(--pg-hair);
           }
 
+          /*
+            This was a 56 by 56 square set to center top. The portraits are
+            4 by 5, so a square box cut a quarter of the height away, and
+            top aligning meant it all came off the chin while the head was
+            already tight against the frame. The box now matches the picture,
+            so nothing is cropped at all.
+          */
           .vg-founder-photo {
             width: 56px;
-            height: 56px;
+            height: 70px;
             border-radius: 2px;
             object-fit: cover;
-            object-position: center top;
+            object-position: center;
             display: block;
             flex-shrink: 0;
             filter: grayscale(1) contrast(1.04);
@@ -267,7 +274,7 @@ export default function Ventures() {
                 <p className="vg-summary">{v.summary}</p>
                 <div className="vg-founder-row">
                   {v.founderPhoto && (
-                    <img className="vg-founder-photo" src={v.founderPhoto} alt={v.founder} width="56" height="56" loading="lazy" />
+                    <img className="vg-founder-photo" src={v.founderPhoto} alt={v.founder} width="56" height="70" loading="lazy" />
                   )}
                   <p className="vg-founder">{v.founder}</p>
                 </div>

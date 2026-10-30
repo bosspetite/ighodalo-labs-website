@@ -45,7 +45,7 @@ export default function Team() {
 
           @media (max-width: 640px) {
             .tm-core { grid-template-columns: 1fr; gap: 24px; }
-            .tm-avatar { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+            .tm-avatar { width: 100%; height: auto; aspect-ratio: 4 / 5; }
           }
 
           .tm-avatar-img {
@@ -53,9 +53,14 @@ export default function Team() {
             display: block;
           }
 
+          /*
+            Square until 30 Oct, which cut a quarter off a 4 by 5 portrait and
+            took the top of the head with it. Now the same 4 by 5 as the
+            builder badges below, so the whole picture shows.
+          */
           .tm-avatar {
             width: 260px;
-            height: 260px;
+            height: 325px;
             border-radius: 2px;
             background: #183A37;
             color: #C9A54E;
@@ -123,7 +128,7 @@ export default function Team() {
         {CORE_TEAM.map((p) => (
           <div key={p.name} className="tm-core">
             {p.photo ? (
-                <img className="tm-avatar tm-avatar-img" src={p.photo} alt={p.name} width="260" height="260" loading="eager" />
+                <img className="tm-avatar tm-avatar-img" src={p.photo} alt={p.name} width="260" height="325" loading="eager" />
             ) : (
               <div className="tm-avatar" aria-hidden="true">{p.initials}</div>
             )}
@@ -207,9 +212,16 @@ export default function Team() {
             min-width: 0;
           }
 
+          /*
+            center 22% used to sit here, meant to pull the crop upward. It
+            never did anything: the sources were square in a 4 by 5 box, so
+            the overflow was horizontal and a vertical offset had nothing to
+            act on. The portraits are 4 by 5 now and fill the box exactly,
+            so there is no crop to steer.
+          */
           .tm-badge-img {
             object-fit: cover;
-            object-position: center 22%;
+            object-position: center;
           }
 
           /* photo and monogram share one box so the grid stays even */
