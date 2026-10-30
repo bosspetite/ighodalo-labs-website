@@ -117,6 +117,22 @@ export default function About() {
           overflow: hidden;
         }
 
+        /*
+          The photograph is 2.29 to 1, very wide. The fixed height made the
+          window roughly square on a phone, 390 by 450, so cover had to
+          enlarge the picture and show a narrow slice down the middle. Almost
+          none of the scene survived. Letting the box take the shape of the
+          picture keeps it readable: the crop drops from most of the width to
+          23 per cent, and nothing is lost vertically.
+        */
+        @media (max-width: 760px) {
+          .about-photo-spread {
+            height: auto;
+            aspect-ratio: 16 / 9;
+            max-width: 100%;
+          }
+        }
+
         .about-photo-img {
           object-fit: cover;
           width: 100%;
@@ -494,7 +510,7 @@ export default function About() {
             alt="Collaborative session of African business operators and founders working in Lagos"
             fill
             priority
-            sizes="(max-width: 1200px) 100vw, 1200px"
+            sizes="100vw"
             className="about-photo-img"
           />
         </figure>
