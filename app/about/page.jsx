@@ -506,8 +506,8 @@ export default function About() {
         {/* Photographic Spread */}
         <figure className="about-photo-spread">
           <Image
-            src="/images/about-studio-session.jpg"
-            alt="Collaborative session of African business operators and founders working in Lagos"
+            src="/images/nigeria-carousel-04.jpg"
+            alt="A working session in progress, operators and founders around the table"
             fill
             priority
             sizes="100vw"
