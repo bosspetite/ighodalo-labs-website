@@ -51,6 +51,19 @@ const nextConfig = {
         permanent: true
       },
       {
+        /*
+          Partner enquiries had two front doors: the footer and contact page
+          both send people to /contact?topic=partner, while this form still
+          loaded on its own with nothing linking to it. Two routes split the
+          same leads across two places, so this one now joins the other.
+          Review Notes #20.
+        */
+        source: '/apply/start',
+        has: [{ type: 'query', key: 'path', value: 'partner' }],
+        destination: '/contact?topic=partner',
+        permanent: true
+      },
+      {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.ighodalolabs.com' }],
         destination: 'https://ighodalolabs.com/:path*',

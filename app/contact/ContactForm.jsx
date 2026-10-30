@@ -28,11 +28,18 @@ export default function ContactForm({ turnstileSiteKey = '' }) {
     turnstileSiteKey
   });
 
-  useEffect(() => {
-    if (topicParam === 'partner') {
-      setTopic('partner');
-    }
-  }, [topicParam]);
+  /*
+    The initial state above already reads ?topic=partner on first render. This
+    only has to catch the case where someone is already on /contact and then
+    follows a Partner with us link, which navigates without remounting the
+    form. Comparing the param during render does that in one pass instead of
+    setting state from an effect. Code Review #24.
+  */
+  const [appliedTopicParam, setAppliedTopicParam] = useState(topicParam);
+  if (topicParam !== appliedTopicParam) {
+    setAppliedTopicParam(topicParam);
+    if (topicParam === 'partner') setTopic('partner');
+  }
 
   const hasTrackedStartRef = useRef(false);
 

@@ -62,10 +62,8 @@ export default function RootLayout({ children }) {
     },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '10 Ferrari Close, Alpha Grace Estate, Ibadan-Dugbe',
       addressLocality: 'Ibadan',
       addressRegion: 'Oyo State',
-      postalCode: '200285',
       addressCountry: 'NG'
     },
     areaServed: { '@type': 'Place', name: 'Africa' },

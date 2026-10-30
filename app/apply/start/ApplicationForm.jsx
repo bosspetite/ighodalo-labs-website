@@ -78,9 +78,17 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
     }
   };
 
-  useEffect(() => {
+  /*
+    Same shape as the contact form: validatedPath already seeds the initial
+    state, so this only has to catch a switch between the founder and builder
+    routes without a remount. Compared during render rather than set from an
+    effect. Code Review #24.
+  */
+  const [appliedInitialPath, setAppliedInitialPath] = useState(initialPath);
+  if (initialPath !== appliedInitialPath) {
+    setAppliedInitialPath(initialPath);
     setActivePath(initialPath === 'builder' ? 'builder' : 'founder');
-  }, [initialPath]);
+  }
 
   const hasTrackedStartRef = useRef(false);
 

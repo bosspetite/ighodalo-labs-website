@@ -206,6 +206,17 @@ export default function Contact() {
               <p className="contact-reassurance">
                 We thoroughly review every email we receive and respond as soon as we can. There are no gatekeepers or rigid criteria for reaching out.
               </p>
+              <span className="contact-kicker">Or message us on WhatsApp</span>
+              <a
+                className="contact-email-link"
+                href="https://wa.me/2347062023568"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>+234 706 202 3568</span>
+                <span className="contact-email-arrow" aria-hidden="true">↗</span>
+              </a>
+              <p className="contact-location">Based in Ibadan, Nigeria</p>
             </div>
 
             {/* Secondary Pathways */}

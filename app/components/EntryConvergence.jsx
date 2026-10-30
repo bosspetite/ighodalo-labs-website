@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 
 const entryStates = [
   {
@@ -50,12 +50,23 @@ const entryStates = [
 export default function EntryConvergence() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState('forward');
-  const [mounted, setMounted] = useState(false);
+  /*
+    This flag exists only to hold the animation classes back until hydration,
+    so the server and client markup agree. It used to be state set from an
+    effect, which React 19 flags. useSyncExternalStore is the hook built for
+    exactly this: false during server rendering, true on the client, with no
+    effect and no extra render pass. The store never changes, so subscribe is
+    a no-op. Code Review #24.
+  */
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [inView, setInView] = useState(false);
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    setMounted(true);
     const el = sectionRef.current;
     if (!el) return;
 

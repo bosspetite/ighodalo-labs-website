@@ -29,13 +29,10 @@ jobs:
         run: npm test
 
       - name: Lint
-        # Reports, does not block, for its first few runs. ESLint could not be
-        # installed on the developer machine to measure the existing backlog
-        # before this was added, so making it blocking straight away could turn
-        # CI red on a repository about to be handed over. Read the output, clear
-        # what it finds, then delete the continue-on-error line below and this
-        # comment. Code Review #20.
-        continue-on-error: true
+        # Blocking since 30 Oct 2026. The backlog it was hiding has been read
+        # and cleared: 5 errors fixed, 11 no-img-element warnings left as
+        # warnings. ESLint exits non-zero on errors only, so warnings report
+        # without failing the run. Code Review #20 and #24.
         run: npm run lint
 
       - name: Typegen

@@ -13,13 +13,13 @@ export default function Privacy() {
       <PageIntro eyebrow="Legal" title="Privacy policy." />
       <section className="content-page">
         <div className="shell prose">
-          <p><strong>Effective date:</strong> 24 September 2026 · <strong>Last updated:</strong> 12 October 2026 · Version 2026-10</p>
+          <p><strong>Effective date:</strong> 24 September 2026 · <strong>Last updated:</strong> 30 October 2026 · Version 2026-10b</p>
 
           <h2>Data controller</h2>
           <p>
             Ighodalo Labs Ltd<br />
             RC 9713283<br />
-            10 Ferrari Close, Alpha Grace Estate, Ibadan-Dugbe, Ibadan, Oyo State 200285, Nigeria<br />
+            Ibadan, Oyo State, Nigeria<br />
             Contact: <a href="mailto:hello@ighodalolabs.com">hello@ighodalolabs.com</a>
           </p>
 

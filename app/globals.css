@@ -438,4 +438,28 @@ body{overflow-x:hidden}
   .footer-nav-link.footer-nav-link {
     padding-block: 12px;
   }
+
+  /* The email links in the legal copy on /privacy and /terms measured 23px
+     tall on a 390px phone, under the 24px AA minimum. Padding grows the tap
+     area to 45px and the matching negative margin keeps the paragraph where
+     it was, so no text moves. Each of these links sits alone in its own
+     paragraph, so the grown areas never overlap one another. The attribute
+     selector is repeated to raise specificity the same way the doubled
+     classes above do. */
+  .prose a[href^="mailto:"][href^="mailto:"],
+  .prose a[href^="tel:"][href^="tel:"],
+  .prose a[href*="wa.me"][href*="wa.me"] {
+    display: inline-block;
+    padding-block: 11px;
+    margin-block: -11px;
+  }
+}
+
+/* ---- Contact page: studio location line, city only, never a street ---- */
+.contact-location.contact-location {
+  margin: 18px 0 0;
+  font: 500 12px/1.5 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--graphite);
 }

@@ -1,8 +1,15 @@
-import { FlatCompat } from '@eslint/eslintrc';
+import nextCoreWebVitals from 'eslint-config-next/core-web-vitals';
 
 /*
-  Next 16 removed `next lint`, so ESLint is configured directly. The flat
-  config is the supported shape from Next 15 onwards.
+  Next 16 removed `next lint`, so ESLint is configured directly here.
+
+  This file used to wrap the Next rules in FlatCompat. That was wrong twice
+  over. eslint-config-next 16 already ships a native flat config array, so the
+  compatibility layer was not needed, and running the modern config through the
+  old eslintrc validator crashed ESLint outright with a circular structure
+  error. That crash is why the CI lint step reported nothing for four days
+  while still showing a green tick. Importing the flat config directly is both
+  correct and simpler. Code Review #24.
 
   core-web-vitals is deliberately the whole rule set: it covers the rules of
   hooks, invalid next/image and next/link usage, and the accessibility checks,
@@ -13,9 +20,8 @@ import { FlatCompat } from '@eslint/eslintrc';
   design/ is excluded. It is brand material and a component gallery that the
   app never imports, and it is already excluded from the deploy.
 */
-const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
 
-export default [
+const config = [
   {
     ignores: [
       '.next/**',
@@ -26,5 +32,7 @@ export default [
       'next-env.d.ts'
     ]
   },
-  ...compat.extends('next/core-web-vitals')
+  ...nextCoreWebVitals
 ];
+
+export default config;

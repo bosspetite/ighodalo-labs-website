@@ -53,9 +53,18 @@ export default function Header() {
   const toggleRef = useRef(null);
   const firstLinkRef = useRef(null);
 
-  useEffect(() => {
+  /*
+    The drawer closes on navigation. This used to be an effect, which React 19
+    flags: setState in an effect body causes a second render pass every time
+    the route changes. Comparing the route during render is React's documented
+    way to adjust state when an input changes, and it closes the drawer in the
+    same render rather than one render later. Code Review #24.
+  */
+  const [drawerRoute, setDrawerRoute] = useState(pathname);
+  if (pathname !== drawerRoute) {
+    setDrawerRoute(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     const handleScroll = () => {
