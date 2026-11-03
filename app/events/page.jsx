@@ -30,14 +30,60 @@ export default function Events() {
         lead={E.summary}
       >
         <style>{`
+          .ev-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin: 0 0 28px;
+          }
+
           .ev-headline {
-            margin: 0 0 26px;
+            margin: 0;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
             font-size: clamp(20px, 2.2vw, 27px);
             font-weight: 700;
             font-style: italic;
             letter-spacing: -0.02em;
             color: var(--gold-text);
+          }
+
+          .ev-register-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 14px 28px;
+            background: #B8933F;
+            color: #102C2B;
+            border: 1px solid #B8933F;
+            border-radius: 2px;
+            font: 600 13px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+                        color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+          }
+
+          .ev-register-btn:hover {
+            background: #183A37;
+            color: #F5F4F1;
+            border-color: #183A37;
+          }
+
+          @media (max-width: 640px) {
+            .ev-top-bar {
+              flex-direction: column;
+              align-items: flex-start;
+              gap: 16px;
+            }
+            .ev-register-btn {
+              width: 100%;
+            }
           }
 
           /* Event details read as a ruled line of facts, not three boxes. */
@@ -138,7 +184,20 @@ export default function Events() {
           }
         `}</style>
 
-        <p className="ev-headline">{E.subtitle}</p>
+        <div className="ev-top-bar">
+          <p className="ev-headline">{E.subtitle}</p>
+          {E.lumaUrl && (
+            <a
+              href={E.lumaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ev-register-btn"
+            >
+              <span>Register on Luma</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
 
         <div className="ev-facts">
           <div className="ev-fact">
@@ -315,10 +374,10 @@ export default function Events() {
         eyebrow="The Founders Buffet"
         title="Want to be in the room?"
         body="Tell us who you are and how you would like to take part, as a guest, a panel nominee or a partner. We will come back to you directly."
-        primaryHref="/contact?topic=partner"
-        primaryLabel="Get in touch about the event"
-        secondaryHref="/ventures"
-        secondaryLabel="See the ventures"
+        primaryHref={E.lumaUrl}
+        primaryLabel="Register on Luma"
+        secondaryHref="/contact?topic=partner"
+        secondaryLabel="Get in touch about the event"
       />
     </main>
   );

@@ -18,6 +18,8 @@ export default function ClosingCTA({
   const modeCopy = INTAKE_MODE_COPY[getIntakeMode()];
   const href = primaryHref || '/apply/start?path=founder';
   const label = primaryLabel || modeCopy?.founderCTA || 'Register as a founder';
+  const isPrimaryExternal = typeof href === 'string' && (href.startsWith('http://') || href.startsWith('https://'));
+  const isSecondaryExternal = typeof secondaryHref === 'string' && (secondaryHref.startsWith('http://') || secondaryHref.startsWith('https://'));
 
   return (
     <section className="closing-cta" aria-label={title}>
@@ -143,13 +145,21 @@ export default function ClosingCTA({
           <h2 className="closing-cta-title">{title}</h2>
           <p className="closing-cta-body">{body}</p>
           <div className="closing-cta-actions">
-            <Link className="closing-cta-btn" href={href}>
+            <Link
+              className="closing-cta-btn"
+              href={href}
+              {...(isPrimaryExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
               <span>{label}</span>
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true">{isPrimaryExternal ? '↗' : '→'}</span>
             </Link>
-            <Link className="closing-cta-link" href={secondaryHref}>
+            <Link
+              className="closing-cta-link"
+              href={secondaryHref}
+              {...(isSecondaryExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
               <span>{secondaryLabel}</span>
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true">{isSecondaryExternal ? '↗' : '→'}</span>
             </Link>
           </div>
         </div>
