@@ -45,113 +45,23 @@ export default function Events() {
             margin: 0 auto;
           }
 
-          /* Flyer Card View: Side-by-side text and image on all screens */
-          .fb-flyer-desktop-view {
-            display: block;
-            background: #FFFFFF;
+          /* Clean Graphic Flyer Card: Exactly like original graphic, zero borders, zero green box */
+          .fb-flyer-card-wrap {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto clamp(36px, 4.5vw, 52px);
             border: 1px solid rgba(24, 58, 55, 0.14);
             border-radius: 8px;
-            padding: clamp(20px, 4.5vw, 52px);
-            box-shadow: 0 12px 36px rgba(24, 58, 55, 0.05);
-            margin-bottom: 48px;
-          }
-
-          /* Top Bar of Flyer: Brand Mark */
-          .fb-flyer-topbar {
-            display: flex;
-            align-items: center;
-            padding-bottom: clamp(16px, 2.5vw, 28px);
-            border-bottom: 1px solid rgba(24, 58, 55, 0.08);
-            margin-bottom: clamp(20px, 3vw, 36px);
-          }
-
-          .fb-brand-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-          }
-
-          .fb-brand-logo {
-            height: clamp(22px, 2.5vw, 28px);
-            width: auto;
-          }
-
-          /* Flyer Main Grid: Side-by-side text and large image, zero border between them */
-          .fb-flyer-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(260px, 1fr);
-            gap: clamp(20px, 3.5vw, 48px);
-            align-items: center;
-          }
-
-          @media (max-width: 640px) {
-            .fb-flyer-grid {
-              grid-template-columns: 1fr 1fr;
-              gap: 12px;
-            }
-          }
-
-          .fb-flyer-title {
-            margin: 0;
-            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(56px, 7.5vw, 104px);
-            font-weight: 800;
-            line-height: 0.92;
-            letter-spacing: -0.045em;
-            color: #183A37;
-          }
-
-          @media (max-width: 640px) {
-            .fb-flyer-title {
-              font-size: clamp(26px, 6.8vw, 44px);
-            }
-          }
-
-          .fb-flyer-gold {
-            display: block;
-            color: #B8933F;
-            font-style: italic;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-          }
-
-          .fb-flyer-sub {
-            margin: clamp(14px, 2vw, 24px) 0 0;
-            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(22px, 2.8vw, 36px);
-            font-weight: 600;
-            font-style: italic;
-            color: #7A5F1E;
-            letter-spacing: -0.015em;
-            line-height: 1.25;
-          }
-
-          @media (max-width: 640px) {
-            .fb-flyer-sub {
-              font-size: clamp(12.5px, 3.2vw, 18px);
-              margin-top: 8px;
-            }
-          }
-
-          /* Flyer Photo Wrap: Zero container, zero borders, zero shadows */
-          .fb-flyer-photo-wrap {
-            border: none !important;
-            border-radius: 0 !important;
             overflow: hidden;
-            box-shadow: none !important;
-            background: transparent !important;
-            padding: 0 !important;
-            margin: 0 !important;
+            box-shadow: 0 12px 36px rgba(24, 58, 55, 0.05);
+            background: #FAF9F4;
           }
 
-          .fb-flyer-photo {
+          .fb-clean-flyer-img {
             width: 100%;
             height: auto;
             display: block;
             object-fit: cover;
-            border: none !important;
-            box-shadow: none !important;
           }
 
           /* Coming After: Unified Narrative & Logistics */
@@ -293,41 +203,16 @@ export default function Events() {
         `}</style>
 
         <div className="fb-shell">
-          {/* Main Flyer Card: Text and Photo Side-by-Side */}
-          <div className="fb-flyer-desktop-view">
-            <div className="fb-flyer-topbar">
-              <span className="fb-brand-tag">
-                <img
-                  src="/logo-forest.png"
-                  alt="Ighodalo Labs"
-                  className="fb-brand-logo"
-                  width="168"
-                  height="28"
-                />
-              </span>
-            </div>
-
-            <div className="fb-flyer-grid">
-              <div className="fb-flyer-copy">
-                <h1 className="fb-flyer-title">
-                  The<br />
-                  Founders<br />
-                  <span className="fb-flyer-gold">Buffet</span>
-                </h1>
-                <p className="fb-flyer-sub">{E.subtitle}</p>
-              </div>
-
-              <div className="fb-flyer-photo-wrap">
-                <Image
-                  src="/images/events/founders-full-photo.jpg"
-                  alt="Founders serving hot meals at The Founders Buffet in Ibadan"
-                  width={521}
-                  height={830}
-                  className="fb-flyer-photo"
-                  priority
-                />
-              </div>
-            </div>
+          {/* Main Flyer: Exactly Like The Original Graphic with Zero Borders and No Green Box */}
+          <div className="fb-flyer-card-wrap">
+            <Image
+              src="/images/events/founders-buffet-clean-flyer.jpg"
+              alt="The Founders Buffet: A Demo Night in the Lions' Den in Ibadan on Saturday 7 November 2026"
+              width={1024}
+              height={830}
+              className="fb-clean-flyer-img"
+              priority
+            />
           </div>
 
           {/* Section 2: Narrative & Logistics Coming Immediately After */}
