@@ -84,11 +84,11 @@ export default function Events() {
             color: #183A37;
           }
 
-          /* Flyer Main Grid: Always Side-by-side (Text on Left, Image on Right) */
+          /* Flyer Main Grid: Side-by-side text and large image, zero border between them */
           .fb-flyer-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(260px, 1fr);
-            gap: clamp(20px, 4vw, 60px);
+            grid-template-columns: minmax(0, 1.15fr) minmax(280px, 1fr);
+            gap: clamp(24px, 4vw, 56px);
             align-items: center;
           }
 
@@ -102,16 +102,16 @@ export default function Events() {
           .fb-flyer-title {
             margin: 0;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(48px, 6.8vw, 92px);
+            font-size: clamp(56px, 7.5vw, 104px);
             font-weight: 800;
-            line-height: 0.95;
-            letter-spacing: -0.04em;
+            line-height: 0.92;
+            letter-spacing: -0.045em;
             color: #183A37;
           }
 
           @media (max-width: 640px) {
             .fb-flyer-title {
-              font-size: clamp(28px, 7.5vw, 44px);
+              font-size: clamp(32px, 8.5vw, 52px);
             }
           }
 
@@ -124,9 +124,9 @@ export default function Events() {
           }
 
           .fb-flyer-sub {
-            margin: clamp(12px, 2vw, 20px) 0 0;
+            margin: clamp(14px, 2vw, 24px) 0 0;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(19px, 2.5vw, 32px);
+            font-size: clamp(22px, 2.8vw, 36px);
             font-weight: 600;
             font-style: italic;
             color: #7A5F1E;
@@ -136,17 +136,18 @@ export default function Events() {
 
           @media (max-width: 640px) {
             .fb-flyer-sub {
-              font-size: clamp(13px, 3.2vw, 18px);
-              margin-top: 8px;
+              font-size: clamp(14px, 3.5vw, 20px);
+              margin-top: 10px;
             }
           }
 
-          /* Flyer Photo Wrap */
+          /* Flyer Photo Wrap: Clean, big image with zero borders or shadows */
           .fb-flyer-photo-wrap {
-            border-radius: 6px;
+            border: none;
+            border-radius: 4px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(24, 58, 55, 0.12);
-            background: #EDEBE6;
+            box-shadow: none;
+            background: transparent;
           }
 
           .fb-flyer-photo {
@@ -322,10 +323,10 @@ export default function Events() {
 
               <div className="fb-flyer-photo-wrap">
                 <Image
-                  src="/images/events/buffet-founders-serving.jpg"
+                  src="/images/events/founders-full-photo.jpg"
                   alt="Founders serving hot meals at The Founders Buffet in Ibadan"
-                  width={519}
-                  height={530}
+                  width={604}
+                  height={830}
                   className="fb-flyer-photo"
                   priority
                 />
