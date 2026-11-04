@@ -25,355 +25,580 @@ export default function Events() {
         </p>
       </PageIntro>
 
-      {/* Main Event Hero & Showcase */}
-      <PageSection ground="milk" eyebrow="Next Event" title="" id="buffet-hero">
+      {/* Hero Festival Stage */}
+      <section className="ev-festival-hero" aria-label="The Founders Buffet Overview">
         <style>{`
-          .ev-hero-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-            gap: clamp(36px, 5vw, 68px);
-            align-items: center;
+          .ev-festival-hero {
+            background-color: #102C2B;
+            color: #F5F4F1;
+            padding: clamp(68px, 8vw, 110px) 0 clamp(60px, 7vw, 90px);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(184, 147, 63, 0.24);
           }
 
-          @media (max-width: 960px) {
-            .ev-hero-grid {
-              grid-template-columns: 1fr;
-              gap: 36px;
-            }
+          /* Ambient Gold & Forest Glow */
+          .ev-festival-hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -100px;
+            width: clamp(340px, 45vw, 650px);
+            height: clamp(340px, 45vw, 650px);
+            background: radial-gradient(circle, rgba(184, 147, 63, 0.16) 0%, transparent 68%);
+            pointer-events: none;
+            z-index: 1;
           }
 
-          .ev-badge-row {
+          .ev-festival-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -140px;
+            left: -100px;
+            width: clamp(300px, 40vw, 550px);
+            height: clamp(300px, 40vw, 550px);
+            background: radial-gradient(circle, rgba(33, 73, 69, 0.35) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+          }
+
+          .ev-hero-shell {
+            width: min(1280px, calc(100% - clamp(32px, 6vw, 80px)));
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+          }
+
+          .ev-top-indicators {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
           }
 
-          .ev-live-badge {
+          .ev-live-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 6px 14px;
-            background: rgba(184, 147, 63, 0.15);
-            border: 1px solid rgba(184, 147, 63, 0.45);
+            padding: 7px 16px;
+            background: rgba(184, 147, 63, 0.18);
+            border: 1px solid rgba(184, 147, 63, 0.5);
             border-radius: 999px;
             font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.13em;
             text-transform: uppercase;
-            color: #7A5F1E;
+            color: #C9A54E;
           }
 
-          .ev-live-dot {
+          .ev-pulse-dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
             background: #B8933F;
-            box-shadow: 0 0 8px #B8933F;
+            box-shadow: 0 0 10px #B8933F;
             animation: evPulse 2s ease-in-out infinite;
           }
 
           @keyframes evPulse {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.85); }
+            50% { opacity: 0.35; transform: scale(0.8); }
           }
 
-          .ev-date-pill {
-            font: 600 12px/1 'Space Grotesk', monospace, sans-serif;
+          .ev-edition-pill {
+            font: 600 12.5px/1 'Space Grotesk', monospace, sans-serif;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: var(--pg-body);
+            color: rgba(245, 244, 241, 0.7);
           }
 
-          .ev-main-title {
-            margin: 0 0 10px;
+          .ev-hero-head {
+            max-width: 980px;
+          }
+
+          .ev-hero-title {
+            margin: 0 0 16px;
             font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: clamp(38px, 5vw, 66px);
+            font-size: clamp(42px, 6.2vw, 86px);
             font-weight: 700;
-            line-height: 1.02;
+            line-height: 0.98;
             letter-spacing: -0.04em;
-            color: var(--pg-heading);
+            color: #F5F4F1;
           }
 
-          .ev-gold-buffet {
-            color: #B8933F;
+          .ev-gold-serif {
+            color: #C9A54E;
             font-style: italic;
           }
 
-          .ev-subtitle {
-            margin: 0 0 24px;
+          .ev-hero-subtitle {
+            margin: 0 0 28px;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(19px, 2.2vw, 26px);
+            font-size: clamp(20px, 2.4vw, 29px);
             font-weight: 600;
             line-height: 1.25;
             letter-spacing: -0.02em;
-            color: var(--pg-body);
+            color: rgba(245, 244, 241, 0.88);
           }
 
-          .ev-tagline-card {
-            padding: 18px 22px;
-            background: #EDEBE6;
-            border-left: 3px solid #B8933F;
-            border-radius: 0 4px 4px 0;
-            margin-bottom: 28px;
-            font-size: 16px;
-            line-height: 1.55;
-            font-weight: 500;
-            color: var(--pg-heading);
+          .ev-hero-description {
+            max-width: 740px;
+            margin: 0 0 34px;
+            font-size: clamp(16.5px, 1.2vw, 19.5px);
+            line-height: 1.62;
+            color: rgba(245, 244, 241, 0.82);
           }
 
-          .ev-logistics-card {
-            background: #183A37;
-            color: #F5F4F1;
-            padding: 22px 26px;
-            border-radius: 4px;
-            margin-bottom: 30px;
+          /* Key facts bar */
+          .ev-facts-ribbon {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            box-shadow: 0 12px 28px -8px rgba(24, 58, 55, 0.28);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: clamp(16px, 2.5vw, 28px);
+            padding: 24px clamp(20px, 3vw, 32px);
+            background: rgba(24, 58, 55, 0.65);
+            border: 1px solid rgba(245, 244, 241, 0.14);
+            border-radius: 4px;
+            margin-bottom: 38px;
+            backdrop-filter: blur(8px);
           }
 
-          @media (max-width: 580px) {
-            .ev-logistics-card {
+          @media (max-width: 860px) {
+            .ev-facts-ribbon {
+              grid-template-columns: repeat(2, 1fr);
+              gap: 20px;
+            }
+          }
+
+          @media (max-width: 480px) {
+            .ev-facts-ribbon {
               grid-template-columns: 1fr;
               gap: 16px;
             }
           }
 
-          .ev-log-block {
+          .ev-ribbon-item {
             display: flex;
             flex-direction: column;
             gap: 6px;
           }
 
-          .ev-log-label {
+          .ev-ribbon-label {
             font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: #C9A54E;
           }
 
-          .ev-log-val {
+          .ev-ribbon-value {
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: 16.5px;
+            font-size: 17px;
             font-weight: 700;
             line-height: 1.25;
             color: #F5F4F1;
           }
 
-          .ev-log-sub {
+          .ev-ribbon-sub {
             font-size: 13px;
             line-height: 1.4;
-            color: rgba(245, 244, 241, 0.72);
+            color: rgba(245, 244, 241, 0.68);
           }
 
-          .ev-cta-group {
+          .ev-hero-actions {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 22px;
             flex-wrap: wrap;
-            margin-bottom: 30px;
           }
 
-          .ev-register-btn-hero {
+          .ev-btn-register {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 9px;
-            min-height: 52px;
-            padding: 16px 36px;
+            gap: 10px;
+            min-height: 54px;
+            padding: 16px 40px;
             background: #B8933F;
             color: #102C2B;
             border: 1px solid #B8933F;
             border-radius: 2px;
-            font: 700 13.5px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.09em;
+            font: 700 14px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
             text-decoration: none;
-            box-shadow: 0 4px 16px rgba(184, 147, 63, 0.35);
+            box-shadow: 0 4px 18px rgba(184, 147, 63, 0.35);
             transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
           }
 
-          .ev-register-btn-hero:hover {
-            background: #183A37;
-            color: #F5F4F1;
-            border-color: #183A37;
-            box-shadow: 0 6px 20px rgba(24, 58, 55, 0.35);
+          .ev-btn-register:hover {
+            background: #F5F4F1;
+            color: #102C2B;
+            border-color: #F5F4F1;
+            box-shadow: 0 6px 24px rgba(245, 244, 241, 0.28);
             transform: translateY(-2px);
           }
 
-          .ev-register-btn-hero .btn-arrow {
-            font-size: 15px;
+          .ev-btn-register .btn-arrow {
+            font-size: 16px;
             transition: transform 200ms ease;
           }
 
-          .ev-register-btn-hero:hover .btn-arrow {
+          .ev-btn-register:hover .btn-arrow {
             transform: translate(2px, -2px);
           }
 
-          .ev-partner-link {
+          .ev-partner-enquiry-link {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 8px;
+            min-height: 54px;
             font: 600 13px/1 'Space Grotesk', monospace, sans-serif;
             letter-spacing: 0.06em;
-            color: var(--pg-heading);
+            color: rgba(245, 244, 241, 0.88);
             text-decoration: none;
-            border-bottom: 1px solid var(--pg-rule);
-            padding-bottom: 3px;
+            border-bottom: 1px solid rgba(245, 244, 241, 0.3);
             transition: color 200ms ease, border-color 200ms ease;
           }
 
-          .ev-partner-link:hover {
-            color: #7A5F1E;
-            border-color: #7A5F1E;
+          .ev-partner-enquiry-link:hover {
+            color: #C9A54E;
+            border-color: #C9A54E;
+          }
+        `}</style>
+
+        <div className="ev-hero-shell">
+          <div className="ev-top-indicators">
+            <span className="ev-live-pill">
+              <span className="ev-pulse-dot" />
+              Registration Open
+            </span>
+            <span className="ev-edition-pill">{E.date} · {E.city}</span>
+          </div>
+
+          <div className="ev-hero-head">
+            <h1 className="ev-hero-title">
+              The Founders <span className="ev-gold-serif">Buffet</span>
+            </h1>
+            <p className="ev-hero-subtitle">{E.subtitle}</p>
+            <p className="ev-hero-description">
+              Ten founders pitch live to a panel, in front of fifty founders. No investments. Honest feedback only.
+              Everyone shares a good meal at the tables. The night belongs to the founders.
+            </p>
+          </div>
+
+          <div className="ev-facts-ribbon">
+            <div className="ev-ribbon-item">
+              <span className="ev-ribbon-label">Date & Time</span>
+              <span className="ev-ribbon-value">{E.date}</span>
+              <span className="ev-ribbon-sub">{E.time}</span>
+            </div>
+            <div className="ev-ribbon-item">
+              <span className="ev-ribbon-label">Location</span>
+              <span className="ev-ribbon-value">{E.city}</span>
+              <span className="ev-ribbon-sub">{E.venueNote}</span>
+            </div>
+            <div className="ev-ribbon-item">
+              <span className="ev-ribbon-label">Format</span>
+              <span className="ev-ribbon-value">10 Pitches · Working Buffet</span>
+              <span className="ev-ribbon-sub">5m pitch + 7m panel examination</span>
+            </div>
+            <div className="ev-ribbon-item">
+              <span className="ev-ribbon-label">Capacity</span>
+              <span className="ev-ribbon-value">80 Seats Maximum</span>
+              <span className="ev-ribbon-sub">50 founders, 10 lions, 20 guests</span>
+            </div>
+          </div>
+
+          <div className="ev-hero-actions">
+            <a
+              href={E.lumaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ev-btn-register"
+            >
+              <span>Register</span>
+              <span className="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <Link href="/contact?topic=partner" className="ev-partner-enquiry-link">
+              <span>Partner or panellist enquiries</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Creative Showcase Section: The Official Invitation & Pass */}
+      <PageSection
+        ground="milk"
+        eyebrow="Official Invitation"
+        title="Real food. Real products. Honest truth."
+        lead="The Founders Buffet is an intimate, working evening engineered for candid feedback, real food and lasting relationships."
+        id="invitation-showcase"
+      >
+        <style>{`
+          .ev-invitation-container {
+            display: grid;
+            grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+            gap: clamp(36px, 5.5vw, 76px);
+            align-items: center;
+            margin-top: 10px;
           }
 
-          .ev-highlight-pills {
+          @media (max-width: 960px) {
+            .ev-invitation-container {
+              grid-template-columns: 1fr;
+              gap: 40px;
+            }
+          }
+
+          /* Tilted Collector's Pass Frame */
+          .ev-pass-showcase {
+            position: relative;
             display: flex;
-            align-items: center;
-            gap: 8px 16px;
-            flex-wrap: wrap;
-            padding-top: 20px;
-            border-top: 1px solid var(--pg-hair);
+            justify-content: center;
           }
 
-          .ev-pill-item {
-            font: 600 12px/1 'Space Grotesk', monospace, sans-serif;
-            color: var(--pg-body);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-          }
-
-          .ev-pill-item::before {
-            content: '✓';
-            color: #7A5F1E;
-            font-weight: 700;
-          }
-
-          /* Poster Image Card on the Right */
-          .ev-poster-frame {
+          .ev-pass-card {
             position: relative;
             background: #183A37;
-            border: 1px solid rgba(184, 147, 63, 0.4);
-            border-radius: 6px;
-            padding: 10px;
-            box-shadow: 0 24px 48px -12px rgba(24, 58, 55, 0.35);
-            overflow: hidden;
-            transition: transform 300ms ease, box-shadow 300ms ease;
-          }
-
-          .ev-poster-frame:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 32px 56px -12px rgba(24, 58, 55, 0.45);
-          }
-
-          .ev-poster-image {
+            border: 2px solid #B8933F;
+            border-radius: 8px;
+            padding: 14px;
+            box-shadow: 0 28px 60px -15px rgba(24, 58, 55, 0.45);
+            max-width: 480px;
             width: 100%;
-            height: auto;
-            border-radius: 4px;
-            display: block;
+            transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 350ms ease;
           }
 
-          .ev-poster-caption {
-            margin-top: 12px;
-            padding: 4px 6px;
+          .ev-pass-card:hover {
+            transform: translateY(-6px) rotate(0.5deg);
+            box-shadow: 0 36px 70px -15px rgba(24, 58, 55, 0.55);
+          }
+
+          .ev-pass-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            color: #F5F4F1;
-            font: 600 12px/1.4 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.05em;
+            padding: 8px 10px 14px;
+            border-bottom: 1px solid rgba(184, 147, 63, 0.35);
+            margin-bottom: 12px;
           }
 
-          .ev-poster-caption span:first-child {
+          .ev-pass-brand {
+            font: 700 12px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #C9A54E;
+          }
+
+          .ev-pass-badge {
+            font: 600 11px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.08em;
+            padding: 4px 10px;
+            background: rgba(184, 147, 63, 0.2);
+            border-radius: 3px;
+            color: #F5F4F1;
+          }
+
+          .ev-pass-image-wrap {
+            position: relative;
+            width: 100%;
+            border-radius: 4px;
+            overflow: hidden;
+          }
+
+          .ev-pass-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+          }
+
+          .ev-pass-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 10px 6px;
+            color: rgba(245, 244, 241, 0.85);
+            font: 600 12px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.06em;
+          }
+
+          .ev-pass-seat {
             color: #C9A54E;
             text-transform: uppercase;
           }
 
-          .ev-poster-caption span:last-child {
-            color: rgba(245, 244, 241, 0.75);
+          /* Highlights List */
+          .ev-showcase-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+          }
+
+          .ev-feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 20px 24px;
+            background: #FFFFFF;
+            border: 1px solid rgba(24, 58, 55, 0.12);
+            border-left: 4px solid #183A37;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            transition: all 250ms ease;
+          }
+
+          .ev-feature-item:hover {
+            border-left-color: #B8933F;
+            transform: translateX(4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+          }
+
+          .ev-feature-icon {
+            font-size: 24px;
+            line-height: 1;
+            flex-shrink: 0;
+            padding-top: 2px;
+          }
+
+          .ev-feature-content h3 {
+            margin: 0 0 6px;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: 18.5px;
+            font-weight: 700;
+            color: var(--pg-heading);
+            letter-spacing: -0.01em;
+          }
+
+          .ev-feature-content p {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.55;
+            color: var(--pg-body);
+          }
+
+          .ev-showcase-actions {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+          }
+
+          .ev-showcase-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 50px;
+            padding: 15px 34px;
+            background: #183A37;
+            color: #F5F4F1;
+            border: 1px solid #183A37;
+            border-radius: 2px;
+            font: 700 13px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 240ms ease;
+          }
+
+          .ev-showcase-btn:hover {
+            background: #B8933F;
+            color: #102C2B;
+            border-color: #B8933F;
+            transform: translateY(-2px);
           }
         `}</style>
 
-        <div className="ev-hero-grid">
-          <div className="ev-hero-content">
-            <div className="ev-badge-row">
-              <span className="ev-live-badge">
-                <span className="ev-live-dot" />
-                Registration Live
-              </span>
-              <span className="ev-date-pill">{E.date} · {E.city}</span>
-            </div>
-
-            <h1 className="ev-main-title">
-              The Founders <span className="ev-gold-buffet">Buffet</span>
-            </h1>
-            <p className="ev-subtitle">{E.subtitle}</p>
-
-            <div className="ev-tagline-card">
-              {E.tagline}
-            </div>
-
-            <div className="ev-logistics-card">
-              <div className="ev-log-block">
-                <span className="ev-log-label">When</span>
-                <span className="ev-log-val">{E.date}</span>
-                <span className="ev-log-sub">{E.time}</span>
+        <div className="ev-invitation-container">
+          <div className="ev-pass-showcase">
+            <div className="ev-pass-card">
+              <div className="ev-pass-header">
+                <span className="ev-pass-brand">Ighodalo Labs · Private Demo Night</span>
+                <span className="ev-pass-badge">Pass 01 of 80</span>
               </div>
-              <div className="ev-log-block">
-                <span className="ev-log-label">Where</span>
-                <span className="ev-log-val">{E.city}</span>
-                <span className="ev-log-sub">{E.venueNote}</span>
+              <div className="ev-pass-image-wrap">
+                <Image
+                  src={E.posterImage || '/images/events/founders-buffet-poster.jpg'}
+                  alt="The Founders Buffet - Official Invitation"
+                  width={1024}
+                  height={1024}
+                  className="ev-pass-image"
+                  priority
+                />
+              </div>
+              <div className="ev-pass-footer">
+                <span className="ev-pass-seat">Saturday 7 Nov 2026 · Ibadan</span>
+                <span>Honest Feedback Only</span>
               </div>
             </div>
+          </div>
 
-            <div className="ev-cta-group">
+          <div className="ev-showcase-features">
+            <div className="ev-feature-item">
+              <span className="ev-feature-icon" aria-hidden="true">🍛</span>
+              <div className="ev-feature-content">
+                <h3>The Working Feast</h3>
+                <p>
+                  True connections happen over food, not cold theatre seats. A hot, generous buffet is served
+                  at circular banquet tables throughout the pitches so conversation flows naturally.
+                </p>
+              </div>
+            </div>
+
+            <div className="ev-feature-item">
+              <span className="ev-feature-icon" aria-hidden="true">⚡</span>
+              <div className="ev-feature-content">
+                <h3>Ten Live Pitches</h3>
+                <p>
+                  Five minutes to demonstrate real software, hardware, and operational proof. No vanity slides
+                  or inflated GMV claims; only working products.
+                </p>
+              </div>
+            </div>
+
+            <div className="ev-feature-item">
+              <span className="ev-feature-icon" aria-hidden="true">🦁</span>
+              <div className="ev-feature-content">
+                <h3>The Lions' Den Panel</h3>
+                <p>
+                  Seven minutes of direct, unvarnished questions from seasoned operators and institutional leads
+                  evaluating unit economics, distribution, and resilience.
+                </p>
+              </div>
+            </div>
+
+            <div className="ev-feature-item">
+              <span className="ev-feature-icon" aria-hidden="true">🤝</span>
+              <div className="ev-feature-content">
+                <h3>Curated 80-Seat Room</h3>
+                <p>
+                  Fifty ambitious peer founders, ten panellists, and twenty partners. Every guest in the room
+                  understands the African operating terrain firsthand.
+                </p>
+              </div>
+            </div>
+
+            <div className="ev-showcase-actions">
               <a
                 href={E.lumaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ev-register-btn-hero"
+                className="ev-showcase-btn"
               >
                 <span>Register</span>
-                <span className="btn-arrow" aria-hidden="true">↗</span>
+                <span aria-hidden="true">↗</span>
               </a>
-              <Link href="/contact?topic=partner" className="ev-partner-link">
-                <span>Partner or panellist enquiries</span>
-                <span aria-hidden="true">→</span>
+              <Link href="/contact?topic=partner" className="ev-partner-enquiry-link" style={{ color: 'var(--pg-heading)' }}>
+                <span>Partner with the event →</span>
               </Link>
-            </div>
-
-            <div className="ev-highlight-pills">
-              <span className="ev-pill-item">10 Live Pitches</span>
-              <span className="ev-pill-item">50 Peer Founders</span>
-              <span className="ev-pill-item">Hot Buffet Dinner</span>
-              <span className="ev-pill-item">Strictly 80 Capacity</span>
-            </div>
-          </div>
-
-          <div className="ev-poster-wrap">
-            <div className="ev-poster-frame">
-              <Image
-                src={E.posterImage || '/images/events/founders-buffet-poster.jpg'}
-                alt="The Founders Buffet - A Demo Night in the Lions' Den hosted by Ighodalo Labs in Ibadan"
-                width={1024}
-                height={1024}
-                priority
-                className="ev-poster-image"
-              />
-              <div className="ev-poster-caption">
-                <span>Demo Night In Ibadan</span>
-                <span>Hosted by Ighodalo Labs</span>
-              </div>
             </div>
           </div>
         </div>
       </PageSection>
 
-      {/* Partners / Ecosystem Conveners */}
+      {/* Ecosystem Partners Grid */}
       <PageSection
         ground="warm"
         eyebrow="Convening The Ecosystem"
@@ -440,111 +665,9 @@ export default function Events() {
         </div>
       </PageSection>
 
-      {/* The 4 Pillars of the Experience */}
+      {/* Atmosphere & The Spirit of the Room */}
       <PageSection
         ground="forest"
-        eyebrow="The Experience"
-        title="Built around founders. Not optics."
-        lead="Most demo days are performance art for fundraising. The Founders Buffet is an intimate, working evening engineered for candid feedback, real food and lasting relationships."
-      >
-        <style>{`
-          .ev-pillars-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
-            margin-top: 12px;
-          }
-
-          @media (max-width: 768px) {
-            .ev-pillars-grid {
-              grid-template-columns: 1fr;
-              gap: 18px;
-            }
-          }
-
-          .ev-pillar-card {
-            background: rgba(245, 244, 241, 0.06);
-            border: 1px solid rgba(245, 244, 241, 0.14);
-            border-radius: 4px;
-            padding: clamp(24px, 3.5vw, 36px);
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            transition: border-color 250ms ease, background-color 250ms ease;
-          }
-
-          .ev-pillar-card:hover {
-            border-color: rgba(201, 165, 78, 0.45);
-            background: rgba(245, 244, 241, 0.09);
-          }
-
-          .ev-pillar-num {
-            font: 700 12px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.14em;
-            color: var(--gold-text);
-            text-transform: uppercase;
-          }
-
-          .ev-pillar-title {
-            margin: 0;
-            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(20px, 2.3vw, 26px);
-            font-weight: 700;
-            line-height: 1.22;
-            color: #F5F4F1;
-            letter-spacing: -0.02em;
-          }
-
-          .ev-pillar-body {
-            margin: 0;
-            font-size: 15.5px;
-            line-height: 1.62;
-            color: rgba(245, 244, 241, 0.82);
-          }
-        `}</style>
-
-        <div className="ev-pillars-grid">
-          <article className="ev-pillar-card">
-            <span className="ev-pillar-num">01 · Pitching</span>
-            <h3 className="ev-pillar-title">Five Minutes of Proof</h3>
-            <p className="ev-pillar-body">
-              Ten founders show what they have actually built and shipped. No slide vanity, no inflated GMV claims.
-              Five minutes to demonstrate real product and economics, followed by seven minutes of direct panel examination.
-            </p>
-          </article>
-
-          <article className="ev-pillar-card">
-            <span className="ev-pillar-num">02 · Hospitality</span>
-            <h3 className="ev-pillar-title">Real Dinner at Round Tables</h3>
-            <p className="ev-pillar-body">
-              True connections happen over food, not cold theatre seats. Everyone shares a hot, generous meal at round
-              banquet tables. The room stays relaxed, open, and conversational through every pitch.
-            </p>
-          </article>
-
-          <article className="ev-pillar-card">
-            <span className="ev-pillar-num">03 · Feedback</span>
-            <h3 className="ev-pillar-title">The Lions' Den Panel</h3>
-            <p className="ev-pillar-body">
-              Ten seasoned operators and ecosystem leads give honest, practical critique in front of the room.
-              Feedback is about the commercial model, technical architecture, and unit economics — not personal critique.
-            </p>
-          </article>
-
-          <article className="ev-pillar-card">
-            <span className="ev-pillar-num">04 · Community</span>
-            <h3 className="ev-pillar-title">50 Peer Founders</h3>
-            <p className="ev-pillar-body">
-              Forty additional early-stage founders in the room asking questions, sharing vendor contacts, and testing
-              ideas. You leave the room with allies, partners, and peer operators who know what you are building.
-            </p>
-          </article>
-        </div>
-      </PageSection>
-
-      {/* Atmosphere & The Spirit */}
-      <PageSection
-        ground="warm"
         eyebrow="The Spirit of the Room"
         title="Truth. Dignity. Mutual respect."
         lead="The ground rules that make The Founders Buffet an unforgettable room."
@@ -552,7 +675,7 @@ export default function Events() {
         <style>{`
           .ev-spirit-layout {
             display: grid;
-            grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+            grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
             gap: clamp(32px, 5vw, 64px);
             align-items: center;
           }
@@ -574,25 +697,31 @@ export default function Events() {
             display: flex;
             align-items: flex-start;
             gap: 16px;
-            padding: 16px 20px;
-            background: #FFFFFF;
-            border-left: 3px solid #B8933F;
+            padding: 18px 22px;
+            background: rgba(245, 244, 241, 0.06);
+            border: 1px solid rgba(245, 244, 241, 0.14);
+            border-left: 3px solid #C9A54E;
             border-radius: 0 4px 4px 0;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            transition: all 200ms ease;
+          }
+
+          .ev-rule-item:hover {
+            background: rgba(245, 244, 241, 0.1);
+            border-left-color: #F5F4F1;
           }
 
           .ev-rule-icon {
             font-family: 'Space Grotesk', monospace, sans-serif;
             font-weight: 700;
             font-size: 13px;
-            color: #7A5F1E;
+            color: #C9A54E;
             padding-top: 2px;
           }
 
           .ev-rule-text {
             font-size: 15.5px;
-            line-height: 1.5;
-            color: var(--pg-heading);
+            line-height: 1.55;
+            color: #F5F4F1;
             font-weight: 500;
           }
 
@@ -600,8 +729,8 @@ export default function Events() {
             position: relative;
             border-radius: 6px;
             overflow: hidden;
-            border: 1px solid rgba(24, 58, 55, 0.2);
-            box-shadow: 0 16px 36px -8px rgba(24, 58, 55, 0.25);
+            border: 1px solid rgba(184, 147, 63, 0.4);
+            box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.45);
           }
 
           .ev-atmosphere-img {
@@ -612,27 +741,33 @@ export default function Events() {
           }
 
           .ev-atmosphere-caption {
-            padding: 14px 18px;
-            background: #183A37;
+            padding: 16px 20px;
+            background: #102C2B;
             color: #F5F4F1;
             font: 500 13px/1.45 'Space Grotesk', monospace, sans-serif;
+            border-top: 1px solid rgba(184, 147, 63, 0.3);
           }
 
           .ev-atmosphere-caption strong {
             color: #C9A54E;
             display: block;
             margin-bottom: 2px;
+            font-size: 14px;
           }
 
-          .ev-intake-note {
-            margin-top: 24px;
+          .ev-intake-note-forest {
+            margin-top: 20px;
             padding: 18px 22px;
-            background: rgba(184, 147, 63, 0.12);
-            border: 1px solid rgba(184, 147, 63, 0.35);
+            background: rgba(184, 147, 63, 0.15);
+            border: 1px solid rgba(184, 147, 63, 0.4);
             border-radius: 4px;
             font-size: 14.5px;
             line-height: 1.6;
-            color: var(--pg-body);
+            color: rgba(245, 244, 241, 0.9);
+          }
+
+          .ev-intake-note-forest strong {
+            color: #C9A54E;
           }
         `}</style>
 
@@ -645,7 +780,7 @@ export default function Events() {
               </div>
             ))}
 
-            <div className="ev-intake-note">
+            <div className="ev-intake-note-forest">
               <strong>A note for founders:</strong> The Founders Buffet is not a route into the studio.
               Venture intake reopens in January 2027, and attending does not change that.
               Come for the room, the questions, the food, and the people.
@@ -655,10 +790,10 @@ export default function Events() {
           <div className="ev-atmosphere-wrap">
             <div className="ev-atmosphere-img-wrap">
               <Image
-                src="/images/nigeria-carousel-04.jpg"
-                alt="Founders and builders in collaborative discussion"
+                src={E.atmosphereImage || '/images/events/african-founders-demo-night.jpg'}
+                alt="Black African tech founders and builders collaborating in discussion"
                 width={1920}
-                height={1280}
+                height={1080}
                 className="ev-atmosphere-img"
               />
               <div className="ev-atmosphere-caption">
@@ -675,7 +810,7 @@ export default function Events() {
         ground="milk"
         eyebrow="Run of Show"
         title="An evening choreographed for maximum signal."
-        lead="From red carpet arrival to open floor demos and late evening discussions."
+        lead="From red carpet arrival to open floor demos and late evening networking."
       >
         <style>{`
           .ev-timeline {
