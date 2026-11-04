@@ -40,6 +40,11 @@ const nextConfig = {
         permanent: true
       },
       {
+        source: '/events/founders-buffet',
+        destination: '/events',
+        permanent: true
+      },
+      {
         /*
           The FAQ is a section of How it works, not a page of its own. /faq
           still resolves so the footer link, any bookmark and the review

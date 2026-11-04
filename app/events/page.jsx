@@ -311,17 +311,23 @@ export default function Events() {
 
           .fb-panellists-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(20px, 2.5vw, 32px);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: clamp(18px, 2.2vw, 28px);
           }
 
-          @media (max-width: 960px) {
+          @media (max-width: 1024px) {
+            .fb-panellists-grid {
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+          }
+
+          @media (max-width: 768px) {
             .fb-panellists-grid {
               grid-template-columns: repeat(2, minmax(0, 1fr));
             }
           }
 
-          @media (max-width: 600px) {
+          @media (max-width: 480px) {
             .fb-panellists-grid {
               grid-template-columns: 1fr;
             }
@@ -365,30 +371,30 @@ export default function Events() {
           }
 
           .fb-panellist-body {
-            padding: clamp(20px, 2.5vw, 26px);
+            padding: clamp(16px, 2vw, 22px);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
             flex-grow: 1;
           }
 
           .fb-panellist-badge {
             align-self: flex-start;
-            font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.1em;
+            font: 700 10.5px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             color: #7A5F1E;
             background: rgba(184, 147, 63, 0.12);
-            padding: 5px 10px;
+            padding: 5px 9px;
             border-radius: 3px;
           }
 
           .fb-panellist-name {
             margin: 0;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 800;
-            line-height: 1.2;
+            line-height: 1.25;
             color: #183A37;
           }
 
@@ -400,11 +406,85 @@ export default function Events() {
             line-height: 1.35;
           }
 
-          .fb-panellist-bio {
-            margin: 4px 0 0;
-            font-size: 14px;
+          /* Section B: Other Confirmed Panellists & Ecosystem Leaders (Text List Only) */
+          .fb-other-speakers-wrap {
+            margin-top: clamp(48px, 6vw, 72px);
+            padding-top: clamp(36px, 5vw, 56px);
+            border-top: 1px solid rgba(24, 58, 55, 0.1);
+          }
+
+          .fb-other-header {
+            max-width: 680px;
+            margin-bottom: clamp(24px, 3.5vw, 36px);
+          }
+
+          .fb-other-eyebrow {
+            margin: 0 0 8px;
+            font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #7A5F1E;
+          }
+
+          .fb-other-title {
+            margin: 0 0 8px;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: clamp(22px, 2.6vw, 30px);
+            font-weight: 800;
+            color: #183A37;
+            letter-spacing: -0.02em;
+          }
+
+          .fb-other-lead {
+            margin: 0;
+            font-size: 14.5px;
             line-height: 1.55;
             color: #5A6966;
+          }
+
+          .fb-other-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+          }
+
+          .fb-other-card {
+            background: #FAF9F4;
+            border: 1px solid rgba(24, 58, 55, 0.1);
+            border-left: 3px solid #B8933F;
+            border-radius: 4px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: transform 180ms ease, border-color 180ms ease;
+          }
+
+          .fb-other-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(24, 58, 55, 0.25);
+          }
+
+          .fb-other-name {
+            margin: 0;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: #183A37;
+          }
+
+          .fb-other-role {
+            font-family: 'Space Grotesk', monospace, sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #7A5F1E;
+            line-height: 1.35;
+          }
+
+          .fb-other-org {
+            font-size: 13px;
+            color: #5A6966;
+            line-height: 1.35;
           }
         `}</style>
 
@@ -438,10 +518,32 @@ export default function Events() {
               </article>
             ))}
           </div>
+
+          {/* Section B: Other Confirmed Panellists & Ecosystem Leaders (Text List Only) */}
+          {E.otherSpeakers && E.otherSpeakers.length > 0 && (
+            <div className="fb-other-speakers-wrap">
+              <div className="fb-other-header">
+                <p className="fb-other-eyebrow">Also Attending &amp; Ecosystem Leaders</p>
+                <h3 className="fb-other-title">Other confirmed panellists and delegates.</h3>
+                <p className="fb-other-lead">
+                  Institutional leaders and ecosystem operators joining the session room.
+                </p>
+              </div>
+              <div className="fb-other-grid">
+                {E.otherSpeakers.map((s) => (
+                  <div key={s.name} className="fb-other-card">
+                    <h4 className="fb-other-name">{s.name}</h4>
+                    <span className="fb-other-role">{s.role}</span>
+                    <span className="fb-other-org">{s.organization}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Official Partners & Media Section */}
+      {/* Official Partners & Media Section: Single White Ecosystem Strip */}
       <section className="fb-partners-showcase-section" aria-label="Official Ecosystem Partners">
         <style>{`
           .fb-partners-showcase-section {
@@ -455,174 +557,146 @@ export default function Events() {
             margin: 0 auto;
           }
 
-          /* Featured Media Partner Banner */
-          .fb-media-partner-banner {
+          .fb-strip-top-eyebrow {
+            text-align: center;
+            font: 700 11.5px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #7A5F1E;
+            margin: 0 0 clamp(24px, 3.5vw, 36px);
+          }
+
+          /* The Clean White Partner Strip (Container) */
+          .fb-partner-strip-box {
             background: #FFFFFF;
             border: 1px solid rgba(24, 58, 55, 0.12);
-            border-left: 4px solid #B8933F;
             border-radius: 6px;
-            padding: clamp(24px, 3.5vw, 36px);
-            margin-bottom: clamp(36px, 5vw, 56px);
+            padding: clamp(24px, 3.5vw, 40px) clamp(24px, 4vw, 48px);
+            box-shadow: 0 4px 24px rgba(24, 58, 55, 0.04);
+          }
+
+          .fb-partner-strip-nav {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 28px;
-            flex-wrap: wrap;
+            padding-bottom: clamp(14px, 2vw, 20px);
+            margin-bottom: clamp(24px, 3vw, 36px);
+            border-bottom: 1px solid rgba(24, 58, 55, 0.08);
           }
 
-          .fb-media-text {
-            max-width: 620px;
-          }
-
-          .fb-media-label {
+          .fb-partner-strip-nav-left {
             font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.14em;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
-            color: #7A5F1E;
-            display: block;
-            margin-bottom: 8px;
-          }
-
-          .fb-media-title {
-            margin: 0 0 6px;
-            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(20px, 2.2vw, 26px);
-            font-weight: 800;
-            color: #183A37;
-          }
-
-          .fb-media-desc {
-            margin: 0;
-            font-size: 14.5px;
-            line-height: 1.55;
             color: #5A6966;
           }
 
-          .fb-media-logo-wrap {
-            height: clamp(38px, 5vw, 52px);
-            display: flex;
-            align-items: center;
+          .fb-partner-strip-nav-right {
+            font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #B8933F;
           }
 
-          .fb-media-logo {
-            height: 100%;
-            width: auto;
-            object-fit: contain;
-          }
-
-          /* Partner Logos Grid: Proportionate & Balanced */
-          .fb-logos-wall {
+          .fb-partner-strip-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: clamp(16px, 2vw, 24px);
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: clamp(24px, 3.5vw, 40px) clamp(16px, 2.5vw, 28px);
+            align-items: center;
+            justify-items: center;
           }
 
           @media (max-width: 960px) {
-            .fb-logos-wall {
+            .fb-partner-strip-grid {
               grid-template-columns: repeat(3, minmax(0, 1fr));
             }
           }
 
-          @media (max-width: 640px) {
-            .fb-logos-wall {
+          @media (max-width: 580px) {
+            .fb-partner-strip-grid {
               grid-template-columns: repeat(2, minmax(0, 1fr));
             }
           }
 
-          .fb-logo-tile {
-            background: #FFFFFF;
-            border: 1px solid rgba(24, 58, 55, 0.08);
-            border-radius: 8px;
-            padding: clamp(16px, 2.5vw, 24px);
-            min-height: 120px;
+          .fb-partner-strip-item {
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+            padding: 4px 8px;
+            min-height: 60px;
+            transition: transform 180ms ease, opacity 180ms ease;
           }
 
-          .fb-logo-tile:hover {
-            transform: translateY(-3px);
-            border-color: rgba(184, 147, 63, 0.4);
-            box-shadow: 0 10px 24px rgba(24, 58, 55, 0.06);
+          .fb-partner-strip-item:hover {
+            transform: translateY(-2px);
           }
 
-          .fb-partner-logo-img {
+          .fb-partner-strip-item img {
             width: 100%;
-            max-width: 200px;
+            max-width: 180px;
+            max-height: 52px;
             height: auto;
-            max-height: 68px;
             object-fit: contain;
             display: block;
           }
         `}</style>
 
         <div className="fb-partners-showcase-shell">
-          <div className="fb-sec-header">
-            <p className="fb-sec-eyebrow">Official Partners</p>
-            <h2 className="fb-sec-title">Backing the room.</h2>
-            <p className="fb-sec-lead">
-              Pan-African venture capital funds, investment syndicates, global innovation foundations and tech media backing the builders in Ibadan.
-            </p>
-          </div>
+          <p className="fb-strip-top-eyebrow">ECOSYSTEM COALITION &amp; PARTNER STRIP</p>
 
-          {/* Featured Technology Media Partner: Technext */}
-          <div className="fb-media-partner-banner">
-            <div className="fb-media-text">
-              <span className="fb-media-label">Exclusive Technology Media Partner</span>
-              <h3 className="fb-media-title">Technext</h3>
-              <p className="fb-media-desc">
-                Covering African innovation, startup stories and ecosystem intelligence across the continent.
-              </p>
+          <div className="fb-partner-strip-box">
+            <div className="fb-partner-strip-nav">
+              <span className="fb-partner-strip-nav-left">PARTNERS</span>
+              <span className="fb-partner-strip-nav-right">HOSTED BY IGHODALO LABS</span>
             </div>
-            <div className="fb-media-logo-wrap">
-              <Image
-                src="/images/events/partners/technext.png"
-                alt="Technext, Exclusive Technology Media Partner"
-                width={240}
-                height={56}
-                className="fb-media-logo"
-              />
-            </div>
-          </div>
 
-          {/* Optically Proportioned Partner Logos Wall: Clean 4x3 Grid */}
-          <div className="fb-logos-wall">
-            <div className="fb-logo-tile" title="VestedWorld">
-              <Image src="/images/events/partners/opt/vestedworld.png" alt="VestedWorld" width={400} height={160} className="fb-partner-logo-img" unoptimized />
-            </div>
-            <div className="fb-logo-tile" title="Lagos Angel Venture Associates (LAVA)">
-              <Image src="/images/events/partners/opt/lava.png" alt="LAVA" width={400} height={160} className="fb-partner-logo-img" unoptimized />
-            </div>
-            <div className="fb-logo-tile" title="Resilience17">
-              <Image src="/images/events/partners/opt/resilience17.png" alt="Resilience17" width={400} height={160} className="fb-partner-logo-img" unoptimized />
-            </div>
-            <div className="fb-logo-tile" title="Odu'a Investment Company Limited">
-              <Image src="/images/events/partners/opt/odua.png" alt="Odu'a Investment Company" width={400} height={160} className="fb-partner-logo-img" unoptimized />
-            </div>
-            <div className="fb-logo-tile" title="Nesta Workspace">
-              <Image src="/images/events/partners/opt/nesta.png" alt="Nesta" width={400} height={160} className="fb-partner-logo-img" unoptimized />
-            </div>
-            <div className="fb-logo-tile" title="Izili Group">
-              <Image src="/images/events/partners/opt/izili.png" alt="Izili" width={400} height={160} className="fb-partner-logo-img" unoptimized />
-            </div>
-            <div className="fb-logo-tile" title="She Leads Africa (SLA)">
-              <Image src="/images/events/partners/opt/sla.png" alt="She Leads Africa" width={400} height={160} className="fb-partner-logo-img" unoptimized />
-            </div>
-            <div className="fb-logo-tile" title="The ISF Forum">
-              <Image src="/images/events/partners/opt/isf.png" alt="The ISF Forum" width={400} height={160} className="fb-partner-logo-img" unoptimized />
-            </div>
-            <div className="fb-logo-tile" title="Ibadan Tech Expo (IBTE)">
-              <Image src="/images/events/partners/opt/ibte.png" alt="Ibadan Tech Expo" width={400} height={160} className="fb-partner-logo-img" unoptimized />
-            </div>
-            <div className="fb-logo-tile" title="L.E.G.I.T Innovation Hub">
-              <Image src="/images/events/partners/opt/legit.png" alt="L.E.G.I.T Innovation Hub" width={400} height={160} className="fb-partner-logo-img" unoptimized />
-            </div>
-            <div className="fb-logo-tile" title="Step-Up Summit">
-              <Image src="/images/events/partners/opt/stepup.png" alt="Step-Up Summit" width={400} height={160} className="fb-partner-logo-img" unoptimized />
-            </div>
-            <div className="fb-logo-tile" title="Oyo Talent Tribe">
-              <Image src="/images/events/partners/opt/oyo.png" alt="Oyo Talent Tribe" width={400} height={160} className="fb-partner-logo-img" unoptimized />
+            <div className="fb-partner-strip-grid">
+              <div className="fb-partner-strip-item" title="VestedWorld">
+                <Image src="/images/events/partners/opt/vestedworld.png" alt="VestedWorld" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Lagos Angel Venture Associates (LAVA)">
+                <Image src="/images/events/partners/opt/lava.png" alt="LAVA" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Resilience17">
+                <Image src="/images/events/partners/opt/resilience17.png" alt="Resilience17" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Odu'a Investment Company Limited">
+                <Image src="/images/events/partners/opt/odua.png" alt="Odu'a Investment Company Limited" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Nesta Co-Workspace">
+                <Image src="/images/events/partners/opt/nesta.png" alt="Nesta Co-Workspace" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Izili">
+                <Image src="/images/events/partners/opt/izili.png" alt="Izili" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Microtraction">
+                <Image src="/images/events/partners/opt/microtraction.png" alt="Microtraction" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Blaaiz">
+                <Image src="/images/events/partners/opt/blaaiz.png" alt="Blaaiz" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Technext, Exclusive Technology Media Partner">
+                <Image src="/images/events/partners/opt/technext.png" alt="Technext" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="The ISF Forum (Ibadan Startup Fest)">
+                <Image src="/images/events/partners/opt/isf.png" alt="The ISF Forum" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Ibadan Tech Expo (IBTE)">
+                <Image src="/images/events/partners/opt/ibte.png" alt="Ibadan Tech Expo" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="L.E.G.I.T Innovation Hub">
+                <Image src="/images/events/partners/opt/legit.png" alt="L.E.G.I.T Innovation Hub" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="She Leads Africa (SLA)">
+                <Image src="/images/events/partners/opt/sla.png" alt="She Leads Africa" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Step-Up Summit">
+                <Image src="/images/events/partners/opt/stepup.png" alt="Step-Up Summit" width={400} height={160} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Oyo Talent Tribe">
+                <Image src="/images/events/partners/opt/oyo.png" alt="Oyo Talent Tribe" width={400} height={160} unoptimized />
+              </div>
             </div>
           </div>
         </div>
