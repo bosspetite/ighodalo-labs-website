@@ -212,6 +212,7 @@ export default function Events() {
               height={830}
               className="fb-clean-flyer-img"
               priority
+              unoptimized
             />
           </div>
 
