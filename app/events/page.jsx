@@ -18,182 +18,153 @@ export default function Events() {
     <main id="main" className="events-page">
       <PageIntro eyebrow="Events" title="Where the room matters as much as the room's agenda.">
         <p>
-          Company building is a contact sport. We run events so founders, builders and partners are in the
-          same place at the same time, which is the one thing the ecosystem is usually missing.
+          Company building is a contact sport. We bring founders, builders and partners together in the same room.
         </p>
       </PageIntro>
 
-      {/* Main Event Showcase: Dark Forest & Gold Stage */}
-      <section className="ev-hero-dark-stage" aria-label="The Founders Buffet Overview">
+      {/* Main Event Showcase: Exactly Matching the Graphic Flyer Design */}
+      <section className="fb-showcase-section" aria-label="The Founders Buffet Showcase">
         <style>{`
-          .ev-hero-dark-stage {
-            background-color: #102C2B;
-            color: #F5F4F1;
-            padding: clamp(56px, 7vw, 92px) 0 clamp(64px, 8vw, 100px);
-            position: relative;
-            overflow: hidden;
-            border-bottom: 1px solid rgba(184, 147, 63, 0.28);
+          .fb-showcase-section {
+            background-color: #F5F4F1;
+            padding: clamp(48px, 6vw, 84px) 0 clamp(64px, 8vw, 100px);
+            border-bottom: 1px solid rgba(24, 58, 55, 0.1);
           }
 
-          /* Ambient Gold & Forest Glow */
-          .ev-hero-dark-stage::before {
-            content: '';
-            position: absolute;
-            top: -120px;
-            right: -100px;
-            width: clamp(340px, 45vw, 650px);
-            height: clamp(340px, 45vw, 650px);
-            background: radial-gradient(circle, rgba(184, 147, 63, 0.18) 0%, transparent 68%);
-            pointer-events: none;
-            z-index: 1;
-          }
-
-          .ev-hero-dark-stage::after {
-            content: '';
-            position: absolute;
-            bottom: -140px;
-            left: -100px;
-            width: clamp(300px, 40vw, 550px);
-            height: clamp(300px, 40vw, 550px);
-            background: radial-gradient(circle, rgba(33, 73, 69, 0.4) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: 1;
-          }
-
-          .ev-hero-shell {
-            width: min(1280px, calc(100% - clamp(32px, 6vw, 80px)));
+          .fb-shell {
+            width: min(1200px, calc(100% - clamp(32px, 5vw, 64px)));
             margin: 0 auto;
-            position: relative;
-            z-index: 2;
           }
 
-          .ev-top-indicators {
+          /* The Flyer Visual Card */
+          .fb-flyer-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(24, 58, 55, 0.14);
+            border-radius: 8px;
+            padding: clamp(28px, 4vw, 52px);
+            box-shadow: 0 12px 36px rgba(24, 58, 55, 0.05);
+            margin-bottom: 48px;
+          }
+
+          /* Top Bar of Flyer: Brand Mark & Date */
+          .fb-flyer-topbar {
             display: flex;
             align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin-bottom: 24px;
+            justify-content: space-between;
+            padding-bottom: clamp(20px, 3vw, 36px);
+            border-bottom: 1px solid rgba(24, 58, 55, 0.08);
+            margin-bottom: clamp(24px, 3.5vw, 42px);
           }
 
-          .ev-live-pill {
+          .fb-brand-tag {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 7px 16px;
-            background: rgba(184, 147, 63, 0.18);
-            border: 1px solid rgba(184, 147, 63, 0.5);
-            border-radius: 999px;
-            font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.13em;
-            text-transform: uppercase;
-            color: #C9A54E;
+            gap: 10px;
+            text-decoration: none;
           }
 
-          .ev-pulse-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #B8933F;
-            box-shadow: 0 0 10px #B8933F;
-            animation: evPulse 2s infinite ease-in-out;
+          .fb-brand-logo {
+            height: 26px;
+            width: auto;
           }
 
-          @keyframes evPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.85); }
+          .fb-date-stamp {
+            font: 700 13px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.22em;
+            color: #183A37;
           }
 
-          .ev-date-chip {
-            font: 600 12.5px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.08em;
-            color: rgba(245, 244, 241, 0.75);
-            text-transform: uppercase;
-          }
-
-          /* Two-Column Split Layout */
-          .ev-hero-grid {
+          /* Flyer Main Grid */
+          .fb-flyer-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
-            gap: clamp(36px, 5vw, 68px);
+            grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
+            gap: clamp(32px, 5vw, 60px);
             align-items: center;
           }
 
-          @media (max-width: 960px) {
-            .ev-hero-grid {
+          @media (max-width: 900px) {
+            .fb-flyer-grid {
               grid-template-columns: 1fr;
-              gap: 40px;
+              gap: 36px;
             }
           }
 
-          .ev-hero-headline {
-            margin: 0 0 8px;
+          .fb-flyer-title {
+            margin: 0 0 10px;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(40px, 5.2vw, 68px);
-            font-weight: 700;
-            line-height: 1.05;
-            letter-spacing: -0.035em;
-            color: #FFFFFF;
+            font-size: clamp(44px, 5.8vw, 76px);
+            font-weight: 800;
+            line-height: 0.98;
+            letter-spacing: -0.04em;
+            color: #183A37;
           }
 
-          .ev-hero-headline em {
+          .fb-flyer-gold {
+            display: block;
+            color: #B8933F;
             font-style: italic;
-            color: #C9A54E;
             font-weight: 600;
+            letter-spacing: -0.02em;
           }
 
-          .ev-hero-sub {
+          .fb-flyer-sub {
+            margin: 0 0 28px;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(20px, 2.4vw, 28px);
+            font-size: clamp(21px, 2.6vw, 30px);
             font-weight: 600;
             font-style: italic;
-            color: #E5C378;
-            margin: 0 0 20px;
+            color: #7A5F1E;
             letter-spacing: -0.015em;
           }
 
-          .ev-hero-combined-desc {
-            font-size: clamp(16px, 1.75vw, 17.5px);
-            line-height: 1.65;
-            color: rgba(245, 244, 241, 0.9);
-            margin: 0 0 30px;
-            max-width: 640px;
-          }
-
-          /* Dark Mode Logistics Strip */
-          .ev-dark-meta-strip {
+          /* The Dark Forest Green When/Where Badge */
+          .fb-card-when-where {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
+            grid-template-columns: 1fr 1fr;
+            background: #183A37;
+            color: #F5F4F1;
+            border-radius: 6px;
             padding: 20px 24px;
-            background: rgba(24, 58, 55, 0.6);
-            border: 1px solid rgba(184, 147, 63, 0.28);
-            border-left: 4px solid #B8933F;
-            border-radius: 4px;
-            margin-bottom: 30px;
-            backdrop-filter: blur(8px);
+            gap: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 18px rgba(24, 58, 55, 0.16);
           }
 
-          @media (max-width: 540px) {
-            .ev-dark-meta-strip {
+          @media (max-width: 500px) {
+            .fb-card-when-where {
               grid-template-columns: 1fr;
-              gap: 14px;
+              gap: 16px;
             }
           }
 
-          .ev-dark-meta-item {
+          .fb-when-col, .fb-where-col {
             display: flex;
             flex-direction: column;
             gap: 4px;
           }
 
-          .ev-dark-meta-label {
+          .fb-when-col {
+            border-right: 1px solid rgba(245, 244, 241, 0.15);
+            padding-right: 16px;
+          }
+
+          @media (max-width: 500px) {
+            .fb-when-col {
+              border-right: none;
+              border-bottom: 1px solid rgba(245, 244, 241, 0.15);
+              padding-right: 0;
+              padding-bottom: 14px;
+            }
+          }
+
+          .fb-badge-label {
             font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.14em;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
             color: #C9A54E;
           }
 
-          .ev-dark-meta-val {
+          .fb-badge-val {
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
             font-size: 16px;
             font-weight: 700;
@@ -201,21 +172,115 @@ export default function Events() {
             color: #FFFFFF;
           }
 
-          .ev-dark-meta-note {
-            font-size: 12.5px;
+          .fb-badge-sub {
+            font-size: 13px;
             line-height: 1.4;
-            color: rgba(245, 244, 241, 0.7);
+            color: rgba(245, 244, 241, 0.75);
           }
 
-          /* Action Bar */
-          .ev-action-bar {
+          .fb-flyer-tagline {
+            margin: 0;
+            font-size: 15.5px;
+            line-height: 1.55;
+            color: #3B4A48;
+            font-weight: 500;
+          }
+
+          /* Flyer Photo Wrap */
+          .fb-flyer-photo-wrap {
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(24, 58, 55, 0.12);
+            background: #EDEBE6;
+          }
+
+          .fb-flyer-photo {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+          }
+
+          /* Coming After: Unified Narrative & Logistics */
+          .fb-after-section {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+          }
+
+          .fb-narrative-copy {
+            margin: 0;
+            font-size: clamp(16.5px, 1.8vw, 18.5px);
+            line-height: 1.7;
+            color: #183A37;
+            font-weight: 500;
+            max-width: 960px;
+          }
+
+          /* 4 Logistics Columns */
+          .fb-logistics-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            background: #FFFFFF;
+            border: 1px solid rgba(24, 58, 55, 0.12);
+            border-left: 4px solid #183A37;
+            border-radius: 4px;
+            padding: 24px clamp(20px, 3vw, 30px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+          }
+
+          @media (max-width: 900px) {
+            .fb-logistics-strip {
+              grid-template-columns: repeat(2, 1fr);
+              gap: 20px;
+            }
+          }
+
+          @media (max-width: 520px) {
+            .fb-logistics-strip {
+              grid-template-columns: 1fr;
+              gap: 16px;
+            }
+          }
+
+          .fb-log-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+          }
+
+          .fb-log-label {
+            font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #7A5F1E;
+          }
+
+          .fb-log-val {
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #183A37;
+          }
+
+          .fb-log-sub {
+            font-size: 13px;
+            line-height: 1.45;
+            color: #5A6966;
+          }
+
+          /* Action Buttons */
+          .fb-action-row {
             display: flex;
             align-items: center;
-            gap: 22px;
+            gap: 24px;
             flex-wrap: wrap;
+            margin-top: 4px;
           }
 
-          .ev-hero-btn-primary {
+          .fb-btn-primary {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -233,130 +298,138 @@ export default function Events() {
             transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
           }
 
-          .ev-hero-btn-primary:hover {
-            background: #FFFFFF;
-            color: #102C2B;
-            border-color: #FFFFFF;
+          .fb-btn-primary:hover {
+            background: #183A37;
+            color: #F5F4F1;
+            border-color: #183A37;
             transform: translateY(-2px);
           }
 
-          .ev-hero-btn-primary .btn-arrow {
+          .fb-btn-primary .btn-arrow {
             font-size: 16px;
             transition: transform 200ms ease;
           }
 
-          .ev-hero-btn-primary:hover .btn-arrow {
+          .fb-btn-primary:hover .btn-arrow {
             transform: translate(3px, -3px);
           }
 
-          .ev-hero-text-link {
+          .fb-link-partner {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            font: 600 13px/1 'Space Grotesk', monospace, sans-serif;
+            font: 600 13.5px/1 'Space Grotesk', monospace, sans-serif;
             letter-spacing: 0.08em;
-            color: rgba(245, 244, 241, 0.85);
+            color: #183A37;
             text-decoration: none;
-            border-bottom: 1px solid rgba(184, 147, 63, 0.5);
+            border-bottom: 1px solid rgba(24, 58, 55, 0.35);
             padding-bottom: 3px;
             transition: all 200ms ease;
           }
 
-          .ev-hero-text-link:hover {
-            color: #C9A54E;
-            border-color: #C9A54E;
-          }
-
-          /* Clean Buffet Photo Card */
-          .ev-clean-photo-card {
-            border: 1px solid rgba(184, 147, 63, 0.35);
-            border-radius: 8px;
-            overflow: hidden;
-            background: #0D2220;
-          }
-
-          .ev-clean-photo-card .ev-clean-img {
-            object-fit: cover;
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 400ms ease;
-          }
-
-          .ev-clean-photo-card:hover .ev-clean-img {
-            transform: scale(1.02);
+          .fb-link-partner:hover {
+            color: #7A5F1E;
+            border-color: #7A5F1E;
           }
         `}</style>
 
-        <div className="ev-hero-shell">
-          <div className="ev-top-indicators">
-            <span className="ev-live-pill">
-              <span className="ev-pulse-dot" aria-hidden="true" />
-              <span>Registration Open</span>
-            </span>
-            <span className="ev-date-chip">Saturday 7 November 2026 · Ibadan, Nigeria</span>
-          </div>
+        <div className="fb-shell">
+          {/* Section 1: The Flyer Visual Layout */}
+          <div className="fb-flyer-card">
+            <div className="fb-flyer-topbar">
+              <span className="fb-brand-tag">
+                <img
+                  src="/logo-forest.png"
+                  alt="Ighodalo Labs"
+                  className="fb-brand-logo"
+                  width="168"
+                  height="28"
+                />
+              </span>
+              <span className="fb-date-stamp">7 · 11 · 26</span>
+            </div>
 
-          <div className="ev-hero-grid">
-            <div className="ev-hero-copy">
-              <h1 className="ev-hero-headline">
-                The Founders <em>Buffet</em>
-              </h1>
-              <p className="ev-hero-sub">{E.subtitle}</p>
-              
-              <p className="ev-hero-combined-desc">
-                A private demo night in Ibadan, hosted by Ighodalo Labs. Ten founders show what they have built. A panel gives honest, practical feedback in front of the room. Real connections happen over food, with a generous hot buffet dinner served at circular banquet tables throughout the pitches so conversation flows naturally between founders and operators. Everyone shares a good meal at the tables. The night belongs to the founders.
-              </p>
+            <div className="fb-flyer-grid">
+              <div className="fb-flyer-copy">
+                <h1 className="fb-flyer-title">
+                  The<br />
+                  Founders<br />
+                  <span className="fb-flyer-gold">Buffet</span>
+                </h1>
+                <p className="fb-flyer-sub">{E.subtitle}</p>
 
-              <div className="ev-dark-meta-strip">
-                <div className="ev-dark-meta-item">
-                  <span className="ev-dark-meta-label">Date & Time</span>
-                  <span className="ev-dark-meta-val">{E.date}</span>
-                  <span className="ev-dark-meta-note">{E.time}</span>
+                <div className="fb-card-when-where">
+                  <div className="fb-when-col">
+                    <span className="fb-badge-label">WHEN</span>
+                    <span className="fb-badge-val">{E.date}</span>
+                    <span className="fb-badge-sub">{E.time}</span>
+                  </div>
+                  <div className="fb-where-col">
+                    <span className="fb-badge-label">WHERE</span>
+                    <span className="fb-badge-val">{E.city}</span>
+                    <span className="fb-badge-sub">{E.venueNote}</span>
+                  </div>
                 </div>
-                <div className="ev-dark-meta-item">
-                  <span className="ev-dark-meta-label">Location</span>
-                  <span className="ev-dark-meta-val">{E.city}</span>
-                  <span className="ev-dark-meta-note">{E.venueNote}</span>
-                </div>
-                <div className="ev-dark-meta-item">
-                  <span className="ev-dark-meta-label">Format</span>
-                  <span className="ev-dark-meta-val">10 Live Pitches</span>
-                  <span className="ev-dark-meta-note">5m demo + 7m unvarnished critique</span>
-                </div>
-                <div className="ev-dark-meta-item">
-                  <span className="ev-dark-meta-label">Capacity</span>
-                  <span className="ev-dark-meta-val">80 Seats Maximum</span>
-                  <span className="ev-dark-meta-note">Strictly enforced for guest intimacy</span>
-                </div>
+
+                <p className="fb-flyer-tagline">{E.tagline}</p>
               </div>
 
-              <div className="ev-action-bar">
-                <a
-                  href={E.lumaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ev-hero-btn-primary"
-                >
-                  <span>Register</span>
-                  <span className="btn-arrow" aria-hidden="true">↗</span>
-                </a>
-                <Link href="/contact?topic=partner" className="ev-hero-text-link">
-                  <span>Partner or panellist enquiries</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
+              <div className="fb-flyer-photo-wrap">
+                <Image
+                  src="/images/events/buffet-founders-serving.jpg"
+                  alt="Founders serving hot meals at The Founders Buffet in Ibadan"
+                  width={519}
+                  height={530}
+                  className="fb-flyer-photo"
+                  priority
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Section 2: Narrative & Logistics Coming Immediately After */}
+          <div className="fb-after-section">
+            <p className="fb-narrative-copy">
+              A private demo night in Ibadan, hosted by Ighodalo Labs. Ten founders show what they have built. A panel gives honest, practical feedback in front of the room. Real connections happen over food, with a generous hot buffet dinner served at circular banquet tables throughout the pitches so conversation flows naturally between founders and operators. Everyone shares a good meal at the tables. The night belongs to the founders.
+            </p>
+
+            <div className="fb-logistics-strip">
+              <div className="fb-log-item">
+                <span className="fb-log-label">Date & Time</span>
+                <span className="fb-log-val">{E.date}</span>
+                <span className="fb-log-sub">{E.time}</span>
+              </div>
+              <div className="fb-log-item">
+                <span className="fb-log-label">Location</span>
+                <span className="fb-log-val">{E.city}</span>
+                <span className="fb-log-sub">{E.venueNote}</span>
+              </div>
+              <div className="fb-log-item">
+                <span className="fb-log-label">Format</span>
+                <span className="fb-log-val">10 Live Pitches</span>
+                <span className="fb-log-sub">5m demo + 7m unvarnished critique</span>
+              </div>
+              <div className="fb-log-item">
+                <span className="fb-log-label">Capacity</span>
+                <span className="fb-log-val">80 Seats Maximum</span>
+                <span className="fb-log-sub">Strictly enforced for guest intimacy</span>
               </div>
             </div>
 
-            <div className="ev-clean-photo-card">
-              <Image
-                src="/images/events/buffet-founders-serving.jpg"
-                alt="Founders serving hot meals at The Founders Buffet in Ibadan"
-                width={519}
-                height={530}
-                className="ev-clean-img"
-                priority
-              />
+            <div className="fb-action-row">
+              <a
+                href={E.lumaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fb-btn-primary"
+              >
+                <span>Register</span>
+                <span className="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <Link href="/contact?topic=partner" className="fb-link-partner">
+                <span>Partner or panellist enquiries</span>
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </div>
