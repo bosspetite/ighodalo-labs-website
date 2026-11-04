@@ -3,8 +3,22 @@ import Link from 'next/link';
 import PageIntro from '../components/PageIntro';
 import PageSection from '../components/PageSection';
 import ClosingCTA from '../components/ClosingCTA';
+import SocialCards from '../../components/ui/card-fan-carousel';
 import { pageMetadata } from '../../lib/site.mjs';
 import { FOUNDERS_BUFFET } from '../../lib/studio-content.mjs';
+
+const PITCH_CARDS = [
+  { imgUrl: '/images/people/david-aguiyi.jpg', alt: 'Cleanse.ng - David Aguiyi', linkUrl: '/ventures#cleanse-ng' },
+  { imgUrl: '/images/people/aghughu-destiny.jpg', alt: 'OBN Nation - Aghughu Destiny', linkUrl: '/ventures#obn-nation' },
+  { imgUrl: '/images/people/bassey-emmanuel.jpg', alt: 'PitchGrid - Bassey Emmanuel', linkUrl: '/ventures#pitchgrid' },
+  { imgUrl: '/images/people/meshack-hart-kalada-belema.jpg', alt: 'Ajo Bot - Meshack Hart', linkUrl: '/ventures#ajo-bot' },
+  { imgUrl: '/images/people/shalom-sunny.jpg', alt: 'Qualify Africa - Shalom Sunny', linkUrl: '/ventures#qualify-africa' },
+  { imgUrl: '/images/people/christian-sada.jpg', alt: 'Venture Library - Christian Sada', linkUrl: '/ventures#venture-library' },
+  { imgUrl: '/images/people/muyiwa-ajimuse.jpg', alt: 'Briston - Dr Muyiwa Ajimuse', linkUrl: '/ventures#briston' },
+  { imgUrl: '/images/people/ola-amosu.jpg', alt: 'Ola Visuals - Ola Amosu', linkUrl: '/ventures#ola-visuals' },
+  { imgUrl: '/images/people/desmond-aghughu.jpg', alt: 'Tickwire - Desmond Aghughu', linkUrl: '/ventures#tickwire' },
+  { imgUrl: '/images/events/african-founders-demo-night.jpg', alt: 'The Founders Buffet Demo Night', linkUrl: 'https://luma.com/ine0cvdt' }
+];
 
 export const metadata = pageMetadata({
   title: 'Events',
@@ -663,6 +677,16 @@ export default function Events() {
             </div>
           ))}
         </div>
+      </PageSection>
+
+      {/* The 10 Pitches on Stage - Interactive Fan Deck */}
+      <PageSection
+        ground="milk"
+        eyebrow="The Pitches on Stage"
+        title="Ten ventures. Ten live proofs."
+        lead="Explore the founders and ventures taking the floor in the Lions' Den on Saturday 7 November. Hover or cycle through the deck to inspect each builder."
+      >
+        <SocialCards cards={PITCH_CARDS} />
       </PageSection>
 
       {/* Atmosphere & The Spirit of the Room */}
