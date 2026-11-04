@@ -398,7 +398,24 @@ export default function Events() {
             color: #183A37;
           }
 
-          .fb-panellist-org {
+          .fb-panellist-org-wrap {
+            margin-top: 2px;
+            min-height: 28px;
+            display: flex;
+            align-items: center;
+          }
+
+          .fb-panellist-org-logo {
+            max-height: 26px;
+            max-width: 130px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            object-position: left center;
+            display: block;
+          }
+
+          .fb-panellist-org-fallback {
             font-family: 'Space Grotesk', monospace, sans-serif;
             font-size: 13px;
             font-weight: 600;
@@ -481,7 +498,25 @@ export default function Events() {
             line-height: 1.35;
           }
 
-          .fb-other-org {
+          .fb-other-org-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2px;
+          }
+
+          .fb-other-org-logo {
+            max-height: 20px;
+            max-width: 56px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            object-position: left center;
+            display: block;
+            flex-shrink: 0;
+          }
+
+          .fb-other-org-text {
             font-size: 13px;
             color: #5A6966;
             line-height: 1.35;
@@ -512,7 +547,21 @@ export default function Events() {
                 <div className="fb-panellist-body">
                   <span className="fb-panellist-badge">{p.role}</span>
                   <h3 className="fb-panellist-name">{p.name}</h3>
-                  <div className="fb-panellist-org">{p.organization}</div>
+                  <div className="fb-panellist-org-wrap" title={p.organization}>
+                    {p.orgLogo ? (
+                      <Image
+                        src={p.orgLogo}
+                        alt={p.organization}
+                        width={200}
+                        height={80}
+                        className="fb-panellist-org-logo"
+                        unoptimized
+                      />
+                    ) : (
+                      <span className="fb-panellist-org-fallback">{p.organization}</span>
+                    )}
+                    <span className="sr-only">{p.organization}</span>
+                  </div>
                   <p className="fb-panellist-bio">{p.bio}</p>
                 </div>
               </article>
@@ -534,7 +583,19 @@ export default function Events() {
                   <div key={s.name} className="fb-other-card">
                     <h4 className="fb-other-name">{s.name}</h4>
                     <span className="fb-other-role">{s.role}</span>
-                    <span className="fb-other-org">{s.organization}</span>
+                    <div className="fb-other-org-row" title={s.organization}>
+                      {s.orgLogo && (
+                        <Image
+                          src={s.orgLogo}
+                          alt={s.organization}
+                          width={120}
+                          height={48}
+                          className="fb-other-org-logo"
+                          unoptimized
+                        />
+                      )}
+                      <span className="fb-other-org-text">{s.organization}</span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -655,7 +716,7 @@ export default function Events() {
               <div className="fb-partner-strip-item" title="VestedWorld">
                 <Image src="/images/events/partners/opt/vestedworld.png" alt="VestedWorld" width={400} height={160} unoptimized />
               </div>
-              <div className="fb-partner-strip-item" title="Lagos Angel Venture Associates (LAVA)">
+              <div className="fb-partner-strip-item" title="LAVA">
                 <Image src="/images/events/partners/opt/lava.png" alt="LAVA" width={400} height={160} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="Resilience17">
