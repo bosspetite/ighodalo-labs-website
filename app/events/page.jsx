@@ -45,46 +45,15 @@ export default function Events() {
             margin: 0 auto;
           }
 
-          /* Mobile-Only Flyer View: Exact Graphic Display */
-          .fb-flyer-mobile-view {
-            display: none;
-            margin-bottom: 32px;
-          }
-
-          .fb-mobile-flyer-wrap {
-            border: 1px solid rgba(24, 58, 55, 0.14);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 8px 28px rgba(24, 58, 55, 0.08);
-            background: #FFFFFF;
-          }
-
-          .fb-mobile-flyer-img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-          }
-
-          /* Desktop Flyer Card View */
+          /* Flyer Card View: Side-by-side text and image on all screens */
           .fb-flyer-desktop-view {
             display: block;
             background: #FFFFFF;
             border: 1px solid rgba(24, 58, 55, 0.14);
             border-radius: 8px;
-            padding: clamp(32px, 4.5vw, 52px);
+            padding: clamp(20px, 4.5vw, 52px);
             box-shadow: 0 12px 36px rgba(24, 58, 55, 0.05);
             margin-bottom: 48px;
-          }
-
-          /* Breakpoint: On mobile screens (<= 768px), show the exact graphic image */
-          @media (max-width: 768px) {
-            .fb-flyer-mobile-view {
-              display: block;
-            }
-            .fb-flyer-desktop-view {
-              display: none;
-            }
           }
 
           /* Top Bar of Flyer: Brand Mark & Date */
@@ -115,22 +84,35 @@ export default function Events() {
             color: #183A37;
           }
 
-          /* Flyer Main Grid */
+          /* Flyer Main Grid: Always Side-by-side (Text on Left, Image on Right) */
           .fb-flyer-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
-            gap: clamp(32px, 5vw, 60px);
+            grid-template-columns: minmax(0, 1.15fr) minmax(260px, 1fr);
+            gap: clamp(20px, 4vw, 60px);
             align-items: center;
           }
 
+          @media (max-width: 640px) {
+            .fb-flyer-grid {
+              grid-template-columns: 1.1fr 1fr;
+              gap: 16px;
+            }
+          }
+
           .fb-flyer-title {
-            margin: 0 0 10px;
+            margin: 0;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(44px, 5.8vw, 76px);
+            font-size: clamp(48px, 6.8vw, 92px);
             font-weight: 800;
-            line-height: 0.98;
+            line-height: 0.95;
             letter-spacing: -0.04em;
             color: #183A37;
+          }
+
+          @media (max-width: 640px) {
+            .fb-flyer-title {
+              font-size: clamp(28px, 7.5vw, 44px);
+            }
           }
 
           .fb-flyer-gold {
@@ -142,66 +124,21 @@ export default function Events() {
           }
 
           .fb-flyer-sub {
-            margin: 0 0 28px;
+            margin: clamp(12px, 2vw, 20px) 0 0;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(21px, 2.6vw, 30px);
+            font-size: clamp(19px, 2.5vw, 32px);
             font-weight: 600;
             font-style: italic;
             color: #7A5F1E;
             letter-spacing: -0.015em;
-          }
-
-          /* The Dark Forest Green When/Where Badge */
-          .fb-card-when-where {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            background: #183A37;
-            color: #F5F4F1;
-            border-radius: 6px;
-            padding: 20px 24px;
-            gap: 20px;
-            margin-bottom: 24px;
-            box-shadow: 0 6px 18px rgba(24, 58, 55, 0.16);
-          }
-
-          .fb-when-col, .fb-where-col {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-          }
-
-          .fb-when-col {
-            border-right: 1px solid rgba(245, 244, 241, 0.15);
-            padding-right: 16px;
-          }
-
-          .fb-badge-label {
-            font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: #C9A54E;
-          }
-
-          .fb-badge-val {
-            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: 16px;
-            font-weight: 700;
             line-height: 1.25;
-            color: #FFFFFF;
           }
 
-          .fb-badge-sub {
-            font-size: 13px;
-            line-height: 1.4;
-            color: rgba(245, 244, 241, 0.75);
-          }
-
-          .fb-flyer-tagline {
-            margin: 0;
-            font-size: 15.5px;
-            line-height: 1.55;
-            color: #3B4A48;
-            font-weight: 500;
+          @media (max-width: 640px) {
+            .fb-flyer-sub {
+              font-size: clamp(13px, 3.2vw, 18px);
+              margin-top: 8px;
+            }
           }
 
           /* Flyer Photo Wrap */
@@ -358,21 +295,7 @@ export default function Events() {
         `}</style>
 
         <div className="fb-shell">
-          {/* Mobile-Only Flyer View: Exact Graphic Display */}
-          <div className="fb-flyer-mobile-view">
-            <div className="fb-mobile-flyer-wrap">
-              <Image
-                src="/images/events/founders-buffet-mobile-flyer.jpg"
-                alt="The Founders Buffet: A Demo Night in the Lions' Den in Ibadan on Saturday 7 November 2026"
-                width={1024}
-                height={830}
-                className="fb-mobile-flyer-img"
-                priority
-              />
-            </div>
-          </div>
-
-          {/* Desktop Flyer Card View */}
+          {/* Main Flyer Card: Text and Photo Side-by-Side */}
           <div className="fb-flyer-desktop-view">
             <div className="fb-flyer-topbar">
               <span className="fb-brand-tag">
@@ -395,21 +318,6 @@ export default function Events() {
                   <span className="fb-flyer-gold">Buffet</span>
                 </h1>
                 <p className="fb-flyer-sub">{E.subtitle}</p>
-
-                <div className="fb-card-when-where">
-                  <div className="fb-when-col">
-                    <span className="fb-badge-label">WHEN</span>
-                    <span className="fb-badge-val">{E.date}</span>
-                    <span className="fb-badge-sub">{E.time}</span>
-                  </div>
-                  <div className="fb-where-col">
-                    <span className="fb-badge-label">WHERE</span>
-                    <span className="fb-badge-val">{E.city}</span>
-                    <span className="fb-badge-sub">{E.venueNote}</span>
-                  </div>
-                </div>
-
-                <p className="fb-flyer-tagline">{E.tagline}</p>
               </div>
 
               <div className="fb-flyer-photo-wrap">
