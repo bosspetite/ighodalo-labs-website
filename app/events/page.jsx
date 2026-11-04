@@ -27,23 +27,55 @@ export default function Events() {
         <style>{`
           .fb-showcase-section {
             background-color: #F5F4F1;
-            padding: clamp(48px, 6vw, 84px) 0 clamp(64px, 8vw, 100px);
+            padding: clamp(36px, 5vw, 84px) 0 clamp(54px, 7vw, 100px);
             border-bottom: 1px solid rgba(24, 58, 55, 0.1);
           }
 
           .fb-shell {
-            width: min(1200px, calc(100% - clamp(32px, 5vw, 64px)));
+            width: min(1200px, calc(100% - clamp(24px, 5vw, 64px)));
             margin: 0 auto;
           }
 
-          /* The Flyer Visual Card */
-          .fb-flyer-card {
+          /* Mobile-Only Flyer View: Exact Graphic Display */
+          .fb-flyer-mobile-view {
+            display: none;
+            margin-bottom: 32px;
+          }
+
+          .fb-mobile-flyer-wrap {
+            border: 1px solid rgba(24, 58, 55, 0.14);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(24, 58, 55, 0.08);
+            background: #FFFFFF;
+          }
+
+          .fb-mobile-flyer-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+          }
+
+          /* Desktop Flyer Card View */
+          .fb-flyer-desktop-view {
+            display: block;
             background: #FFFFFF;
             border: 1px solid rgba(24, 58, 55, 0.14);
             border-radius: 8px;
-            padding: clamp(28px, 4vw, 52px);
+            padding: clamp(32px, 4.5vw, 52px);
             box-shadow: 0 12px 36px rgba(24, 58, 55, 0.05);
             margin-bottom: 48px;
+          }
+
+          /* Breakpoint: On mobile screens (<= 768px), show the exact graphic image */
+          @media (max-width: 768px) {
+            .fb-flyer-mobile-view {
+              display: block;
+            }
+            .fb-flyer-desktop-view {
+              display: none;
+            }
           }
 
           /* Top Bar of Flyer: Brand Mark & Date */
@@ -80,13 +112,6 @@ export default function Events() {
             grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
             gap: clamp(32px, 5vw, 60px);
             align-items: center;
-          }
-
-          @media (max-width: 900px) {
-            .fb-flyer-grid {
-              grid-template-columns: 1fr;
-              gap: 36px;
-            }
           }
 
           .fb-flyer-title {
@@ -130,13 +155,6 @@ export default function Events() {
             box-shadow: 0 6px 18px rgba(24, 58, 55, 0.16);
           }
 
-          @media (max-width: 500px) {
-            .fb-card-when-where {
-              grid-template-columns: 1fr;
-              gap: 16px;
-            }
-          }
-
           .fb-when-col, .fb-where-col {
             display: flex;
             flex-direction: column;
@@ -146,15 +164,6 @@ export default function Events() {
           .fb-when-col {
             border-right: 1px solid rgba(245, 244, 241, 0.15);
             padding-right: 16px;
-          }
-
-          @media (max-width: 500px) {
-            .fb-when-col {
-              border-right: none;
-              border-bottom: 1px solid rgba(245, 244, 241, 0.15);
-              padding-right: 0;
-              padding-bottom: 14px;
-            }
           }
 
           .fb-badge-label {
@@ -210,7 +219,7 @@ export default function Events() {
 
           .fb-narrative-copy {
             margin: 0;
-            font-size: clamp(16.5px, 1.8vw, 18.5px);
+            font-size: clamp(16px, 1.8vw, 18.5px);
             line-height: 1.7;
             color: #183A37;
             font-weight: 500;
@@ -226,7 +235,7 @@ export default function Events() {
             border: 1px solid rgba(24, 58, 55, 0.12);
             border-left: 4px solid #183A37;
             border-radius: 4px;
-            padding: 24px clamp(20px, 3vw, 30px);
+            padding: 24px clamp(18px, 3vw, 30px);
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
           }
 
@@ -275,7 +284,7 @@ export default function Events() {
           .fb-action-row {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 20px;
             flex-wrap: wrap;
             margin-top: 4px;
           }
@@ -296,6 +305,12 @@ export default function Events() {
             text-transform: uppercase;
             text-decoration: none;
             transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
+          }
+
+          @media (max-width: 480px) {
+            .fb-btn-primary {
+              width: 100%;
+            }
           }
 
           .fb-btn-primary:hover {
@@ -334,8 +349,22 @@ export default function Events() {
         `}</style>
 
         <div className="fb-shell">
-          {/* Section 1: The Flyer Visual Layout */}
-          <div className="fb-flyer-card">
+          {/* Mobile-Only Flyer View: Exact Graphic Display */}
+          <div className="fb-flyer-mobile-view">
+            <div className="fb-mobile-flyer-wrap">
+              <Image
+                src="/images/events/founders-buffet-mobile-flyer.jpg"
+                alt="The Founders Buffet: A Demo Night in the Lions' Den in Ibadan on Saturday 7 November 2026"
+                width={1024}
+                height={830}
+                className="fb-mobile-flyer-img"
+                priority
+              />
+            </div>
+          </div>
+
+          {/* Desktop Flyer Card View */}
+          <div className="fb-flyer-desktop-view">
             <div className="fb-flyer-topbar">
               <span className="fb-brand-tag">
                 <img
@@ -440,7 +469,7 @@ export default function Events() {
         <style>{`
           .ev-pure-partner-section {
             background-color: #FFFFFF;
-            padding: clamp(64px, 8vw, 108px) 0;
+            padding: clamp(48px, 6vw, 88px) 0;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -448,7 +477,7 @@ export default function Events() {
           }
 
           .ev-pure-partner-shell {
-            width: min(1280px, calc(100% - clamp(32px, 5vw, 64px)));
+            width: min(1280px, calc(100% - clamp(24px, 5vw, 64px)));
             margin: 0 auto;
             display: flex;
             justify-content: center;
@@ -481,14 +510,14 @@ export default function Events() {
           .ev-centered-closing-section {
             background-color: #102C2B;
             color: #F5F4F1;
-            padding: clamp(84px, 10vw, 132px) 0;
+            padding: clamp(64px, 8vw, 120px) 0;
             text-align: center;
             position: relative;
             border-top: 1px solid rgba(184, 147, 63, 0.25);
           }
 
           .ev-closing-content {
-            width: min(840px, calc(100% - clamp(32px, 6vw, 80px)));
+            width: min(840px, calc(100% - clamp(24px, 5vw, 64px)));
             margin: 0 auto;
             display: flex;
             flex-direction: column;
@@ -507,7 +536,7 @@ export default function Events() {
           .ev-closing-title {
             margin: 0;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(36px, 4.8vw, 60px);
+            font-size: clamp(32px, 4.4vw, 56px);
             font-weight: 700;
             line-height: 1.1;
             color: #FFFFFF;
@@ -517,7 +546,7 @@ export default function Events() {
 
           .ev-closing-body {
             margin: 0 0 12px;
-            font-size: clamp(16.5px, 1.3vw, 19px);
+            font-size: clamp(16px, 1.3vw, 18.5px);
             line-height: 1.6;
             color: rgba(245, 244, 241, 0.88);
             max-width: 620px;
@@ -527,7 +556,7 @@ export default function Events() {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 24px;
+            gap: 20px;
             flex-wrap: wrap;
             margin-top: 10px;
           }
@@ -549,6 +578,12 @@ export default function Events() {
             text-transform: uppercase;
             text-decoration: none;
             transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
+          }
+
+          @media (max-width: 480px) {
+            .ev-pop-register-btn {
+              width: 100%;
+            }
           }
 
           .ev-pop-register-btn:hover {
