@@ -25,6 +25,7 @@ import { getIntakeMode, isPrelaunch, INTAKE_MODE_COPY } from '../../lib/intake-m
 const NAV_BAR = [
   ['/how-it-works', 'How it works'],
   ['/ventures', 'Ventures'],
+  ['/events', 'Founders Buffet'],
   ['/about', 'About'],
   ['/contact', 'Contact']
 ];
@@ -198,30 +199,6 @@ export default function Header() {
           border: 1px solid #B8933F;
           border-radius: 2px;
           border-bottom-color: #B8933F !important;
-        }
-
-        /* Events / Founders Buffet navigation button */
-        .nav-links-desktop a.nav-events-btn {
-          display: inline-flex;
-          align-items: center;
-          padding: 8px 16px;
-          background: rgba(184, 147, 63, 0.12);
-          border: 1px solid rgba(184, 147, 63, 0.45);
-          color: #7A5F1E;
-          border-radius: 2px;
-          font-family: 'Space Grotesk', monospace, sans-serif;
-          font-size: 12.5px;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          transition: all 220ms ease;
-        }
-
-        .nav-links-desktop a.nav-events-btn:hover,
-        .nav-links-desktop a.nav-events-btn.active {
-          background: #B8933F;
-          color: #102C2B !important;
-          border-color: #B8933F;
         }
 
         /* Apply: the one thing the site is for, so it is a button, not a link */
@@ -462,14 +439,6 @@ export default function Header() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/events"
-                className={`nav-events-btn ${isActive('/events') ? 'active' : ''}`}
-              >
-                Founders Buffet
-              </Link>
-            </li>
             <li>
               <Link href="/apply" className="nav-apply-btn">
                 {headerBtnText}
