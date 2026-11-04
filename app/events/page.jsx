@@ -65,41 +65,6 @@ export default function Events() {
             object-fit: cover;
           }
 
-          /* Overlay text on the blurry painted-over area */
-          .fb-flyer-overlay-text {
-            position: absolute;
-            left: clamp(20px, 5.5%, 60px);
-            bottom: clamp(16%, 22%, 28%);
-            max-width: 42%;
-            z-index: 2;
-          }
-
-          .fb-flyer-overlay-subtitle {
-            margin: 0;
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(13px, 1.8vw, 21px);
-            font-style: italic;
-            font-weight: 500;
-            color: #183A37;
-            line-height: 1.3;
-          }
-
-          .fb-flyer-overlay-tagline {
-            margin: clamp(8px, 1.2vw, 16px) 0 0;
-            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(10px, 1.2vw, 14.5px);
-            font-weight: 500;
-            color: #5A6966;
-            line-height: 1.5;
-          }
-
-          @media (max-width: 640px) {
-            .fb-flyer-overlay-text {
-              max-width: 48%;
-              bottom: 14%;
-            }
-          }
-
           /* Coming After: Unified Narrative & Logistics */
           .fb-after-section {
             display: flex;
@@ -250,10 +215,6 @@ export default function Events() {
               priority
               unoptimized
             />
-            <div className="fb-flyer-overlay-text">
-              <p className="fb-flyer-overlay-subtitle">{E.subtitle}</p>
-              <p className="fb-flyer-overlay-tagline">{E.tagline}</p>
-            </div>
           </div>
 
           {/* Section 2: Narrative & Logistics Coming Immediately After */}
