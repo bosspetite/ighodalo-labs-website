@@ -151,24 +151,12 @@ export default function Events() {
             letter-spacing: -0.015em;
           }
 
-          .ev-hero-summary {
-            font-size: clamp(16px, 1.8vw, 18px);
-            line-height: 1.6;
-            color: rgba(245, 244, 241, 0.88);
-            margin: 0 0 16px;
-            max-width: 620px;
-          }
-
-          .ev-hero-feast-note {
-            font-size: 15.5px;
-            line-height: 1.6;
-            color: #E5C378;
-            margin: 0 0 28px;
-            max-width: 620px;
-            padding: 14px 18px;
-            background: rgba(24, 58, 55, 0.55);
-            border-left: 3px solid #B8933F;
-            border-radius: 0 4px 4px 0;
+          .ev-hero-combined-desc {
+            font-size: clamp(16px, 1.75vw, 17.5px);
+            line-height: 1.65;
+            color: rgba(245, 244, 241, 0.9);
+            margin: 0 0 30px;
+            max-width: 640px;
           }
 
           /* Dark Mode Logistics Strip */
@@ -236,13 +224,12 @@ export default function Events() {
             padding: 16px 42px;
             background: #B8933F;
             color: #102C2B;
-            border: 1px solid #B8933F;
-            border-radius: 3px;
-            font: 700 14px/1 'Space Grotesk', monospace, sans-serif;
+            border: 2px solid #C9A54E;
+            border-radius: 4px;
+            font: 800 14px/1 'Space Grotesk', monospace, sans-serif;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             text-decoration: none;
-            box-shadow: 0 6px 24px rgba(184, 147, 63, 0.45);
             transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
           }
 
@@ -250,7 +237,6 @@ export default function Events() {
             background: #FFFFFF;
             color: #102C2B;
             border-color: #FFFFFF;
-            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.35);
             transform: translateY(-2px);
           }
 
@@ -286,7 +272,6 @@ export default function Events() {
             border: 1px solid rgba(184, 147, 63, 0.35);
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 16px 44px rgba(0, 0, 0, 0.4);
             background: #0D2220;
           }
 
@@ -318,9 +303,9 @@ export default function Events() {
                 The Founders <em>Buffet</em>
               </h1>
               <p className="ev-hero-sub">{E.subtitle}</p>
-              <p className="ev-hero-summary">{E.summary}</p>
-              <p className="ev-hero-feast-note">
-                Real connections happen over food. A generous hot buffet dinner is served at circular banquet tables throughout the pitches so conversation flows naturally between founders and operators.
+              
+              <p className="ev-hero-combined-desc">
+                A private demo night in Ibadan, hosted by Ighodalo Labs. Ten founders show what they have built. A panel gives honest, practical feedback in front of the room. Real connections happen over food, with a generous hot buffet dinner served at circular banquet tables throughout the pitches so conversation flows naturally between founders and operators. Everyone shares a good meal at the tables. The night belongs to the founders.
               </p>
 
               <div className="ev-dark-meta-strip">
@@ -377,12 +362,12 @@ export default function Events() {
         </div>
       </section>
 
-      {/* Pure Partner Showcase Strip: Clean, Spaced, Enhanced Image Only */}
+      {/* Pure Partner Showcase Strip: Spread Out & Enhanced */}
       <section className="ev-pure-partner-section" aria-label="Ecosystem Partners">
         <style>{`
           .ev-pure-partner-section {
             background-color: #FFFFFF;
-            padding: clamp(52px, 7vw, 84px) 0;
+            padding: clamp(64px, 8vw, 108px) 0;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -390,7 +375,7 @@ export default function Events() {
           }
 
           .ev-pure-partner-shell {
-            width: min(1200px, calc(100% - clamp(32px, 6vw, 80px)));
+            width: min(1280px, calc(100% - clamp(32px, 5vw, 64px)));
             margin: 0 auto;
             display: flex;
             justify-content: center;
@@ -398,10 +383,10 @@ export default function Events() {
           }
 
           .ev-pure-partner-img {
-            max-width: 100%;
+            width: 100%;
+            max-width: 1220px;
             height: auto;
             object-fit: contain;
-            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.04));
           }
         `}</style>
 
@@ -409,44 +394,29 @@ export default function Events() {
           <Image
             src="/images/events/partners-strip.png"
             alt="Official Partners of The Founders Buffet: VestedWorld, LAVA, Resilience17, Odu'a Investment Company, nesta, izili, L.E.G.I.T Innovation Hub, StepUp Summit, Ibadan Tech Expo, Innovation & Scale Forum 26, SLA, Oyo Talent Tribe"
-            width={984}
-            height={175}
+            width={1988}
+            height={328}
             className="ev-pure-partner-img"
+            priority
           />
         </div>
       </section>
 
-      {/* Centered Closing CTA with Popping Register Button */}
+      {/* Centered Closing CTA: Clean & Popping without Radial Blur Shadows */}
       <section className="ev-centered-closing-section" aria-label="Register for The Founders Buffet">
         <style>{`
           .ev-centered-closing-section {
             background-color: #102C2B;
             color: #F5F4F1;
-            padding: clamp(80px, 10vw, 128px) 0;
+            padding: clamp(84px, 10vw, 132px) 0;
             text-align: center;
             position: relative;
-            overflow: hidden;
             border-top: 1px solid rgba(184, 147, 63, 0.25);
-          }
-
-          .ev-centered-closing-section::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: clamp(400px, 60vw, 800px);
-            height: clamp(300px, 45vw, 600px);
-            background: radial-gradient(circle, rgba(184, 147, 63, 0.16) 0%, transparent 68%);
-            pointer-events: none;
-            z-index: 1;
           }
 
           .ev-closing-content {
             width: min(840px, calc(100% - clamp(32px, 6vw, 80px)));
             margin: 0 auto;
-            position: relative;
-            z-index: 2;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -486,26 +456,25 @@ export default function Events() {
             justify-content: center;
             gap: 24px;
             flex-wrap: wrap;
-            margin-top: 8px;
+            margin-top: 10px;
           }
 
-          /* Pop Register CTA Button */
+          /* Clean, High-Contrast Popping Register Button */
           .ev-pop-register-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
             min-height: 56px;
-            padding: 18px 46px;
+            padding: 18px 50px;
             background: #B8933F;
             color: #102C2B;
-            border: 2px solid #B8933F;
+            border: 2px solid #C9A54E;
             border-radius: 4px;
-            font: 700 15px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.1em;
+            font: 800 15px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             text-decoration: none;
-            box-shadow: 0 8px 30px rgba(184, 147, 63, 0.45);
             transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
           }
 
@@ -513,8 +482,7 @@ export default function Events() {
             background: #FFFFFF;
             color: #102C2B;
             border-color: #FFFFFF;
-            box-shadow: 0 10px 36px rgba(255, 255, 255, 0.4);
-            transform: translateY(-3px);
+            transform: translateY(-2px);
           }
 
           .ev-pop-register-btn .pop-arrow {
