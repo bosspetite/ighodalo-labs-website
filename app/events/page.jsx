@@ -42,6 +42,29 @@ export default function Events() {
             position: relative;
           }
 
+          .fb-flyer-desktop {
+            display: block;
+          }
+
+          .fb-flyer-mobile {
+            display: none;
+          }
+
+          @media (max-width: 768px) {
+            .fb-flyer-card-wrap {
+              margin: 0 auto clamp(24px, 4vw, 36px);
+              border-radius: 6px;
+            }
+
+            .fb-flyer-desktop {
+              display: none;
+            }
+
+            .fb-flyer-mobile {
+              display: block;
+            }
+          }
+
           .fb-clean-flyer-img {
             width: 100%;
             height: auto;
@@ -188,17 +211,30 @@ export default function Events() {
         `}</style>
 
         <div className="fb-shell">
-          {/* Main Flyer: Exactly Like The Original Graphic with Zero Borders and No Green Box */}
+          {/* Main Flyer: Responsive flyer aligned for desktop and mobile */}
           <div className="fb-flyer-card-wrap">
-            <Image
-              src="/images/events/founders-buffet-clean-flyer.jpg"
-              alt="The Founders Buffet: A Demo Night in the Lions' Den in Ibadan on Saturday 7 November 2026"
-              width={1024}
-              height={870}
-              className="fb-clean-flyer-img"
-              priority
-              unoptimized
-            />
+            <div className="fb-flyer-desktop">
+              <Image
+                src="/images/events/founders-buffet-clean-flyer.jpg"
+                alt="The Founders Buffet: A Demo Night in the Lions' Den in Ibadan on Saturday 7 November 2026"
+                width={1024}
+                height={640}
+                className="fb-clean-flyer-img"
+                priority
+                unoptimized
+              />
+            </div>
+            <div className="fb-flyer-mobile">
+              <Image
+                src="/images/events/founders-buffet-mobile-flyer.jpg"
+                alt="The Founders Buffet: A Demo Night in the Lions' Den in Ibadan on Saturday 7 November 2026"
+                width={750}
+                height={960}
+                className="fb-clean-flyer-img"
+                priority
+                unoptimized
+              />
+            </div>
           </div>
 
           {/* Section 2: Narrative & Logistics Coming Immediately After */}
