@@ -510,12 +510,11 @@ export default function Events() {
             object-fit: contain;
           }
 
-          /* Partner Logos Grid */
+          /* Partner Logos Grid: Proportionate & Balanced */
           .fb-logos-wall {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: clamp(14px, 2vw, 22px);
-            margin-bottom: clamp(36px, 4vw, 52px);
+            gap: clamp(16px, 2vw, 24px);
           }
 
           @media (max-width: 960px) {
@@ -533,51 +532,28 @@ export default function Events() {
           .fb-logo-tile {
             background: #FFFFFF;
             border: 1px solid rgba(24, 58, 55, 0.08);
-            border-radius: 6px;
-            padding: clamp(18px, 2.5vw, 28px);
-            min-height: 110px;
+            border-radius: 8px;
+            padding: clamp(16px, 2.5vw, 24px);
+            min-height: 120px;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+            transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
           }
 
           .fb-logo-tile:hover {
-            transform: translateY(-2px);
-            border-color: rgba(24, 58, 55, 0.22);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+            transform: translateY(-3px);
+            border-color: rgba(184, 147, 63, 0.4);
+            box-shadow: 0 10px 24px rgba(24, 58, 55, 0.06);
           }
 
           .fb-partner-logo-img {
-            max-width: 85%;
-            max-height: 52px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-          }
-
-          .fb-seal-strip-wrap {
-            margin-top: 36px;
-            padding-top: 36px;
-            border-top: 1px solid rgba(24, 58, 55, 0.1);
-            text-align: center;
-          }
-
-          .fb-seal-label {
-            font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: #5A6966;
-            margin-bottom: 20px;
-            display: block;
-          }
-
-          .fb-seal-img {
             width: 100%;
-            max-width: 1160px;
+            max-width: 200px;
             height: auto;
+            max-height: 68px;
             object-fit: contain;
-            margin: 0 auto;
+            display: block;
           }
         `}</style>
 
@@ -610,61 +586,44 @@ export default function Events() {
             </div>
           </div>
 
-          {/* Transparent Partner Logos Wall */}
+          {/* Optically Proportioned Partner Logos Wall: Clean 4x3 Grid */}
           <div className="fb-logos-wall">
             <div className="fb-logo-tile" title="VestedWorld">
-              <Image src="/images/events/partners/vestedworld_logo_dark.png" alt="VestedWorld" width={180} height={50} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/opt/vestedworld.png" alt="VestedWorld" width={400} height={160} className="fb-partner-logo-img" unoptimized />
             </div>
             <div className="fb-logo-tile" title="Lagos Angel Venture Associates (LAVA)">
-              <Image src="/images/events/partners/lava.png" alt="LAVA" width={150} height={50} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/opt/lava.png" alt="LAVA" width={400} height={160} className="fb-partner-logo-img" unoptimized />
             </div>
             <div className="fb-logo-tile" title="Resilience17">
-              <Image src="/images/events/partners/resilience17.png" alt="Resilience17" width={180} height={46} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/opt/resilience17.png" alt="Resilience17" width={400} height={160} className="fb-partner-logo-img" unoptimized />
             </div>
-            <div className="fb-logo-tile" title="Odu'a Investment Company">
-              <Image src="/images/events/partners/odua-investment.png" alt="Odu'a Investment Company" width={180} height={48} className="fb-partner-logo-img" />
-            </div>
-            <div className="fb-logo-tile" title="SWIT">
-              <Image src="/images/events/partners/swit_logo.png" alt="SWIT" width={80} height={50} className="fb-partner-logo-img" />
+            <div className="fb-logo-tile" title="Odu'a Investment Company Limited">
+              <Image src="/images/events/partners/opt/odua.png" alt="Odu'a Investment Company" width={400} height={160} className="fb-partner-logo-img" unoptimized />
             </div>
             <div className="fb-logo-tile" title="Nesta Workspace">
-              <Image src="/images/events/partners/nesta.png" alt="Nesta" width={150} height={48} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/opt/nesta.png" alt="Nesta" width={400} height={160} className="fb-partner-logo-img" unoptimized />
             </div>
             <div className="fb-logo-tile" title="Izili Group">
-              <Image src="/images/events/partners/izili.png" alt="Izili" width={140} height={48} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/opt/izili.png" alt="Izili" width={400} height={160} className="fb-partner-logo-img" unoptimized />
             </div>
             <div className="fb-logo-tile" title="She Leads Africa (SLA)">
-              <Image src="/images/events/partners/she-leads-africa-x-official.png" alt="She Leads Africa" width={150} height={50} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/opt/sla.png" alt="She Leads Africa" width={400} height={160} className="fb-partner-logo-img" unoptimized />
             </div>
             <div className="fb-logo-tile" title="The ISF Forum">
-              <Image src="/images/events/partners/isf-logo6.png" alt="The ISF Forum" width={160} height={48} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/opt/isf.png" alt="The ISF Forum" width={400} height={160} className="fb-partner-logo-img" unoptimized />
             </div>
             <div className="fb-logo-tile" title="Ibadan Tech Expo (IBTE)">
-              <Image src="/images/events/partners/ibadan-tech-expo.png" alt="Ibadan Tech Expo" width={160} height={50} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/opt/ibte.png" alt="Ibadan Tech Expo" width={400} height={160} className="fb-partner-logo-img" unoptimized />
             </div>
             <div className="fb-logo-tile" title="L.E.G.I.T Innovation Hub">
-              <Image src="/images/events/partners/legit-innovation-hub-transparent.png" alt="L.E.G.I.T Innovation Hub" width={80} height={50} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/opt/legit.png" alt="L.E.G.I.T Innovation Hub" width={400} height={160} className="fb-partner-logo-img" unoptimized />
             </div>
             <div className="fb-logo-tile" title="Step-Up Summit">
-              <Image src="/images/events/partners/step-up-summit.png" alt="Step-Up Summit" width={130} height={48} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/opt/stepup.png" alt="Step-Up Summit" width={400} height={160} className="fb-partner-logo-img" unoptimized />
             </div>
             <div className="fb-logo-tile" title="Oyo Talent Tribe">
-              <Image src="/images/events/partners/oyo-talent-tribe.png" alt="Oyo Talent Tribe" width={150} height={50} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/opt/oyo.png" alt="Oyo Talent Tribe" width={400} height={160} className="fb-partner-logo-img" unoptimized />
             </div>
-          </div>
-
-          {/* Unified Seal Strip */}
-          <div className="fb-seal-strip-wrap">
-            <span className="fb-seal-label">Ecosystem Coalition & Partner Strip</span>
-            <Image
-              src="/images/events/partners-strip.png"
-              alt="Official Partners of The Founders Buffet"
-              width={2400}
-              height={440}
-              className="fb-seal-img"
-              priority
-              unoptimized
-            />
           </div>
         </div>
       </section>
