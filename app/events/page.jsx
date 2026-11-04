@@ -613,7 +613,7 @@ export default function Events() {
           {/* Transparent Partner Logos Wall */}
           <div className="fb-logos-wall">
             <div className="fb-logo-tile" title="VestedWorld">
-              <Image src="/images/events/partners/vestedworld.png" alt="VestedWorld" width={170} height={50} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/vestedworld_logo_dark.png" alt="VestedWorld" width={180} height={50} className="fb-partner-logo-img" />
             </div>
             <div className="fb-logo-tile" title="Lagos Angel Venture Associates (LAVA)">
               <Image src="/images/events/partners/lava.png" alt="LAVA" width={150} height={50} className="fb-partner-logo-img" />
@@ -637,7 +637,7 @@ export default function Events() {
               <Image src="/images/events/partners/she-leads-africa-x-official.png" alt="She Leads Africa" width={150} height={50} className="fb-partner-logo-img" />
             </div>
             <div className="fb-logo-tile" title="The ISF Forum">
-              <Image src="/images/events/partners/isf-logo5.png" alt="The ISF Forum" width={160} height={48} className="fb-partner-logo-img" />
+              <Image src="/images/events/partners/isf-logo6.png" alt="The ISF Forum" width={160} height={48} className="fb-partner-logo-img" />
             </div>
             <div className="fb-logo-tile" title="Ibadan Tech Expo (IBTE)">
               <Image src="/images/events/partners/ibadan-tech-expo.png" alt="Ibadan Tech Expo" width={160} height={50} className="fb-partner-logo-img" />
@@ -659,9 +659,11 @@ export default function Events() {
             <Image
               src="/images/events/partners-strip.png"
               alt="Official Partners of The Founders Buffet"
-              width={1988}
-              height={328}
+              width={2400}
+              height={440}
               className="fb-seal-img"
+              priority
+              unoptimized
             />
           </div>
         </div>
