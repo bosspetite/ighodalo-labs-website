@@ -38,7 +38,7 @@ export default function Events() {
             border-radius: 8px;
             overflow: hidden;
             box-shadow: 0 12px 36px rgba(24, 58, 55, 0.05);
-            background: #FAF9F4;
+            background: #F3E9E0;
             position: relative;
           }
 
@@ -194,7 +194,7 @@ export default function Events() {
               src="/images/events/founders-buffet-clean-flyer.jpg"
               alt="The Founders Buffet: A Demo Night in the Lions' Den in Ibadan on Saturday 7 November 2026"
               width={1024}
-              height={830}
+              height={870}
               className="fb-clean-flyer-img"
               priority
               unoptimized
