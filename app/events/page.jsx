@@ -36,16 +36,20 @@ export default function Events() {
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: clamp(52px, 6.5vw, 96px) clamp(28px, 4.5vw, 72px);
+            padding: clamp(72px, 8.5vw, 116px) clamp(28px, 4.5vw, 72px) clamp(44px, 5.5vw, 76px);
             max-width: 820px;
             margin-left: auto;
             width: 100%;
+            position: relative;
           }
 
           .fb-hero-brand {
+            position: absolute;
+            top: clamp(28px, 3.8vw, 46px);
+            left: clamp(28px, 4.5vw, 72px);
+            z-index: 10;
             display: inline-flex;
             align-items: center;
-            margin-bottom: clamp(28px, 3.8vw, 48px);
             text-decoration: none;
             width: fit-content;
             transition: opacity 200ms ease, transform 200ms ease;
@@ -59,7 +63,7 @@ export default function Events() {
           }
 
           .fb-hero-brand-logo {
-            height: clamp(34px, 3.8vw, 48px);
+            height: clamp(26px, 2.5vw, 32px);
             width: auto;
             display: block;
           }
@@ -256,6 +260,7 @@ export default function Events() {
             }
 
             .fb-hero-brand {
+              position: static;
               margin-bottom: clamp(22px, 4.5vw, 32px);
             }
 
