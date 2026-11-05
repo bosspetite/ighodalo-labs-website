@@ -63,7 +63,7 @@ export default function Events() {
           }
 
           .fb-hero-brand-logo {
-            height: clamp(26px, 2.5vw, 32px);
+            height: clamp(20px, 1.8vw, 25px);
             width: auto;
             display: block;
           }
@@ -265,7 +265,7 @@ export default function Events() {
             }
 
             .fb-hero-brand-logo {
-              height: clamp(28px, 6vw, 36px);
+              height: clamp(19px, 4.5vw, 24px);
             }
 
             .fb-hero-title {
@@ -320,8 +320,8 @@ export default function Events() {
             <Image
               src="/logo-forest.png"
               alt="Ighodalo Labs logo"
-              width={240}
-              height={40}
+              width={160}
+              height={28}
               priority
               className="fb-hero-brand-logo"
             />
