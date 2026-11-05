@@ -917,7 +917,7 @@ export default function Events() {
 
           .fb-partner-strip-grid {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: clamp(24px, 3.5vw, 40px) clamp(16px, 2.5vw, 28px);
             align-items: center;
             justify-items: center;
@@ -1013,6 +1013,9 @@ export default function Events() {
               </div>
               <div className="fb-partner-strip-item" title="Oyo Talent Tribe">
                 <Image src="/images/events/partners/trimmed/oyo.png" alt="Oyo Talent Tribe" width={180} height={95} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="ATC Africa">
+                <Image src="/images/events/partners/trimmed/atc-africa.png" alt="ATC Africa" width={162} height={64} unoptimized />
               </div>
             </div>
           </div>
