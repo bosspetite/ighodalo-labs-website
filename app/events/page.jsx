@@ -15,140 +15,140 @@ const E = FOUNDERS_BUFFET;
 export default function Events() {
   return (
     <main id="main" className="events-page">
-      {/* Main Event Showcase: Exactly Matching the Graphic Flyer Design */}
-      <section className="fb-showcase-section" aria-label="The Founders Buffet Showcase">
+      {/* New Hero Section: Writing on Left, Full-Height Documentary Photo on Right */}
+      <section className="fb-hero-section" aria-label="The Founders Buffet Showcase">
         <style>{`
-          .fb-showcase-section {
+          .fb-hero-section {
             background-color: #F5F4F1;
-            padding: clamp(48px, 6vw, 96px) 0 clamp(54px, 7vw, 100px);
-            border-bottom: 1px solid rgba(24, 58, 55, 0.1);
-          }
-
-          .fb-shell {
-            width: min(1200px, calc(100% - clamp(24px, 5vw, 64px)));
-            margin: 0 auto;
-          }
-
-          /* Clean Graphic Flyer Card: Exactly like original graphic, zero borders, zero green box */
-          .fb-flyer-card-wrap {
-            width: 100%;
-            max-width: 1140px;
-            margin: 0 auto clamp(36px, 4.5vw, 52px);
-            border: 1px solid rgba(24, 58, 55, 0.14);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 12px 36px rgba(24, 58, 55, 0.05);
-            background: #F3E9E0;
+            min-height: calc(100vh - 76px);
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            border-bottom: 1px solid rgba(24, 58, 55, 0.12);
             position: relative;
+            overflow: hidden;
           }
 
-          .fb-flyer-desktop {
-            display: block;
-          }
-
-          .fb-flyer-mobile {
-            display: none;
-          }
-
-          @media (max-width: 768px) {
-            .fb-flyer-card-wrap {
-              margin: 0 auto clamp(24px, 4vw, 36px);
-              border-radius: 6px;
-            }
-
-            .fb-flyer-desktop {
-              display: none;
-            }
-
-            .fb-flyer-mobile {
-              display: block;
-            }
-          }
-
-          .fb-clean-flyer-img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-          }
-
-          /* Coming After: Unified Narrative & Logistics */
-          .fb-after-section {
+          .fb-hero-left {
             display: flex;
             flex-direction: column;
-            gap: 32px;
+            justify-content: center;
+            padding: clamp(44px, 5vw, 76px) clamp(28px, 4vw, 64px);
+            max-width: 760px;
+            margin-left: auto;
+            width: 100%;
           }
 
-          .fb-narrative-copy {
+          .fb-hero-brand {
+            margin-bottom: clamp(16px, 2vw, 22px);
+          }
+
+          .fb-hero-brand-logo {
+            height: clamp(22px, 2.2vw, 28px);
+            width: auto;
+            display: block;
+          }
+
+          .fb-hero-title {
             margin: 0;
-            font-size: clamp(16px, 1.8vw, 18.5px);
-            line-height: 1.7;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: clamp(44px, 5.2vw, 80px);
+            font-weight: 800;
+            line-height: 0.92;
+            letter-spacing: -0.04em;
             color: #183A37;
-            font-weight: 500;
-            max-width: 960px;
           }
 
-          /* 4 Logistics Columns */
-          .fb-logistics-strip {
+          .fb-hero-gold {
+            color: #B8933F;
+            font-style: italic;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+          }
+
+          .fb-hero-sub-wrap {
+            margin: clamp(10px, 1.4vw, 16px) 0 clamp(18px, 2.2vw, 26px);
+          }
+
+          .fb-hero-sub {
+            margin: 0 0 6px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(19px, 2.2vw, 28px);
+            font-weight: 600;
+            font-style: italic;
+            color: #7A5F1E;
+            letter-spacing: -0.015em;
+            line-height: 1.25;
+          }
+
+          .fb-hero-squiggle {
+            display: block;
+            width: clamp(110px, 14vw, 150px);
+            height: auto;
+          }
+
+          .fb-hero-narrative {
+            margin: 0 0 clamp(20px, 2.5vw, 28px);
+            font-size: clamp(15px, 1.15vw, 17px);
+            line-height: 1.65;
+            color: #24413E;
+            font-weight: 500;
+            max-width: 600px;
+          }
+
+          /* 4 Logistics Columns inside Hero */
+          .fb-hero-logistics {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 18px;
+            gap: 14px;
             background: #FFFFFF;
             border: 1px solid rgba(24, 58, 55, 0.12);
             border-left: 4px solid #183A37;
             border-radius: 4px;
-            padding: 24px clamp(18px, 3vw, 30px);
+            padding: 18px clamp(14px, 2vw, 20px);
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            margin-bottom: clamp(22px, 2.6vw, 30px);
           }
 
-          @media (max-width: 900px) {
-            .fb-logistics-strip {
+          @media (max-width: 1240px) and (min-width: 961px) {
+            .fb-hero-logistics {
               grid-template-columns: repeat(2, 1fr);
-              gap: 20px;
+              gap: 14px;
             }
           }
 
-          @media (max-width: 520px) {
-            .fb-logistics-strip {
-              grid-template-columns: 1fr;
-              gap: 16px;
-            }
-          }
-
-          .fb-log-item {
+          .fb-hero-log-item {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
           }
 
-          .fb-log-label {
+          .fb-hero-log-label {
             font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: #7A5F1E;
           }
 
-          .fb-log-val {
+          .fb-hero-log-val {
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
             line-height: 1.25;
             color: #183A37;
           }
 
-          .fb-log-sub {
-            font-size: 13px;
-            line-height: 1.45;
+          .fb-hero-log-sub {
+            font-size: 12px;
+            line-height: 1.4;
             color: #5A6966;
           }
 
           /* Action Buttons */
-          .fb-action-row {
+          .fb-hero-actions {
             display: flex;
             align-items: center;
             gap: 20px;
             flex-wrap: wrap;
-            margin-top: 4px;
           }
 
           .fb-btn-primary {
@@ -156,8 +156,8 @@ export default function Events() {
             align-items: center;
             justify-content: center;
             gap: 10px;
-            min-height: 54px;
-            padding: 16px 42px;
+            min-height: 52px;
+            padding: 15px 40px;
             background: #B8933F;
             color: #102C2B;
             border: 2px solid #C9A54E;
@@ -167,12 +167,6 @@ export default function Events() {
             text-transform: uppercase;
             text-decoration: none;
             transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
-          }
-
-          @media (max-width: 480px) {
-            .fb-btn-primary {
-              width: 100%;
-            }
           }
 
           .fb-btn-primary:hover {
@@ -208,80 +202,145 @@ export default function Events() {
             color: #7A5F1E;
             border-color: #7A5F1E;
           }
+
+          /* Right Column: Full-Height Image from top of hero to bottom */
+          .fb-hero-right {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: calc(100vh - 76px);
+            background: #EDE8DE;
+          }
+
+          .fb-hero-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+          }
+
+          /* Responsive Breakpoint for Mobile & Tablet */
+          @media (max-width: 960px) {
+            .fb-hero-section {
+              display: flex;
+              flex-direction: column;
+              min-height: auto;
+            }
+
+            .fb-hero-left {
+              padding: clamp(36px, 6vw, 56px) clamp(20px, 5vw, 36px) clamp(28px, 4vw, 40px);
+              max-width: 100%;
+              margin: 0;
+            }
+
+            .fb-hero-logistics {
+              grid-template-columns: repeat(2, 1fr);
+              gap: 16px;
+            }
+
+            .fb-hero-right {
+              width: calc(100% - clamp(24px, 5vw, 64px));
+              margin: 0 auto clamp(36px, 6vw, 60px);
+              height: clamp(380px, 85vw, 580px);
+              min-height: auto;
+              border-radius: 8px;
+              overflow: hidden;
+              box-shadow: 0 12px 36px rgba(24, 58, 55, 0.08);
+            }
+          }
+
+          @media (max-width: 520px) {
+            .fb-hero-logistics {
+              grid-template-columns: 1fr;
+              gap: 14px;
+            }
+
+            .fb-btn-primary {
+              width: 100%;
+            }
+          }
         `}</style>
 
-        <div className="fb-shell">
-          {/* Main Flyer: Responsive flyer aligned for desktop and mobile */}
-          <div className="fb-flyer-card-wrap">
-            <div className="fb-flyer-desktop">
-              <Image
-                src="/images/events/founders-buffet-clean-flyer.jpg"
-                alt="The Founders Buffet: A Demo Night in the Lions' Den in Ibadan on Saturday 7 November 2026"
-                width={1024}
-                height={640}
-                className="fb-clean-flyer-img"
-                priority
-                unoptimized
-              />
+        <div className="fb-hero-left">
+          <div className="fb-hero-brand">
+            <Image
+              src="/logo-forest.png"
+              alt="Ighodalo Labs logo"
+              width={140}
+              height={28}
+              className="fb-hero-brand-logo"
+              priority
+            />
+          </div>
+
+          <h1 className="fb-hero-title">
+            The<br />
+            Founders<br />
+            <span className="fb-hero-gold">Buffet</span>
+          </h1>
+
+          <div className="fb-hero-sub-wrap">
+            <p className="fb-hero-sub">{E.subtitle}</p>
+            <svg className="fb-hero-squiggle" viewBox="0 0 160 12" fill="none" aria-hidden="true">
+              <path d="M2 7c24-5 44 4 68-2s40-4 68 1c7 1 14 1 20-1" stroke="#B8933F" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          </div>
+
+          <p className="fb-hero-narrative">
+            A private demo night in Ibadan, hosted by Ighodalo Labs. Ten founders show what they have built. A panel gives honest, practical feedback in front of the room. Real connections happen over food, with a generous hot buffet dinner served at circular banquet tables throughout the pitches so conversation flows naturally between founders and operators. Everyone shares a good meal at the tables. The night belongs to the founders.
+          </p>
+
+          <div className="fb-hero-logistics">
+            <div className="fb-hero-log-item">
+              <span className="fb-hero-log-label">Date & Time</span>
+              <span className="fb-hero-log-val">{E.date}</span>
+              <span className="fb-hero-log-sub">{E.time}</span>
             </div>
-            <div className="fb-flyer-mobile">
-              <Image
-                src="/images/events/founders-buffet-mobile-flyer.jpg"
-                alt="The Founders Buffet: A Demo Night in the Lions' Den in Ibadan on Saturday 7 November 2026"
-                width={750}
-                height={960}
-                className="fb-clean-flyer-img"
-                priority
-                unoptimized
-              />
+            <div className="fb-hero-log-item">
+              <span className="fb-hero-log-label">Location</span>
+              <span className="fb-hero-log-val">{E.city}</span>
+              <span className="fb-hero-log-sub">{E.venueNote}</span>
+            </div>
+            <div className="fb-hero-log-item">
+              <span className="fb-hero-log-label">Format</span>
+              <span className="fb-hero-log-val">10 Live Pitches</span>
+              <span className="fb-hero-log-sub">5m demo + 7m unvarnished critique</span>
+            </div>
+            <div className="fb-hero-log-item">
+              <span className="fb-hero-log-label">Capacity</span>
+              <span className="fb-hero-log-val">80 Seats Maximum</span>
+              <span className="fb-hero-log-sub">Strictly enforced for guest intimacy</span>
             </div>
           </div>
 
-          {/* Section 2: Narrative & Logistics Coming Immediately After */}
-          <div className="fb-after-section">
-            <p className="fb-narrative-copy">
-              A private demo night in Ibadan, hosted by Ighodalo Labs. Ten founders show what they have built. A panel gives honest, practical feedback in front of the room. Real connections happen over food, with a generous hot buffet dinner served at circular banquet tables throughout the pitches so conversation flows naturally between founders and operators. Everyone shares a good meal at the tables. The night belongs to the founders.
-            </p>
-
-            <div className="fb-logistics-strip">
-              <div className="fb-log-item">
-                <span className="fb-log-label">Date & Time</span>
-                <span className="fb-log-val">{E.date}</span>
-                <span className="fb-log-sub">{E.time}</span>
-              </div>
-              <div className="fb-log-item">
-                <span className="fb-log-label">Location</span>
-                <span className="fb-log-val">{E.city}</span>
-                <span className="fb-log-sub">{E.venueNote}</span>
-              </div>
-              <div className="fb-log-item">
-                <span className="fb-log-label">Format</span>
-                <span className="fb-log-val">10 Live Pitches</span>
-                <span className="fb-log-sub">5m demo + 7m unvarnished critique</span>
-              </div>
-              <div className="fb-log-item">
-                <span className="fb-log-label">Capacity</span>
-                <span className="fb-log-val">80 Seats Maximum</span>
-                <span className="fb-log-sub">Strictly enforced for guest intimacy</span>
-              </div>
-            </div>
-
-            <div className="fb-action-row">
-              <a
-                href={E.lumaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fb-btn-primary"
-              >
-                <span>Register</span>
-                <span className="btn-arrow" aria-hidden="true">↗</span>
-              </a>
-              <Link href="/contact?topic=partner" className="fb-link-partner">
-                <span>Partner or panellist enquiries</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+          <div className="fb-hero-actions">
+            <a
+              href={E.lumaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fb-btn-primary"
+            >
+              <span>Register</span>
+              <span className="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <Link href="/contact?topic=partner" className="fb-link-partner">
+              <span>Partner or panellist enquiries</span>
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
+        </div>
+
+        <div className="fb-hero-right">
+          <Image
+            src="/images/events/founders-buffet-hero-photo.jpg"
+            alt="Founders serving hot meals at The Founders Buffet demo night in Ibadan"
+            fill
+            priority
+            unoptimized
+            className="fb-hero-photo"
+            sizes="(min-width: 961px) 45vw, 100vw"
+          />
         </div>
       </section>
 
