@@ -18,9 +18,13 @@ export default function Events() {
       {/* New Hero Section: Writing on Left, Full-Height Documentary Photo on Right */}
       <section className="fb-hero-section" aria-label="The Founders Buffet Showcase">
         <style>{`
+          body:has(.events-page) .site-header {
+            display: none !important;
+          }
+
           .fb-hero-section {
             background-color: #F5F4F1;
-            min-height: calc(100vh - 76px);
+            min-height: 100vh;
             display: grid;
             grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
             border-bottom: 1px solid rgba(24, 58, 55, 0.12);
@@ -32,20 +36,45 @@ export default function Events() {
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: clamp(44px, 5vw, 76px) clamp(28px, 4vw, 64px);
-            max-width: 760px;
+            padding: clamp(52px, 6.5vw, 96px) clamp(28px, 4.5vw, 72px);
+            max-width: 820px;
             margin-left: auto;
             width: 100%;
+          }
+
+          .fb-hero-brand {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: clamp(28px, 3.8vw, 48px);
+            text-decoration: none;
+            width: fit-content;
+            transition: opacity 200ms ease, transform 200ms ease;
+          }
+
+          .fb-hero-brand:hover {
+            opacity: 0.82;
+            transform: translateY(-1px);
+          }
+
+          .fb-hero-brand-logo {
+            height: clamp(34px, 3.8vw, 48px);
+            width: auto;
+            display: block;
           }
 
           .fb-hero-title {
             margin: 0;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: clamp(44px, 5.2vw, 80px);
+            font-size: clamp(52px, 6.8vw, 102px);
             font-weight: 800;
-            line-height: 0.92;
+            line-height: 0.93;
             letter-spacing: -0.04em;
             color: #183A37;
+          }
+
+          .fb-hero-line1 {
+            display: inline-block;
+            white-space: nowrap;
           }
 
           .fb-hero-gold {
@@ -56,13 +85,13 @@ export default function Events() {
           }
 
           .fb-hero-sub-wrap {
-            margin: clamp(10px, 1.4vw, 16px) 0 clamp(28px, 3.6vw, 44px);
+            margin: clamp(14px, 1.6vw, 22px) 0 clamp(32px, 4vw, 48px);
           }
 
           .fb-hero-sub {
-            margin: 0 0 6px;
+            margin: 0 0 8px;
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(19px, 2.2vw, 28px);
+            font-size: clamp(20px, 2.3vw, 30px);
             font-weight: 600;
             font-style: italic;
             color: #7A5F1E;
@@ -72,7 +101,7 @@ export default function Events() {
 
           .fb-hero-squiggle {
             display: block;
-            width: clamp(110px, 14vw, 150px);
+            width: clamp(120px, 15vw, 160px);
             height: auto;
           }
 
@@ -80,7 +109,7 @@ export default function Events() {
           .fb-hero-actions {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 22px;
             flex-wrap: wrap;
           }
 
@@ -90,7 +119,7 @@ export default function Events() {
             justify-content: center;
             gap: 10px;
             min-height: 52px;
-            padding: 15px 40px;
+            padding: 16px 42px;
             background: #B8933F;
             color: #102C2B;
             border: 2px solid #C9A54E;
@@ -141,7 +170,7 @@ export default function Events() {
             position: relative;
             width: 100%;
             height: 100%;
-            min-height: calc(100vh - 76px);
+            min-height: 100vh;
             background: #EDE8DE;
           }
 
@@ -149,7 +178,7 @@ export default function Events() {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 20%;
+            object-position: center 18%;
             display: block;
           }
 
@@ -162,9 +191,22 @@ export default function Events() {
             }
 
             .fb-hero-left {
-              padding: clamp(36px, 6vw, 56px) clamp(20px, 5vw, 36px) clamp(28px, 4vw, 40px);
+              padding: clamp(40px, 7vw, 64px) clamp(20px, 5vw, 40px) clamp(30px, 4vw, 44px);
               max-width: 100%;
               margin: 0;
+            }
+
+            .fb-hero-brand {
+              margin-bottom: clamp(24px, 4vw, 36px);
+            }
+
+            .fb-hero-brand-logo {
+              height: clamp(30px, 6vw, 40px);
+            }
+
+            .fb-hero-title {
+              font-size: clamp(44px, 9.5vw, 76px);
+              line-height: 0.95;
             }
 
             .fb-hero-right {
@@ -179,6 +221,14 @@ export default function Events() {
           }
 
           @media (max-width: 520px) {
+            .fb-hero-line1 {
+              white-space: normal;
+            }
+
+            .fb-hero-title {
+              font-size: clamp(38px, 10.5vw, 52px);
+            }
+
             .fb-btn-primary {
               width: 100%;
             }
@@ -186,9 +236,20 @@ export default function Events() {
         `}</style>
 
         <div className="fb-hero-left">
+          <Link href="/" className="fb-hero-brand" aria-label="Ighodalo Labs home">
+            <Image
+              src="/logo-forest.png"
+              alt="Ighodalo Labs logo"
+              width={240}
+              height={40}
+              priority
+              className="fb-hero-brand-logo"
+            />
+          </Link>
+
           <h1 className="fb-hero-title">
-            The<br />
-            Founders<br />
+            <span className="fb-hero-line1">The Founders</span>
+            <br />
             <span className="fb-hero-gold">Buffet</span>
           </h1>
 

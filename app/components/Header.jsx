@@ -96,6 +96,10 @@ export default function Header() {
   const isActive = (href) => pathname === href || (href !== '/' && pathname.startsWith(href));
   const isLightNav = !onHome || scrolled;
 
+  if (pathname === '/events' || pathname === '/events/') {
+    return null;
+  }
+
   return (
     <header
       ref={headerRef}
