@@ -38,16 +38,6 @@ export default function Events() {
             width: 100%;
           }
 
-          .fb-hero-brand {
-            margin-bottom: clamp(16px, 2vw, 22px);
-          }
-
-          .fb-hero-brand-logo {
-            height: clamp(22px, 2.2vw, 28px);
-            width: auto;
-            display: block;
-          }
-
           .fb-hero-title {
             margin: 0;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
@@ -196,17 +186,6 @@ export default function Events() {
         `}</style>
 
         <div className="fb-hero-left">
-          <div className="fb-hero-brand">
-            <Image
-              src="/logo-forest.png"
-              alt="Ighodalo Labs logo"
-              width={140}
-              height={28}
-              className="fb-hero-brand-logo"
-              priority
-            />
-          </div>
-
           <h1 className="fb-hero-title">
             The<br />
             Founders<br />
