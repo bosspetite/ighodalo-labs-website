@@ -164,6 +164,10 @@ export default function Events() {
             animation-delay: 0.74s;
           }
 
+          .fb-actions-mobile {
+            display: none !important;
+          }
+
           .fb-btn-primary {
             display: inline-flex;
             align-items: center;
@@ -244,7 +248,7 @@ export default function Events() {
             display: block;
           }
 
-          /* Responsive Breakpoint for Mobile & Tablet */
+          /* Responsive Breakpoint for Mobile & Tablet: Image before buttons */
           @media (max-width: 960px) {
             .fb-hero-section {
               display: flex;
@@ -253,7 +257,7 @@ export default function Events() {
             }
 
             .fb-hero-left {
-              padding: clamp(36px, 6vw, 56px) clamp(20px, 5vw, 36px) clamp(28px, 4vw, 40px);
+              padding: clamp(36px, 6vw, 56px) clamp(20px, 5vw, 36px) 0;
               min-height: auto;
               max-width: 100%;
               margin: 0;
@@ -273,14 +277,35 @@ export default function Events() {
               line-height: 0.92;
             }
 
+            .fb-hero-sub-wrap {
+              margin: clamp(14px, 1.8vw, 24px) 0 0;
+            }
+
+            .fb-actions-desktop {
+              display: none !important;
+            }
+
             .fb-hero-right {
               width: calc(100% - clamp(24px, 5vw, 64px));
-              margin: 0 auto clamp(36px, 6vw, 60px);
+              margin: clamp(24px, 5vw, 36px) auto clamp(24px, 4vw, 32px);
               height: clamp(380px, 85vw, 580px);
               min-height: auto;
               border-radius: 8px;
               overflow: hidden;
               box-shadow: 0 12px 36px rgba(24, 58, 55, 0.08);
+            }
+
+            .fb-actions-mobile {
+              display: flex !important;
+              flex-direction: column;
+              align-items: center;
+              gap: 16px;
+              width: calc(100% - clamp(24px, 5vw, 64px));
+              margin: 0 auto clamp(40px, 7vw, 60px);
+            }
+
+            .fb-actions-mobile .fb-btn-primary {
+              width: 100%;
             }
           }
 
@@ -288,10 +313,6 @@ export default function Events() {
             .fb-hero-title {
               font-size: clamp(48px, 13vw, 66px);
               line-height: 0.92;
-            }
-
-            .fb-btn-primary {
-              width: 100%;
             }
           }
 
@@ -340,7 +361,7 @@ export default function Events() {
             </svg>
           </div>
 
-          <div className="fb-hero-actions">
+          <div className="fb-hero-actions fb-actions-desktop">
             <a
               href={E.lumaUrl}
               target="_blank"
@@ -367,6 +388,23 @@ export default function Events() {
             className="fb-hero-photo"
             sizes="(min-width: 961px) 45vw, 100vw"
           />
+        </div>
+
+        {/* Mobile Actions: Placed below the photo on mobile screens */}
+        <div className="fb-hero-actions fb-actions-mobile">
+          <a
+            href={E.lumaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="fb-btn-primary"
+          >
+            <span>Register</span>
+            <span className="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <Link href="/contact?topic=partner" className="fb-link-partner">
+            <span>Partner or panellist enquiries</span>
+            <span className="partner-arrow" aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
 
