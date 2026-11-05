@@ -269,8 +269,8 @@ export default function Events() {
             }
 
             .fb-hero-title {
-              font-size: clamp(44px, 9.5vw, 76px);
-              line-height: 0.95;
+              font-size: clamp(52px, 11vw, 82px);
+              line-height: 0.92;
             }
 
             .fb-hero-right {
@@ -285,16 +285,19 @@ export default function Events() {
           }
 
           @media (max-width: 520px) {
-            .fb-hero-line1 {
-              white-space: normal;
-            }
-
             .fb-hero-title {
-              font-size: clamp(38px, 10.5vw, 52px);
+              font-size: clamp(48px, 13vw, 66px);
+              line-height: 0.92;
             }
 
             .fb-btn-primary {
               width: 100%;
+            }
+          }
+
+          @media (max-width: 360px) {
+            .fb-hero-title {
+              font-size: 43px;
             }
           }
 
