@@ -66,7 +66,7 @@ export default function Events() {
           }
 
           .fb-hero-sub-wrap {
-            margin: clamp(10px, 1.4vw, 16px) 0 clamp(18px, 2.2vw, 26px);
+            margin: clamp(10px, 1.4vw, 16px) 0 clamp(24px, 3vw, 36px);
           }
 
           .fb-hero-sub {
@@ -84,15 +84,6 @@ export default function Events() {
             display: block;
             width: clamp(110px, 14vw, 150px);
             height: auto;
-          }
-
-          .fb-hero-narrative {
-            margin: 0 0 clamp(20px, 2.5vw, 28px);
-            font-size: clamp(15px, 1.15vw, 17px);
-            line-height: 1.65;
-            color: #24413E;
-            font-weight: 500;
-            max-width: 600px;
           }
 
           /* 4 Logistics Columns inside Hero */
@@ -286,10 +277,6 @@ export default function Events() {
               <path d="M2 7c24-5 44 4 68-2s40-4 68 1c7 1 14 1 20-1" stroke="#B8933F" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
           </div>
-
-          <p className="fb-hero-narrative">
-            A private demo night in Ibadan, hosted by Ighodalo Labs. Ten founders show what they have built. A panel gives honest, practical feedback in front of the room. Real connections happen over food, with a generous hot buffet dinner served at circular banquet tables throughout the pitches so conversation flows naturally between founders and operators. Everyone shares a good meal at the tables. The night belongs to the founders.
-          </p>
 
           <div className="fb-hero-logistics">
             <div className="fb-hero-log-item">
