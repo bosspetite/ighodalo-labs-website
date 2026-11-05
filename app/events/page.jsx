@@ -164,19 +164,6 @@ export default function Events() {
             animation-delay: 0.74s;
           }
 
-          .fb-mobile-cutout {
-            display: none !important;
-          }
-
-          .fb-hero-stage {
-            display: block;
-            width: 100%;
-          }
-
-          .fb-hero-text-block {
-            display: block;
-          }
-
           .fb-actions-mobile {
             display: none !important;
           }
@@ -261,115 +248,37 @@ export default function Events() {
             display: block;
           }
 
-          /* Responsive Breakpoint for Mobile & Tablet: Integrated Cutout Hero */
+          /* Responsive Breakpoint for Mobile & Tablet: Image before buttons */
           @media (max-width: 960px) {
             .fb-hero-section {
               display: flex;
               flex-direction: column;
               min-height: auto;
-              position: relative;
-              overflow: hidden;
-              width: 100%;
-              background-color: var(--color-background-elevated, #FBF8F3);
             }
 
             .fb-hero-left {
-              padding: clamp(28px, 5vw, 44px) clamp(20px, 5vw, 36px) 0;
+              padding: clamp(36px, 6vw, 56px) clamp(20px, 5vw, 36px) 0;
               min-height: auto;
               max-width: 100%;
               margin: 0;
-              display: flex;
-              flex-direction: column;
-              align-items: flex-start;
-              text-align: left;
-              width: 100%;
             }
 
             .fb-hero-brand {
               position: static;
-              margin-bottom: clamp(16px, 3.5vw, 24px);
-              display: inline-block;
+              margin-bottom: clamp(22px, 4.5vw, 32px);
             }
 
             .fb-hero-brand-logo {
               height: clamp(19px, 4.5vw, 24px);
             }
 
-            .fb-hero-stage {
-              position: relative;
-              width: 100%;
-              min-height: clamp(340px, 82vw, 480px);
-              display: flex;
-              align-items: flex-start;
-            }
-
-            .fb-hero-text-block {
-              position: relative;
-              z-index: 2;
-              width: 100%;
-              max-width: clamp(220px, 60vw, 360px);
-              text-align: left;
-              display: flex;
-              flex-direction: column;
-              align-items: flex-start;
-            }
-
             .fb-hero-title {
-              text-align: left;
-              font-size: clamp(38px, 9.5vw, 56px);
-              line-height: 0.94;
-              margin: 0;
-            }
-
-            .fb-hero-line1 {
-              display: block;
-            }
-
-            .fb-hero-gold {
-              display: inline-block;
+              font-size: clamp(52px, 11vw, 82px);
+              line-height: 0.92;
             }
 
             .fb-hero-sub-wrap {
-              margin: clamp(12px, 2.2vw, 20px) 0 0;
-              align-items: flex-start;
-              text-align: left;
-              width: 100%;
-            }
-
-            .fb-hero-sub {
-              text-align: left;
-              font-size: clamp(14px, 3.2vw, 17px);
-              line-height: 1.25;
-              max-width: 260px;
-              margin: 0;
-            }
-
-            .fb-hero-squiggle {
-              margin: 8px 0 0;
-              align-self: flex-start;
-              width: clamp(110px, 26vw, 150px);
-            }
-
-            /* Transparent cutout positioned on the right side */
-            .fb-mobile-cutout {
-              display: block !important;
-              position: absolute;
-              right: clamp(-16px, -2vw, 0px);
-              bottom: 0;
-              width: clamp(280px, 72vw, 440px);
-              height: auto;
-              z-index: 1;
-              pointer-events: none;
-              animation: fbSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-              animation-delay: 0.4s;
-            }
-
-            .fb-mobile-cutout-img {
-              width: 100%;
-              height: auto;
-              display: block;
-              object-fit: contain;
-              object-position: right bottom;
+              margin: clamp(14px, 1.8vw, 24px) 0 0;
             }
 
             .fb-actions-desktop {
@@ -377,44 +286,39 @@ export default function Events() {
             }
 
             .fb-hero-right {
-              display: none !important;
+              width: calc(100% - clamp(24px, 5vw, 64px));
+              margin: clamp(24px, 5vw, 36px) auto clamp(24px, 4vw, 32px);
+              height: clamp(380px, 85vw, 580px);
+              min-height: auto;
+              border-radius: 8px;
+              overflow: hidden;
+              box-shadow: 0 12px 36px rgba(24, 58, 55, 0.08);
             }
 
-            /* Action buttons: the buffet tray rests directly on top of the button */
             .fb-actions-mobile {
               display: flex !important;
               flex-direction: column;
               align-items: center;
               gap: 16px;
               width: calc(100% - clamp(24px, 5vw, 64px));
-              margin: -4px auto clamp(40px, 7vw, 64px);
-              position: relative;
-              z-index: 3;
+              margin: 0 auto clamp(40px, 7vw, 60px);
             }
 
             .fb-actions-mobile .fb-btn-primary {
               width: 100%;
-              min-height: 54px;
             }
           }
 
           @media (max-width: 520px) {
             .fb-hero-title {
-              font-size: clamp(38px, 10vw, 48px);
-              line-height: 0.94;
+              font-size: clamp(48px, 13vw, 66px);
+              line-height: 0.92;
             }
           }
 
           @media (max-width: 360px) {
             .fb-hero-title {
-              font-size: 34px;
-            }
-            .fb-hero-stage {
-              min-height: 330px;
-            }
-            .fb-mobile-cutout {
-              width: 250px;
-              right: -10px;
+              font-size: 43px;
             }
           }
 
@@ -444,34 +348,17 @@ export default function Events() {
             />
           </Link>
 
-          <div className="fb-hero-stage">
-            <div className="fb-hero-text-block">
-              <h1 className="fb-hero-title">
-                <span className="fb-hero-line1">The Founders&apos;</span>
-                <br />
-                <span className="fb-hero-gold">Buffet</span>
-              </h1>
+          <h1 className="fb-hero-title">
+            <span className="fb-hero-line1">The Founders&apos;</span>
+            <br />
+            <span className="fb-hero-gold">Buffet</span>
+          </h1>
 
-              <div className="fb-hero-sub-wrap">
-                <p className="fb-hero-sub">{E.subtitle}</p>
-                <svg className="fb-hero-squiggle" viewBox="0 0 160 12" fill="none" aria-hidden="true">
-                  <path d="M2 7c24-5 44 4 68-2s40-4 68 1c7 1 14 1 20-1" stroke="#B8933F" strokeWidth="2.5" strokeLinecap="round" />
-                </svg>
-              </div>
-            </div>
-
-            {/* Mobile Transparent Cutout: Anchored to the right side so text sits on transparent side */}
-            <div className="fb-mobile-cutout" aria-hidden="true">
-              <Image
-                src="/images/events/founders-buffet-hero-transparent.webp"
-                alt=""
-                width={947}
-                height={1024}
-                priority
-                unoptimized
-                className="fb-mobile-cutout-img"
-              />
-            </div>
+          <div className="fb-hero-sub-wrap">
+            <p className="fb-hero-sub">{E.subtitle}</p>
+            <svg className="fb-hero-squiggle" viewBox="0 0 160 12" fill="none" aria-hidden="true">
+              <path d="M2 7c24-5 44 4 68-2s40-4 68 1c7 1 14 1 20-1" stroke="#B8933F" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
           </div>
 
           <div className="fb-hero-actions fb-actions-desktop">
