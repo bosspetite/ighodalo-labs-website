@@ -106,9 +106,8 @@ export default function Events() {
 
           .fb-hero-gold {
             color: #B8933F;
-            font-style: italic;
-            font-family: 'Playfair Display', Georgia, serif;
-            font-weight: 700;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-weight: 800;
           }
 
           .fb-hero-sub-wrap {
@@ -118,14 +117,13 @@ export default function Events() {
           }
 
           .fb-hero-sub {
-            margin: 0 0 8px;
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(20px, 2.3vw, 30px);
+            margin: 0 0 10px;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: clamp(19px, 2.2vw, 28px);
             font-weight: 600;
-            font-style: italic;
             color: #7A5F1E;
-            letter-spacing: -0.015em;
-            line-height: 1.25;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
           }
 
           .fb-hero-squiggle {
