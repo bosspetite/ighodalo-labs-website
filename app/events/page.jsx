@@ -36,52 +36,67 @@ export default function Events() {
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: center;
-            padding: clamp(48px, 6vw, 84px) clamp(28px, 5vw, 72px);
+            padding: clamp(52px, 6.5vw, 96px) clamp(28px, 4.5vw, 72px);
+            max-width: 820px;
+            margin-left: auto;
             width: 100%;
-            min-height: 100vh;
-            box-sizing: border-box;
-          }
-
-          .fb-hero-content {
-            width: 100%;
-            max-width: 640px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
           }
 
           .fb-hero-brand {
             display: inline-flex;
             align-items: center;
-            margin-bottom: clamp(28px, 3.8vw, 44px);
+            margin-bottom: clamp(28px, 3.8vw, 48px);
             text-decoration: none;
             width: fit-content;
             transition: opacity 200ms ease, transform 200ms ease;
-            animation: fbSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: 0.05s;
+            animation: fbFadeDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: 0.1s;
           }
 
           .fb-hero-brand:hover {
-            opacity: 0.8;
+            opacity: 0.82;
             transform: translateY(-1px);
           }
 
           .fb-hero-brand-logo {
-            height: clamp(24px, 2.2vw, 30px);
+            height: clamp(34px, 3.8vw, 48px);
             width: auto;
             display: block;
           }
 
-          /* Slide-up animations for hero typography */
-          @keyframes fbSlideUp {
+          /* Text Animations */
+          @keyframes fbFadeDown {
             0% {
               opacity: 0;
-              transform: translateY(28px);
+              transform: translateY(-20px);
             }
             100% {
               opacity: 1;
               transform: translateY(0);
+            }
+          }
+
+          @keyframes fbSlideUp {
+            0% {
+              opacity: 0;
+              transform: translateY(36px);
+            }
+            100% {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          @keyframes fbSwooshIn {
+            0% {
+              opacity: 0;
+              transform: scaleX(0);
+              transform-origin: left;
+            }
+            100% {
+              opacity: 1;
+              transform: scaleX(1);
+              transform-origin: left;
             }
           }
 
@@ -93,35 +108,46 @@ export default function Events() {
             line-height: 0.93;
             letter-spacing: -0.04em;
             color: #183A37;
-            animation: fbSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: 0.16s;
           }
 
           .fb-hero-line1 {
             display: inline-block;
             white-space: nowrap;
+            animation: fbSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: 0.22s;
           }
 
           .fb-hero-gold {
+            display: inline-block;
             color: #B8933F;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
             font-weight: 800;
+            animation: fbSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: 0.35s;
           }
 
           .fb-hero-sub-wrap {
             margin: clamp(14px, 1.8vw, 24px) 0 clamp(36px, 4.5vw, 54px);
-            animation: fbSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: 0.28s;
           }
 
           .fb-hero-sub {
-            margin: 0;
+            margin: 0 0 8px;
             font-family: 'Hanken Grotesk', -apple-system, sans-serif;
             font-size: clamp(19px, 2.2vw, 28px);
             font-weight: 600;
             color: #7A5F1E;
             letter-spacing: -0.02em;
             line-height: 1.3;
+            animation: fbSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: 0.48s;
+          }
+
+          .fb-hero-squiggle {
+            display: block;
+            width: clamp(120px, 15vw, 160px);
+            height: auto;
+            animation: fbSwooshIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: 0.62s;
           }
 
           /* Action Buttons with Enlarged, High-Impact CTA Text */
@@ -130,8 +156,8 @@ export default function Events() {
             align-items: center;
             gap: 26px;
             flex-wrap: wrap;
-            animation: fbSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: 0.38s;
+            animation: fbSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: 0.74s;
           }
 
           .fb-btn-primary {
@@ -225,11 +251,8 @@ export default function Events() {
             .fb-hero-left {
               padding: clamp(36px, 6vw, 56px) clamp(20px, 5vw, 36px) clamp(28px, 4vw, 40px);
               min-height: auto;
-              align-items: flex-start;
-            }
-
-            .fb-hero-content {
               max-width: 100%;
+              margin: 0;
             }
 
             .fb-hero-brand {
@@ -237,7 +260,7 @@ export default function Events() {
             }
 
             .fb-hero-brand-logo {
-              height: clamp(22px, 5vw, 26px);
+              height: clamp(28px, 6vw, 36px);
             }
 
             .fb-hero-title {
@@ -272,8 +295,10 @@ export default function Events() {
 
           @media (prefers-reduced-motion: reduce) {
             .fb-hero-brand,
-            .fb-hero-title,
-            .fb-hero-sub-wrap,
+            .fb-hero-line1,
+            .fb-hero-gold,
+            .fb-hero-sub,
+            .fb-hero-squiggle,
             .fb-hero-actions {
               animation: none !important;
               opacity: 1 !important;
@@ -283,43 +308,44 @@ export default function Events() {
         `}</style>
 
         <div className="fb-hero-left">
-          <div className="fb-hero-content">
-            <Link href="/" className="fb-hero-brand" aria-label="Ighodalo Labs home">
-              <Image
-                src="/logo-forest.png"
-                alt="Ighodalo Labs logo"
-                width={160}
-                height={28}
-                priority
-                className="fb-hero-brand-logo"
-              />
+          <Link href="/" className="fb-hero-brand" aria-label="Ighodalo Labs home">
+            <Image
+              src="/logo-forest.png"
+              alt="Ighodalo Labs logo"
+              width={240}
+              height={40}
+              priority
+              className="fb-hero-brand-logo"
+            />
+          </Link>
+
+          <h1 className="fb-hero-title">
+            <span className="fb-hero-line1">The Founders&apos;</span>
+            <br />
+            <span className="fb-hero-gold">Buffet</span>
+          </h1>
+
+          <div className="fb-hero-sub-wrap">
+            <p className="fb-hero-sub">{E.subtitle}</p>
+            <svg className="fb-hero-squiggle" viewBox="0 0 160 12" fill="none" aria-hidden="true">
+              <path d="M2 7c24-5 44 4 68-2s40-4 68 1c7 1 14 1 20-1" stroke="#B8933F" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          </div>
+
+          <div className="fb-hero-actions">
+            <a
+              href={E.lumaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fb-btn-primary"
+            >
+              <span>Register</span>
+              <span className="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <Link href="/contact?topic=partner" className="fb-link-partner">
+              <span>Partner or panellist enquiries</span>
+              <span className="partner-arrow" aria-hidden="true">→</span>
             </Link>
-
-            <h1 className="fb-hero-title">
-              <span className="fb-hero-line1">The Founders&apos;</span>
-              <br />
-              <span className="fb-hero-gold">Buffet</span>
-            </h1>
-
-            <div className="fb-hero-sub-wrap">
-              <p className="fb-hero-sub">{E.subtitle}</p>
-            </div>
-
-            <div className="fb-hero-actions">
-              <a
-                href={E.lumaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fb-btn-primary"
-              >
-                <span>Register</span>
-                <span className="btn-arrow" aria-hidden="true">↗</span>
-              </a>
-              <Link href="/contact?topic=partner" className="fb-link-partner">
-                <span>Partner or panellist enquiries</span>
-                <span className="partner-arrow" aria-hidden="true">→</span>
-              </Link>
-            </div>
           </div>
         </div>
 
