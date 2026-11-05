@@ -66,7 +66,7 @@ export default function Events() {
           }
 
           .fb-hero-sub-wrap {
-            margin: clamp(10px, 1.4vw, 16px) 0 clamp(24px, 3vw, 36px);
+            margin: clamp(10px, 1.4vw, 16px) 0 clamp(28px, 3.6vw, 44px);
           }
 
           .fb-hero-sub {
@@ -84,54 +84,6 @@ export default function Events() {
             display: block;
             width: clamp(110px, 14vw, 150px);
             height: auto;
-          }
-
-          /* 4 Logistics Columns inside Hero */
-          .fb-hero-logistics {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 14px;
-            background: #FFFFFF;
-            border: 1px solid rgba(24, 58, 55, 0.12);
-            border-left: 4px solid #183A37;
-            border-radius: 4px;
-            padding: 18px clamp(14px, 2vw, 20px);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-            margin-bottom: clamp(22px, 2.6vw, 30px);
-          }
-
-          @media (max-width: 1240px) and (min-width: 961px) {
-            .fb-hero-logistics {
-              grid-template-columns: repeat(2, 1fr);
-              gap: 14px;
-            }
-          }
-
-          .fb-hero-log-item {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-          }
-
-          .fb-hero-log-label {
-            font: 700 11px/1 'Space Grotesk', monospace, sans-serif;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: #7A5F1E;
-          }
-
-          .fb-hero-log-val {
-            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            line-height: 1.25;
-            color: #183A37;
-          }
-
-          .fb-hero-log-sub {
-            font-size: 12px;
-            line-height: 1.4;
-            color: #5A6966;
           }
 
           /* Action Buttons */
@@ -225,11 +177,6 @@ export default function Events() {
               margin: 0;
             }
 
-            .fb-hero-logistics {
-              grid-template-columns: repeat(2, 1fr);
-              gap: 16px;
-            }
-
             .fb-hero-right {
               width: calc(100% - clamp(24px, 5vw, 64px));
               margin: 0 auto clamp(36px, 6vw, 60px);
@@ -242,11 +189,6 @@ export default function Events() {
           }
 
           @media (max-width: 520px) {
-            .fb-hero-logistics {
-              grid-template-columns: 1fr;
-              gap: 14px;
-            }
-
             .fb-btn-primary {
               width: 100%;
             }
@@ -276,29 +218,6 @@ export default function Events() {
             <svg className="fb-hero-squiggle" viewBox="0 0 160 12" fill="none" aria-hidden="true">
               <path d="M2 7c24-5 44 4 68-2s40-4 68 1c7 1 14 1 20-1" stroke="#B8933F" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
-          </div>
-
-          <div className="fb-hero-logistics">
-            <div className="fb-hero-log-item">
-              <span className="fb-hero-log-label">Date & Time</span>
-              <span className="fb-hero-log-val">{E.date}</span>
-              <span className="fb-hero-log-sub">{E.time}</span>
-            </div>
-            <div className="fb-hero-log-item">
-              <span className="fb-hero-log-label">Location</span>
-              <span className="fb-hero-log-val">{E.city}</span>
-              <span className="fb-hero-log-sub">{E.venueNote}</span>
-            </div>
-            <div className="fb-hero-log-item">
-              <span className="fb-hero-log-label">Format</span>
-              <span className="fb-hero-log-val">10 Live Pitches</span>
-              <span className="fb-hero-log-sub">5m demo + 7m unvarnished critique</span>
-            </div>
-            <div className="fb-hero-log-item">
-              <span className="fb-hero-log-label">Capacity</span>
-              <span className="fb-hero-log-val">80 Seats Maximum</span>
-              <span className="fb-hero-log-sub">Strictly enforced for guest intimacy</span>
-            </div>
           </div>
 
           <div className="fb-hero-actions">
