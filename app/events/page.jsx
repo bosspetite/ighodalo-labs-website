@@ -874,7 +874,7 @@ export default function Events() {
                 <Image src="/images/events/partners/trimmed/swit.png" alt="SWIT" width={380} height={380} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="Technext, Exclusive Technology Media Partner">
-                <Image src="/images/events/partners/trimmed/technext.png" alt="Technext" width={700} height={140} unoptimized />
+                <Image src="/images/events/partners/trimmed/technext.png" alt="Technext" width={700} height={148} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="The ISF Forum (Ibadan Startup Fest)">
                 <Image src="/images/events/partners/trimmed/isf.png" alt="The ISF Forum" width={650} height={198} unoptimized />
@@ -907,7 +907,7 @@ export default function Events() {
                 <Image src="/images/events/partners/trimmed/stepup.png" alt="Step-Up Summit" width={498} height={450} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="ATC Africa">
-                <Image src="/images/events/partners/trimmed/atc-africa.png" alt="ATC Africa" width={450} height={450} unoptimized />
+                <Image src="/images/events/partners/trimmed/atc-africa.png" alt="ATC Africa" width={600} height={235} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="Oyo Talent Tribe">
                 <Image src="/images/events/partners/trimmed/oyo.png" alt="Oyo Talent Tribe" width={500} height={264} unoptimized />
