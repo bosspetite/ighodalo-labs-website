@@ -804,21 +804,23 @@ export default function Events() {
 
           .fb-partner-strip-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: clamp(24px, 3.5vw, 40px) clamp(16px, 2.5vw, 28px);
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: clamp(28px, 3.5vw, 40px) clamp(16px, 2.5vw, 28px);
             align-items: center;
             justify-items: center;
           }
 
-          @media (max-width: 960px) {
+          @media (max-width: 1024px) {
             .fb-partner-strip-grid {
               grid-template-columns: repeat(3, minmax(0, 1fr));
+              gap: clamp(24px, 3vw, 36px) clamp(16px, 2vw, 24px);
             }
           }
 
-          @media (max-width: 580px) {
+          @media (max-width: 640px) {
             .fb-partner-strip-grid {
               grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 24px 16px;
             }
           }
 
@@ -828,7 +830,7 @@ export default function Events() {
             align-items: center;
             justify-content: center;
             padding: 8px 12px;
-            min-height: 72px;
+            min-height: 84px;
             transition: transform 180ms ease, opacity 180ms ease;
           }
 
@@ -839,8 +841,8 @@ export default function Events() {
           .fb-partner-strip-item img {
             width: auto;
             height: auto;
-            max-width: 190px;
-            max-height: clamp(42px, 5vw, 58px);
+            max-width: 100%;
+            max-height: clamp(52px, 6vw, 72px);
             object-fit: contain;
             display: block;
           }
@@ -857,52 +859,58 @@ export default function Events() {
 
             <div className="fb-partner-strip-grid">
               <div className="fb-partner-strip-item" title="VestedWorld">
-                <Image src="/images/events/partners/trimmed/vestedworld.png" alt="VestedWorld" width={226} height={100} unoptimized />
-              </div>
-              <div className="fb-partner-strip-item" title="LAVA">
-                <Image src="/images/events/partners/trimmed/lava.png" alt="LAVA" width={199} height={80} unoptimized />
-              </div>
-              <div className="fb-partner-strip-item" title="Resilience17">
-                <Image src="/images/events/partners/trimmed/resilience17.png" alt="Resilience17" width={340} height={67} unoptimized />
-              </div>
-              <div className="fb-partner-strip-item" title="Odu'a Investment Company Limited">
-                <Image src="/images/events/partners/trimmed/odua.png" alt="Odu'a Investment Company Limited" width={332} height={78} unoptimized />
-              </div>
-              <div className="fb-partner-strip-item" title="Nesta Co-Workspace">
-                <Image src="/images/events/partners/trimmed/nesta.png" alt="Nesta Co-Workspace" width={296} height={75} unoptimized />
-              </div>
-              <div className="fb-partner-strip-item" title="Izili">
-                <Image src="/images/events/partners/trimmed/izili.png" alt="Izili" width={201} height={95} unoptimized />
+                <Image src="/images/events/partners/trimmed/vestedworld.png" alt="VestedWorld" width={586} height={260} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="Microtraction">
-                <Image src="/images/events/partners/trimmed/microtraction.png" alt="Microtraction" width={132} height={82} unoptimized />
+                <Image src="/images/events/partners/trimmed/microtraction.png" alt="Microtraction" width={482} height={300} unoptimized />
               </div>
-              <div className="fb-partner-strip-item" title="Blaaiz">
-                <Image src="/images/events/partners/trimmed/blaaiz.png" alt="Blaaiz" width={280} height={61} unoptimized />
+              <div className="fb-partner-strip-item" title="LAVA">
+                <Image src="/images/events/partners/trimmed/lava.png" alt="LAVA" width={480} height={480} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Odu'a Investment Company Limited">
+                <Image src="/images/events/partners/trimmed/odua.png" alt="Odu'a Investment Company Limited" width={600} height={141} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="SWIT">
+                <Image src="/images/events/partners/trimmed/swit.png" alt="SWIT" width={380} height={380} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="Technext, Exclusive Technology Media Partner">
-                <Image src="/images/events/partners/trimmed/technext.png" alt="Technext" width={340} height={62} unoptimized />
+                <Image src="/images/events/partners/trimmed/technext.png" alt="Technext" width={700} height={140} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="The ISF Forum (Ibadan Startup Fest)">
-                <Image src="/images/events/partners/trimmed/isf.png" alt="The ISF Forum" width={262} height={80} unoptimized />
+                <Image src="/images/events/partners/trimmed/isf.png" alt="The ISF Forum" width={650} height={198} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Nesta Co-Workspace">
+                <Image src="/images/events/partners/trimmed/nesta.png" alt="Nesta Co-Workspace" width={650} height={165} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Izili">
+                <Image src="/images/events/partners/trimmed/izili.png" alt="Izili" width={550} height={260} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Blaaiz">
+                <Image src="/images/events/partners/trimmed/blaaiz.png" alt="Blaaiz" width={650} height={141} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Resilience17">
+                <Image src="/images/events/partners/trimmed/resilience17.png" alt="Resilience17" width={650} height={128} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="PletePeers">
+                <Image src="/images/events/partners/trimmed/pletepeers.png" alt="PletePeers" width={650} height={149} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="Ibadan Tech Expo (IBTE)">
-                <Image src="/images/events/partners/trimmed/ibte.png" alt="Ibadan Tech Expo" width={214} height={90} unoptimized />
+                <Image src="/images/events/partners/trimmed/ibte.png" alt="Ibadan Tech Expo" width={614} height={260} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="L.E.G.I.T Innovation Hub">
-                <Image src="/images/events/partners/trimmed/legit.png" alt="L.E.G.I.T Innovation Hub" width={100} height={105} unoptimized />
+                <Image src="/images/events/partners/trimmed/legit.png" alt="L.E.G.I.T Innovation Hub" width={382} height={400} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="She Leads Africa (SLA)">
-                <Image src="/images/events/partners/trimmed/sla.png" alt="She Leads Africa" width={168} height={90} unoptimized />
+                <Image src="/images/events/partners/trimmed/sla.png" alt="She Leads Africa" width={523} height={280} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="Step-Up Summit">
-                <Image src="/images/events/partners/trimmed/stepup.png" alt="Step-Up Summit" width={119} height={105} unoptimized />
-              </div>
-              <div className="fb-partner-strip-item" title="Oyo Talent Tribe">
-                <Image src="/images/events/partners/trimmed/oyo.png" alt="Oyo Talent Tribe" width={180} height={95} unoptimized />
+                <Image src="/images/events/partners/trimmed/stepup.png" alt="Step-Up Summit" width={498} height={450} unoptimized />
               </div>
               <div className="fb-partner-strip-item" title="ATC Africa">
-                <Image src="/images/events/partners/trimmed/atc-africa.png" alt="ATC Africa" width={162} height={64} unoptimized />
+                <Image src="/images/events/partners/trimmed/atc-africa.png" alt="ATC Africa" width={450} height={450} unoptimized />
+              </div>
+              <div className="fb-partner-strip-item" title="Oyo Talent Tribe">
+                <Image src="/images/events/partners/trimmed/oyo.png" alt="Oyo Talent Tribe" width={500} height={264} unoptimized />
               </div>
             </div>
           </div>
