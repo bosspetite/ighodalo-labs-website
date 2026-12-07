@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import PageIntro from '../../components/PageIntro';
 import ApplicationForm from './ApplicationForm';
-import { pageMetadata } from '../../../lib/site.mjs';
+import { pageMetadata, getRuntimeEnv } from '../../../lib/site.mjs';
 import { getIntakeMode } from '../../../lib/intake-mode.mjs';
 
 function getPathConfig(path, intakeMode) {
@@ -49,8 +49,10 @@ export default async function Start({ searchParams }) {
     redirect('/contact?topic=partner');
   }
   const initialPath = query?.path === 'builder' ? 'builder' : 'founder';
+  const initialSprintAvailable = query?.sprints === '1' || query?.sprints === 'true';
   const intakeMode = getIntakeMode();
   const config = getPathConfig(initialPath, intakeMode);
+  const turnstileSiteKey = getRuntimeEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY') || getRuntimeEnv('TURNSTILE_SITE_KEY');
 
   return (
     <main id="main">
@@ -58,9 +60,10 @@ export default async function Start({ searchParams }) {
         <p>{config.introLead}</p>
       </PageIntro>
       <ApplicationForm
-        key={initialPath}
+        key={`${initialPath}-${initialSprintAvailable ? 'sprints' : 'standard'}`}
         initialPath={initialPath}
-        turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''}
+        initialSprintAvailable={initialSprintAvailable}
+        turnstileSiteKey={turnstileSiteKey}
       />
     </main>
   );

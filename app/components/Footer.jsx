@@ -240,11 +240,12 @@ export default function Footer() {
             <Link className="footer-nav-link" href="/contact">Contact</Link>
           </nav>
 
-          {/* Column 3: Apply Navigation */}
-          <nav className="footer-nav-col" aria-label="Application links">
-            <span className="footer-nav-heading">Apply</span>
+          {/* Column 3: Apply & Network Navigation */}
+          <nav className="footer-nav-col" aria-label="Network and application links">
+            <span className="footer-nav-heading">Network</span>
             <Link className="footer-nav-link" href="/apply/start?path=founder">Founders</Link>
             <Link className="footer-nav-link" href="/builders">Builders Network</Link>
+            <Link className="footer-nav-link" href="/pods">Builder Pods</Link>
             <Link className="footer-nav-link" href="/contact?topic=partner">Partner with us</Link>
             <Link className="footer-nav-link" href="/how-it-works#faq">FAQ</Link>
           </nav>

@@ -1,35 +1,26 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { checkAttachmentBasics, validateIntake } from '../../lib/intake-schema.mjs';
 
 const newKey = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}_${Math.random().toString(36).slice(2)}_${Math.random().toString(36).slice(2)}`;
 
-const resetTurnstile = () => {
-  try { window.turnstile?.reset(); } catch {}
+const resetTurnstile = (widgetId) => {
+  try {
+    if (widgetId !== null && widgetId !== undefined) {
+      window.turnstile?.reset(widgetId);
+    } else {
+      window.turnstile?.reset();
+    }
+  } catch {}
 };
 
-/*
-  Two faults made the security check fail until the page was reloaded.
-
-  First, a race. The widget is rendered by Cloudflare's own script, which looks
-  up window.onIghodaloTurnstile by name when it solves. That global is assigned
-  in an effect. When the script won the race the token was solved before the
-  global existed, so it was never captured, the widget showed a tick, and
-  submitting still said the check was incomplete. Reloading changed the timing,
-  which is why a reload appeared to fix it.
-
-  Second, expiry. A Turnstile token dies after about five minutes. The founder
-  form takes longer than that to fill, so by the time it was submitted the token
-  was often already gone.
-
-  Asking the widget for its own answer at submit time removes the dependence on
-  callback timing entirely, and data-refresh-expired="auto" on the widget keeps
-  a long form from going stale.
-*/
-const readTurnstileToken = fallback => {
+const readTurnstileToken = (widgetId, fallback) => {
   try {
-    const live = window.turnstile?.getResponse();
+    const live =
+      widgetId !== null && widgetId !== undefined
+        ? window.turnstile?.getResponse(widgetId)
+        : window.turnstile?.getResponse();
     if (typeof live === 'string' && live) return live;
   } catch {}
   return fallback;
@@ -48,17 +39,12 @@ export default function useIntakeSubmission({ endpoint, allowedPaths, turnstileS
   const [errors, setErrors] = useState({});
   const [result, setResult] = useState(null);
   const [turnstileToken, setTurnstileToken] = useState('');
+  const turnstileWidgetIdRef = useRef(null);
   const keyRef = useRef(null);
   const signatureRef = useRef(null);
 
-  useEffect(() => {
-    window.onIghodaloTurnstile = token => setTurnstileToken(token);
-    window.onIghodaloTurnstileExpired = () => setTurnstileToken('');
-    return () => {
-      delete window.onIghodaloTurnstile;
-      delete window.onIghodaloTurnstileExpired;
-    };
-  }, []);
+  const onTurnstileToken = useCallback(token => setTurnstileToken(token || ''), []);
+  const onTurnstileExpire = useCallback(() => setTurnstileToken(''), []);
 
   const clearError = useCallback(name => setErrors(previous => (previous[name] ? { ...previous, [name]: undefined } : previous)), []);
 
@@ -86,11 +72,11 @@ export default function useIntakeSubmission({ endpoint, allowedPaths, turnstileS
       showErrors(clientErrors, 'Please check the highlighted fields and try again.');
       return;
     }
-    const activeToken = turnstileSiteKey ? readTurnstileToken(turnstileToken) : '';
+    const activeToken = turnstileSiteKey ? readTurnstileToken(turnstileWidgetIdRef.current, turnstileToken) : '';
     if (turnstileSiteKey && !activeToken) {
       setErrors({});
-      resetTurnstile();
-      setStatus({ state: 'error', message: 'The security check expired. It has been refreshed, please try again.' });
+      resetTurnstile(turnstileWidgetIdRef.current);
+      setStatus({ state: 'error', message: 'Please wait a moment for the security check to finish, then try again.' });
       return;
     }
 
@@ -113,7 +99,7 @@ export default function useIntakeSubmission({ endpoint, allowedPaths, turnstileS
       const response = await fetch(endpoint, { method: 'POST', headers: { 'Idempotency-Key': keyRef.current }, body: data });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.ok) {
-        resetTurnstile();
+        resetTurnstile(turnstileWidgetIdRef.current);
         setTurnstileToken('');
         if (response.status === 409) signatureRef.current = null;
         if (response.status === 422 && body.errors) {
@@ -128,11 +114,21 @@ export default function useIntakeSubmission({ endpoint, allowedPaths, turnstileS
       setResult(body);
       setStatus({ state: 'success', message: body.message || '' });
     } catch {
-      resetTurnstile();
+      resetTurnstile(turnstileWidgetIdRef.current);
       setTurnstileToken('');
       setStatus({ state: 'error', message: 'The connection was interrupted. Your entries are still here. Please try again.' });
     }
   }
 
-  return { status, errors, result, clearError, submit, turnstileToken };
+  return {
+    status,
+    errors,
+    result,
+    clearError,
+    submit,
+    turnstileToken,
+    turnstileWidgetIdRef,
+    onTurnstileToken,
+    onTurnstileExpire
+  };
 }

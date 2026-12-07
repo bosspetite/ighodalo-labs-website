@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { connection } from 'next/server';
 import PageIntro from '../components/PageIntro';
 import ContactForm from './ContactForm';
-import { pageMetadata } from '../../lib/site.mjs';
+import { pageMetadata, getRuntimeEnv } from '../../lib/site.mjs';
 import { isPrelaunch } from '../../lib/intake-mode.mjs';
 
 export const metadata = pageMetadata({
@@ -11,8 +12,10 @@ export const metadata = pageMetadata({
   path: '/contact'
 });
 
-export default function Contact() {
-  const contactEmail = process.env.CONTACT_EMAIL || 'hello@ighodalolabs.com';
+export default async function Contact() {
+  await connection();
+  const contactEmail = getRuntimeEnv('CONTACT_EMAIL') || 'hello@ighodalolabs.com';
+  const turnstileSiteKey = getRuntimeEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY') || getRuntimeEnv('TURNSTILE_SITE_KEY');
   const isPre = isPrelaunch();
 
   return (
@@ -193,7 +196,7 @@ export default function Contact() {
           <div className="contact-main-frame">
             {/* Enquiry Form with Suspense for useSearchParams */}
             <Suspense fallback={<div>Loading form...</div>}>
-              <ContactForm turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''} />
+              <ContactForm turnstileSiteKey={turnstileSiteKey} />
             </Suspense>
 
             {/* Direct Email Hub */}

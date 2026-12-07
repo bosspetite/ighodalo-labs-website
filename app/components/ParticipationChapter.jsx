@@ -335,6 +335,19 @@ export default function ParticipationChapter() {
               <p className="doorway-note">
                 Joining is not employment and does not guarantee work.
               </p>
+              <p className="doorway-note" style={{ marginTop: '4px' }}>
+                <Link
+                  href="/pods"
+                  style={{
+                    color: '#C9A54E',
+                    textDecoration: 'none',
+                    borderBottom: '1px solid rgba(201, 165, 78, 0.4)',
+                    paddingBottom: '2px'
+                  }}
+                >
+                  Looking for paid technical sprints? Explore Builder Pods →
+                </Link>
+              </p>
             </div>
 
             <Link href="/apply/start?path=builder" className="doorway-editorial-link">

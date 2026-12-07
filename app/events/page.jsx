@@ -4,9 +4,9 @@ import { pageMetadata } from '../../lib/site.mjs';
 import { FOUNDERS_BUFFET } from '../../lib/studio-content.mjs';
 
 export const metadata = pageMetadata({
-  title: 'Events',
+  title: 'Events — The Founders Buffet Recap',
   description:
-    'The Founders Buffet, Saturday 7 November 2026 in Ibadan. Ten founders pitch live to a room of partners, builders and operators. Real food. Honest feedback.',
+    'First edition held Saturday 7 November 2026, Ibadan. Nine early-stage founders pitched live to institutional investors and 60+ leaders at Grand Maridos Hotel.',
   path: '/events'
 });
 
@@ -348,6 +348,27 @@ export default function Events() {
             />
           </Link>
 
+          <div className="fb-edition-pill" style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            marginBottom: '18px',
+            padding: '8px 14px',
+            background: 'rgba(24, 58, 55, 0.08)',
+            border: '1px solid rgba(184, 147, 63, 0.45)',
+            borderRadius: '3px',
+            fontFamily: "'Space Grotesk', monospace, sans-serif",
+            fontSize: '12px',
+            fontWeight: 700,
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+            color: '#183A37',
+            width: 'fit-content'
+          }}>
+            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#B8933F', display: 'inline-block' }} aria-hidden="true" />
+            <span>{E.editionLabel}</span>
+          </div>
+
           <h1 className="fb-hero-title">
             <span className="fb-hero-line1">The Founders&apos;</span>
             <br />
@@ -362,17 +383,12 @@ export default function Events() {
           </div>
 
           <div className="fb-hero-actions fb-actions-desktop">
-            <a
-              href={E.lumaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="fb-btn-primary"
-            >
-              <span>Register</span>
-              <span className="btn-arrow" aria-hidden="true">↗</span>
+            <a href="#recap" className="fb-btn-primary">
+              <span>Read the Recap</span>
+              <span className="btn-arrow" aria-hidden="true">↓</span>
             </a>
             <Link href="/contact?topic=partner" className="fb-link-partner">
-              <span>Partner or panellist enquiries</span>
+              <span>Partner for Edition 2</span>
               <span className="partner-arrow" aria-hidden="true">→</span>
             </Link>
           </div>
@@ -392,19 +408,242 @@ export default function Events() {
 
         {/* Mobile Actions: Placed below the photo on mobile screens */}
         <div className="fb-hero-actions fb-actions-mobile">
-          <a
-            href={E.lumaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="fb-btn-primary"
-          >
-            <span>Register</span>
-            <span className="btn-arrow" aria-hidden="true">↗</span>
+          <a href="#recap" className="fb-btn-primary">
+            <span>Read the Recap</span>
+            <span className="btn-arrow" aria-hidden="true">↓</span>
           </a>
           <Link href="/contact?topic=partner" className="fb-link-partner">
-            <span>Partner or panellist enquiries</span>
+            <span>Partner for Edition 2</span>
             <span className="partner-arrow" aria-hidden="true">→</span>
           </Link>
+        </div>
+      </section>
+
+      {/* Post-Event Editorial Recap & 9 Pitching Startups (Technext Feature Package) */}
+      <section className="fb-recap-section" id="recap" aria-label="First Edition Post-Event Recap">
+        <style>{`
+          .fb-recap-section {
+            background-color: #183A37;
+            color: #F5F4F1;
+            padding: clamp(64px, 8vw, 112px) 0;
+            border-bottom: 1px solid rgba(184, 147, 63, 0.25);
+          }
+
+          .fb-recap-shell {
+            width: min(1200px, calc(100% - clamp(24px, 5vw, 64px)));
+            margin: 0 auto;
+          }
+
+          .fb-recap-header {
+            max-width: 780px;
+            margin-bottom: clamp(32px, 4.5vw, 48px);
+          }
+
+          .fb-recap-eyebrow {
+            margin: 0 0 12px;
+            font: 700 12px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #C9A54E;
+          }
+
+          .fb-recap-title {
+            margin: 0 0 16px;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: clamp(28px, 3.6vw, 46px);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            color: #F5F4F1;
+          }
+
+          .fb-recap-lead {
+            margin: 0 0 16px;
+            font-size: clamp(16px, 1.25vw, 18px);
+            line-height: 1.65;
+            color: rgba(245, 244, 241, 0.88);
+          }
+
+          .fb-recap-note {
+            margin: 0;
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: rgba(245, 244, 241, 0.74);
+            border-left: 3px solid #B8933F;
+            padding-left: 16px;
+          }
+
+          .fb-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(16px, 2.2vw, 24px);
+            margin-bottom: clamp(44px, 6vw, 68px);
+          }
+
+          @media (max-width: 768px) {
+            .fb-metrics-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+
+          .fb-metric-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(184, 147, 63, 0.28);
+            border-radius: 4px;
+            padding: 24px;
+          }
+
+          .fb-metric-value {
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: clamp(34px, 3.8vw, 48px);
+            font-weight: 800;
+            line-height: 1;
+            color: #C9A54E;
+            margin: 0 0 8px;
+          }
+
+          .fb-metric-label {
+            font: 700 13px/1.2 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #F5F4F1;
+            margin: 0 0 8px;
+          }
+
+          .fb-metric-detail {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.55;
+            color: rgba(245, 244, 241, 0.76);
+          }
+
+          .fb-startups-heading {
+            margin: 0 0 8px;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: clamp(22px, 2.4vw, 30px);
+            font-weight: 700;
+            color: #F5F4F1;
+          }
+
+          .fb-startups-sub {
+            margin: 0 0 24px;
+            font-size: 14.5px;
+            color: rgba(245, 244, 241, 0.74);
+          }
+
+          .fb-startups-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+          }
+
+          @media (max-width: 960px) {
+            .fb-startups-grid {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+          }
+
+          @media (max-width: 600px) {
+            .fb-startups-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+
+          .fb-startup-card {
+            background: rgba(16, 44, 43, 0.72);
+            border: 1px solid rgba(245, 244, 241, 0.14);
+            border-radius: 4px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+          }
+
+          .fb-startup-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+          }
+
+          .fb-startup-name {
+            margin: 0;
+            font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #F5F4F1;
+          }
+
+          .fb-startup-format {
+            font: 700 10.5px/1 'Space Grotesk', monospace, sans-serif;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #C9A54E;
+            padding: 4px 8px;
+            border: 1px solid rgba(201, 165, 78, 0.35);
+            border-radius: 2px;
+          }
+
+          .fb-startup-founder {
+            margin: 0;
+            font: 600 13px/1.3 'Space Grotesk', monospace, sans-serif;
+            color: rgba(245, 244, 241, 0.78);
+          }
+
+          .fb-startup-sector {
+            margin: 2px 0 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: rgba(245, 244, 241, 0.72);
+          }
+
+          .fb-recap-credit {
+            margin: 28px 0 0;
+            font: 500 12.5px/1.5 'Space Grotesk', monospace, sans-serif;
+            color: rgba(245, 244, 241, 0.58);
+          }
+        `}</style>
+
+        <div className="fb-recap-shell">
+          <div className="fb-recap-header">
+            <p className="fb-recap-eyebrow">Post-Event Showcase · Technext Editorial Recap</p>
+            <h2 className="fb-recap-title">{E.editionLabel}.</h2>
+            <p className="fb-recap-lead">{E.summary}</p>
+            <p className="fb-recap-note">{E.recapHighlight}</p>
+          </div>
+
+          <div className="fb-metrics-grid">
+            {(E.recapMetrics || []).map((metric) => (
+              <div key={metric.label} className="fb-metric-card">
+                <p className="fb-metric-value">{metric.value}</p>
+                <p className="fb-metric-label">{metric.label}</p>
+                <p className="fb-metric-detail">{metric.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="fb-startups-heading">The 9 Startups That Pitched Live on Stage</h3>
+          <p className="fb-startups-sub">
+            Live software demonstrations and slide decks evaluated directly by institutional investors at {E.venue}.
+          </p>
+
+          <div className="fb-startups-grid">
+            {(E.pitchingStartups || []).map((startup) => (
+              <article key={startup.name} className="fb-startup-card">
+                <div className="fb-startup-top">
+                  <h4 className="fb-startup-name">{startup.name}</h4>
+                  <span className="fb-startup-format">{startup.format}</span>
+                </div>
+                <p className="fb-startup-founder">{startup.founder}</p>
+                <p className="fb-startup-sector">{startup.sector}</p>
+              </article>
+            ))}
+          </div>
+
+          <p className="fb-recap-credit">
+            Visual documentation: {E.photoCredit} · Exclusive Technology Media Partner: Technext.
+          </p>
         </div>
       </section>
 
@@ -917,8 +1156,8 @@ export default function Events() {
         </div>
       </section>
 
-      {/* Centered Closing CTA: Clean & Popping without Radial Blur Shadows */}
-      <section className="ev-centered-closing-section" aria-label="Register for The Founders Buffet">
+      {/* Centered Closing CTA: Post-Event Edition 2 & Studio Intake */}
+      <section className="ev-centered-closing-section" aria-label="Next Edition and Studio Enquiries">
         <style>{`
           .ev-centered-closing-section {
             background-color: #102C2B;
@@ -1035,24 +1274,19 @@ export default function Events() {
         `}</style>
 
         <div className="ev-closing-content">
-          <p className="ev-closing-eyebrow">The Founders Buffet</p>
-          <h2 className="ev-closing-title">Ready to be in the room?</h2>
+          <p className="ev-closing-eyebrow">The Founders Buffet · Edition 1 Complete</p>
+          <h2 className="ev-closing-title">Building for the next room?</h2>
           <p className="ev-closing-body">
-            Reserve your seat for Saturday 7 November 2026 in Ibadan. Attendance is capped strictly at 80 founders, partners and builders.
+            The inaugural edition held on Saturday 7 November 2026 in Ibadan. Register your venture with Ighodalo Labs or reach out to partner on Edition 2.
           </p>
 
           <div className="ev-closing-actions">
-            <a
-              href={E.lumaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ev-pop-register-btn"
-            >
-              <span>Register</span>
-              <span className="pop-arrow" aria-hidden="true">↗</span>
-            </a>
+            <Link href="/apply/start?path=founder" className="ev-pop-register-btn">
+              <span>Bring Your Venture</span>
+              <span className="pop-arrow" aria-hidden="true">→</span>
+            </Link>
             <Link href="/contact?topic=partner" className="ev-closing-secondary-link">
-              <span>Partner or sponsor enquiries</span>
+              <span>Partner for Edition 2</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>

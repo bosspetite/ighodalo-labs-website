@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.github
+.vscode
+.devcontainer
+ighodalo-labs-website-main
+.env
+.env.*
+!.env.example
+npm-debug.log*
+*.tsbuildinfo
+tests

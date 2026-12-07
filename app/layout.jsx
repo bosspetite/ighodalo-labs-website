@@ -91,11 +91,10 @@ export default function RootLayout({ children }) {
         <Footer />
         {/*
           Cookieless, so it needs no consent banner and no change to the
-          Privacy page. The package, the CSP entry for va.vercel-scripts.com
-          and the service list entry were all added earlier; this is the part
-          that actually collects anything.
+          Privacy page. Only mount on Vercel so Fly.io deployments do not
+          request /_vercel/insights/script.js and log a 404 in the console.
         */}
-        <Analytics />
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

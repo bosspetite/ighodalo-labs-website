@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import Script from 'next/script';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import TurnstileWidget from '../components/TurnstileWidget';
 import useIntakeSubmission from '../components/useIntakeSubmission';
 import { CONTACT_TOPICS, NEXT_STEPS } from '../../lib/intake-schema.mjs';
 import { trackEvent } from '../../lib/analytics.mjs';
@@ -22,7 +22,7 @@ export default function ContactForm({ turnstileSiteKey = '' }) {
   const [consentToContact, setConsentToContact] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const successRef = useRef(null);
-  const { status, errors, result, clearError, submit } = useIntakeSubmission({
+  const { status, errors, result, clearError, submit, turnstileWidgetIdRef, onTurnstileToken, onTurnstileExpire } = useIntakeSubmission({
     endpoint: '/api/contact',
     allowedPaths: ['contact'],
     turnstileSiteKey
@@ -336,13 +336,13 @@ export default function ContactForm({ turnstileSiteKey = '' }) {
               <input name="companyWebsite" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" />
             </div>
 
-            {turnstileSiteKey ? (
-              <>
-                <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
-                <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-callback="onIghodaloTurnstile" data-expired-callback="onIghodaloTurnstileExpired"
-              data-refresh-expired="auto" />
-              </>
-            ) : null}
+            <TurnstileWidget
+              siteKey={turnstileSiteKey}
+              action="contact"
+              onToken={onTurnstileToken}
+              onExpire={onTurnstileExpire}
+              widgetIdRef={turnstileWidgetIdRef}
+            />
 
             {status.message && status.state !== 'success' && (
               <div className={`cf-status ${status.state}`} role={status.state === 'error' ? 'alert' : 'status'}>{status.message}</div>

@@ -12,7 +12,7 @@ const scriptSources = [
 const securityHeaders = [
   {
     key: 'Content-Security-Policy',
-    value: `default-src 'self'; script-src ${scriptSources}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://challenges.cloudflare.com https://va.vercel-scripts.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`
+    value: `default-src 'self'; script-src ${scriptSources}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com https://va.vercel-scripts.com; frame-src https://challenges.cloudflare.com; child-src 'self' blob: https://challenges.cloudflare.com; worker-src 'self' blob: https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`
   },
   // HSTS: includeSubDomains enabled. Preload flag omitted until every subdomain is audited over HTTPS (Checklist #26).
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
@@ -23,6 +23,7 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  output: 'standalone',
   reactStrictMode: true,
   images: {
     formats: ['image/avif', 'image/webp'],

@@ -19,3 +19,6 @@ uploads/
 __pycache__/
 *.pyc
 .agents/
+.env*
+!.env.example
+ighodalo-labs-website-main/

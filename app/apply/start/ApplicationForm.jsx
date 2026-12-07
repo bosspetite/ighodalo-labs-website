@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
+import TurnstileWidget from '../../components/TurnstileWidget';
 import useIntakeSubmission from '../../components/useIntakeSubmission';
 import {
   APPLICATION_PATHS,
@@ -21,7 +21,7 @@ import { trackEvent } from '../../../lib/analytics.mjs';
 
 const FieldError = ({ id, message }) => (message ? <p className="app-error-msg" id={id} role="alert">{message}</p> : null);
 
-export default function ApplicationForm({ initialPath = 'founder', turnstileSiteKey = '' }) {
+export default function ApplicationForm({ initialPath = 'founder', initialSprintAvailable = false, turnstileSiteKey = '' }) {
   const validatedPath = initialPath === 'builder' ? 'builder' : 'founder';
   const [activePath, setActivePath] = useState(validatedPath);
   const [fullName, setFullName] = useState('');
@@ -42,12 +42,13 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
   const [experience, setExperience] = useState('Experienced, 3 to 5 years');
   const [availability, setAvailability] = useState('Part-time, 6 to 15 hours / week');
   const [portfolioLinks, setPortfolioLinks] = useState('');
+  const [sprintAvailable, setSprintAvailable] = useState(Boolean(initialSprintAvailable));
 
   // General form states
   const [attachment, setAttachment] = useState(null);
   const [honeypot, setHoneypot] = useState('');
   const successRef = useRef(null);
-  const { status, errors, result, clearError, submit } = useIntakeSubmission({
+  const { status, errors, result, clearError, submit, turnstileWidgetIdRef, onTurnstileToken, onTurnstileExpire } = useIntakeSubmission({
     endpoint: '/api/applications',
     allowedPaths: APPLICATION_PATHS,
     turnstileSiteKey
@@ -115,7 +116,7 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
     if (activePath === 'founder') {
       Object.assign(values, { description, entryState: selectedEntryState, operatingContext, evidence });
     } else if (activePath === 'builder') {
-      Object.assign(values, { primaryCapability, experience, availability, portfolioLinks });
+      Object.assign(values, { primaryCapability, experience, availability, portfolioLinks, sprintAvailable });
     }
     submit({ values, attachment, honeypot });
   }
@@ -753,6 +754,18 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                     />
                     <FieldError id="portfolioLinks-error" message={errors.portfolioLinks} />
                   </div>
+
+                  <label className="app-consent-box" style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', cursor: 'pointer', fontSize: '14px', lineHeight: 1.5, color: 'var(--graphite, #3B3F46)' }}>
+                    <input
+                      type="checkbox"
+                      checked={sprintAvailable}
+                      onChange={(e) => setSprintAvailable(e.target.checked)}
+                      style={{ marginTop: '3px', accentColor: 'var(--forest, #183A37)', width: '16px', height: '16px', flexShrink: 0 }}
+                    />
+                    <span>
+                      <strong>Available for paid Builder Pod sprints:</strong> I am also open to paid, fixed-scope 2 to 4 week enterprise engineering sprints alongside venture building.
+                    </span>
+                  </label>
                 </fieldset>
               )}
 
@@ -888,18 +901,13 @@ export default function ApplicationForm({ initialPath = 'founder', turnstileSite
                 </div>
 
                 {/* Turnstile */}
-                {turnstileSiteKey ? (
-                  <>
-                    <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
-                    <div
-                      className="cf-turnstile"
-                      data-sitekey={turnstileSiteKey}
-                      data-callback="onIghodaloTurnstile"
-                      data-expired-callback="onIghodaloTurnstileExpired"
-                      data-refresh-expired="auto"
-                    />
-                  </>
-                ) : null}
+                <TurnstileWidget
+                  siteKey={turnstileSiteKey}
+                  action={`apply_${activePath}`}
+                  onToken={onTurnstileToken}
+                  onExpire={onTurnstileExpire}
+                  widgetIdRef={turnstileWidgetIdRef}
+                />
               </fieldset>
 
               {status.message && (
