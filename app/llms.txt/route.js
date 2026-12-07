@@ -26,8 +26,8 @@ their own companies. The studio assembles builders, expertise, shared
 infrastructure and execution around whatever a particular company needs.
 
 Founders pay nothing and the studio earns no consulting fees. Ighodalo Labs
-takes limited equity, up to 10 percent, depending on the venture stage and the
-level of support.
+takes limited equity depending on the venture stage and the level of support,
+agreed in writing with each venture.
 
 ## How ventures progress
 
@@ -38,8 +38,10 @@ iterate with a new target, or stop active support for that thesis.
 ## Who can take part
 
 - Founders: venture intake reopens January 2027. Interest can be registered now.
-- Builders: the Builders Network is open now. Builders can earn equity from a
-  venture's builder pool, set aside by the founder.
+- Builders: the Builders Network is open now. Ventures built with Ighodalo Labs
+  are encouraged to keep a builder equity pool, much like an employee share
+  option pool. Meaningful contribution to a venture can earn equity agreed in
+  writing with that venture. Joining is not employment.
 - Partners: governments, foundations, companies, investors and universities can
   partner with the studio now through funding, equipment, tools, markets or
   expertise.
@@ -60,6 +62,7 @@ ${FAQS.slice(0, 5).map((f) => `- ${f.q} ${f.a}`).join('\n')}
 - [Ventures](${base}/ventures): the nine companies currently in Build
 - [Team](${base}/team): the core team and the Builders Network
 - [Builders Network](${base}/builders): roles, matching and how builder equity works
+- [Builder Pods](${base}/pods): fixed-scope 2 to 4 week technical sprints for clients and paid sprints for builders
 - [Events](${base}/events): The Founders Buffet
 - [Insights](${base}/insights): notes from inside the studio
 - [FAQ](${base}/faq): cost, equity, intake and eligibility

@@ -330,7 +330,7 @@ export default function ParticipationChapter() {
               <span className="doorway-tag">02 / Builders</span>
               <h3 className="doorway-heading">Join the Builders Network.</h3>
               <p className="doorway-desc">
-                Bring hands-on capability in engineering, product, design, AI, operations, finance, or sales. Join active Venture Pods and earn equity in the ventures you help build.
+                Bring hands-on capability in engineering, product, design, AI, operations, finance, or sales. Contribute inside active Venture Pods, where meaningful contribution can earn you equity from a venture&apos;s builder equity pool, agreed in writing with that venture.
               </p>
               <p className="doorway-note">
                 Joining is not employment and does not guarantee work.

@@ -67,11 +67,11 @@ const SIGNALS = [
     tag: 'Builder Equity Credo',
     statement: 'Value creators share in the value they help create.',
     caption:
-      'The founder sets aside part of their own equity as a builder pool. Builders earn from it by contribution, so ownership follows the work rather than the job title.',
+      'Ventures built with Ighodalo Labs are encouraged to keep a builder equity pool, much like an employee share option pool. Meaningful contribution to a venture can earn you equity in it, agreed in writing with that venture.',
     steps: [
       { name: 'Kept', foot: "The founder's own equity", body: 'The founder keeps control of the company. Nothing here changes who leads it.' },
-      { name: 'Builder pool', foot: 'Set aside by the founder', body: 'Part of their own equity, theirs to give rather than ours to take.', key: true },
-      { name: 'Earned', foot: 'By contribution, by vesting', body: 'Builders earn from the pool as they work, so ownership follows the work and not the job title.' }
+      { name: 'Shared pool', foot: 'A builder equity pool', body: 'Each venture is encouraged to keep a builder equity pool so contributors can share in the value they help create.', key: true },
+      { name: 'Earned', foot: 'By measurable contribution', body: 'Equity is never automatic. Builders who make a meaningful contribution can earn ownership agreed in writing with that venture, alongside cash where available.' }
     ]
   }
 ];

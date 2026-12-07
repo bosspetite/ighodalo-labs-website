@@ -7,7 +7,7 @@ import { POD_SKILLS } from '../../lib/studio-content.mjs';
 export const metadata = pageMetadata({
   title: 'Builders Network',
   description:
-    'Join the Ighodalo Labs Builders Network. Bring hands on capability to real ventures, work inside Venture Pods, and earn ownership from each venture builder equity pool.',
+    'Join the Ighodalo Labs Builders Network. Bring hands on capability to real ventures, work inside Venture Pods, and learn how meaningful contribution can earn equity from a builder equity pool.',
   path: '/builders'
 });
 
@@ -30,7 +30,7 @@ const HOW_IT_WORKS = [
   {
     num: '04',
     title: 'Earn a share of what you build',
-    body: 'Builders who make a meaningful contribution can earn equity from the venture builder pool, with vesting based on contribution and performance.'
+    body: 'Ventures built with Ighodalo Labs are encouraged to keep a builder equity pool, much like an employee share option pool. Meaningful contribution to a venture can earn you equity in it, agreed in writing with that venture.'
   }
 ];
 
@@ -40,7 +40,8 @@ export default function Builders() {
       <PageIntro eyebrow="Builders Network" title="Value creators share in the value they help create.">
         <p>
           The Builders Network is how Ighodalo Labs assembles capability around a company. Bring hands on
-          skill, work inside real ventures, and earn part ownership rather than only a fee.
+          skill, work inside real ventures, and pair stipends or paid sprint work with the chance to earn
+          equity through meaningful contribution.
         </p>
       </PageIntro>
 
@@ -249,24 +250,26 @@ export default function Builders() {
 
         <div className="bn-facts">
           <article className="bn-fact">
-            <h3>It comes from the founder, not from Labs.</h3>
+            <h3>It comes from each venture, not from Labs.</h3>
             <p>
-              Founders set aside part of their own equity as a builder pool, much like an employee share
-              option pool. That pool is what builders earn from.
+              Ventures built with Ighodalo Labs are encouraged to keep a builder equity pool, much like an
+              employee share option pool. Meaningful contribution to a venture can earn you equity in it,
+              agreed in writing directly with that venture.
             </p>
           </article>
           <article className="bn-fact">
             <h3>It is earned, not granted on joining.</h3>
             <p>
-              Meaningful contribution earns ownership. Vesting is based on contribution and performance, so
-              joining the network is not by itself a claim on anything.
+              Joining the Builders Network or a project does not automatically grant equity and is not
+              employment. Ownership is earned over time through real, measurable contribution, sitting
+              alongside stipends or paid sprint work where available.
             </p>
           </article>
           <article className="bn-fact">
-            <h3>Ighodalo Labs takes up to 10 percent.</h3>
+            <h3>Studio equity, agreed per venture.</h3>
             <p>
-              Limited equity in each venture, depending on its stage and the level of support. Founders pay
-              no fees, and the studio earns no traditional consulting income.
+              Ighodalo Labs takes limited equity depending on the venture stage and the level of support,
+              agreed directly with each venture. Founders pay no traditional consulting fees.
             </p>
           </article>
         </div>
